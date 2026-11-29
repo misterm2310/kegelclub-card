@@ -6,7 +6,7 @@
 // - Jede Änderung (Pumpe, Einzahlung, wer da ist …) wird als kleine „Änderung“ verschickt.
 // - Klappt das Verschicken nicht (kein Netz auf der Kegelbahn), landet die Änderung im Postausgang und wird
 //   später nachgeschickt. Bis dahin rechnet die Karte selbst so, als wäre sie schon angekommen.
-const KC_VERSION = "1.0.4-beta.2";
+const KC_VERSION = "1.0.4";
 
 const MONTHS = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
 const QKEY = "kegelclub_queue";
@@ -52,6 +52,7 @@ const KC_GUIDE = [
 ];
 // 🆕 Was ist neu – das Neueste oben (wie bei der Einkaufsliste)
 const KC_NEWS = [
+  ["1.0.4", "🎉 <b>Offizielle Version 1.0.4:</b> Alles aus 2 Betas ist jetzt fest drin – Gut Holz! · ⭐ <b>Stern-Knopf</b> unter 🙏 Credits führt direkt zu GitHub · 📦 Jede Version hängt jetzt als <b>fertige ZIP-Datei</b> am Release, so zählt GitHub die Downloads mit · 📥 <b>Download-Zahl in den Credits</b>: „rund N Downloads (Stand letztes Release)“ – die Karte fragt GitHub nie selbst, es wird nichts übertragen"],
   ["1.0.4-beta.2", "📥 <b>Download-Zahl in den Credits:</b> Unter 🙏 Credits steht jetzt „rund N Downloads (Stand letztes Release)“. Die Zahl schreibt GitHub bei jedem Release mit in die ZIP – die Karte liest sie nur aus deinem Home Assistant, ruft also nie selbst GitHub auf. Zwischen zwei Releases wächst sie nicht, darum „rund“. Ohne ZIP-Installation bleibt die Zeile einfach weg"],
   ["1.0.4-beta.1", "⭐ <b>Stern-Knopf in den Credits:</b> Gefällt dir die Karte? Unter 🙏 Credits führt „⭐ Gib uns einen Stern“ direkt zu GitHub · 📦 <b>Download-Zähler:</b> Jede neue Version hängt jetzt als fertige ZIP-Datei am Release, HACS lädt diese ZIP – so zählt GitHub endlich mit, wie oft der Kegelclub geladen wird (Schild oben im README). Es wird nichts getrackt und nichts von dir übertragen"],
   ["1.0.3", "🎉 <b>Offizielle Version 1.0.3:</b> Alles aus 4 Betas ist jetzt fest drin – Gut Holz! · 📅 <b>Abend vorplanen</b> (klappt auf und zu): Absagen schon vorher eintragen, beim Start steht gleich „abgemeldet“ / „nicht abgemeldet“ · ⏰ <b>Grundbetrag vergessen?</b> Nach 30 Minuten ein dezenter Hinweis mit „Jetzt kassieren“ · 🏆 <b>Live-Rekorde</b> im laufenden Abend · 📶 <b>Im Hintergrund nachschicken:</b> Was im Funkloch gebucht wurde, geht von selbst raus, sobald das Netz wieder da ist · 🧮 <b>Taschenrechner</b> nach „Abend abschließen“ · 🪙 abhaken, wer bezahlt hat · 🚫 kein Guthaben mehr, nur Schulden · 📊 Stand am vorigen Kegelabend · 🎯 Spielmodus nur mit Kegelnden, seitlich wischen = nächster Spieler"],
