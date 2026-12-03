@@ -16,30 +16,31 @@ One click opens it right in your Home Assistant: [![Open in HACS](https://my.hom
 
 ## ✨ Features
 
-- 🎳 **Bowling evening**: tap a person, tap a fine, done. Every tap = +1, with ↩️ undo.
+- 🎳 **Bowling evening**: tap a person, tap a fine, done. Every tap = +1, with **−** and ↩️ undo, plus **custom fines** typed in by hand.
+- 💶 **Collect at the table**: base fee at the start, fines via the coin in the bill.
 - 📅 **Plan the evening**: enter cancellations in advance – when you start, they already show as “excused” or “no-show”.
 - ⏰ **Base fee forgotten?** After 30 minutes a subtle hint appears if “Base fee collected” has not been pressed (can be switched off).
 - 🏆 **Live records** during the evening: “Today: 12× gutter ball · record 18” – break it and you get 🔥 (can be switched off).
-- 👥 **Five states**: bowling · watching · left early · excused · no-show – plus **guests** with the same rules.
+- 👥 **Five states**: bowling · watching · left early (pays no nines of the others afterwards) · excused · no-show – plus **guests** with the same rules.
 - 💸 **Your own list of fines**: name, icon, amount and **who pays** – the thrower or **all others who are bowling** (e.g. “all nine”).
 - 🧮 **Rules are settings**: base fee, watchers pay yes/no, absent members pay yes/no, extra for no-shows, lane per hour (from the cash, split or off). Fits any club.
 - 🙌 **Waive fines** for trips, Christmas parties & co.
 - 🏦 **Club cash** with “who owes what”, payments, expenses and CSV.
-- 🧮 **Calculator** like in Fixkosten on the cash tab and after “Close evening” – on the cash tab the result goes straight into a deposit or expense.
+- 🧮 **Calculator** like in Fixkosten on the cash tab and after “Close evening” – on the cash tab the result goes straight into a payment or expense.
 - 🚫 **No credit, only debts**: whoever pays more than they owe stays at 0 € – the money simply stays in the cash box.
-- 🎯 **Game mode** during the evening: only players, only penalties, swipe sideways = next player.
-- 📊 **Statistics** (one year or all years): overview with previous-year comparison and records, kings, cash history · people with their own detail page · evening-by-evening table · fines by type and a "who got what" matrix.
+- 🎯 **Game mode** during the evening: only players, only fines, swipe sideways = next player.
+- 📊 **Statistics** (one year or all years): overview with previous-year comparison and records, kings, cash history · people with their own detail page · evening-by-evening table · fines by type and a “who got what” table.
 - 📤 **Print & share**: print an evening's bill, share a real PDF (iPhone: Share → Print), QR code for phones or plain text. 📸 Member photos.
-- 🏠 **About the club**: name, founding date (with a greeting on the anniversary), lane, schedule, notes. ✉️ E-mail per member and “Mail everyone”. 💡 Keep the screen on during the evening.
+- 🏠 **About the club**: name, founding date (with a greeting on the anniversary), lane, schedule, notes. ✉️ E-mail per member and “Mail everyone”. 💡 The screen stays on during the evening.
 - 📥 **Move from the “Alle Neune” app** – with all old evenings, fines and the complete cash.
-- 📱 **Offline app** (what you book without network is sent on its own when the network is back – on Android even in the background with the app closed), 🔒 **PIN lock** (unlocking also works offline), 💾 **backup**, 📜 **history**.
+- 📱 **Offline app** for the bowling alley, 🔒 **PIN lock** (unlocking also works offline), 💾 **backup**, 📜 **history**.
 - 🌍 **German or English** (automatic, like Home Assistant) and 💱 **selectable currency**.
 
 ---
 
 ## 📦 Installation
 
-1. Open **HACS**, top right **⋮ → Custom repositories**, add `https://github.com/misterm2310/kegelclub-card`, type **Integration**.
+1. Open **HACS**, top right **⋮ → Custom repositories**, add `https://github.com/misterm2310/kegelclub-card`, type **Integration**, **Add**.
 2. Search **Kegelclub**, **Download**, then **restart Home Assistant**.
 3. **Settings → Devices & services → Add integration → Kegelclub** → name of the club → Submit. 🎉
 4. Dashboard → **Edit → Add card → Kegelclub**.
@@ -50,9 +51,11 @@ One click opens it right in your Home Assistant: [![Open in HACS](https://my.hom
 type: custom:kegelclub-card
 ```
 
+> 🙌 You do **not** have to add a resource by hand, the integration does that itself.
+
 <details><summary>Without HACS (manual)</summary>
 
-Copy `custom_components/kegelclub` to `/config/custom_components/kegelclub` and restart Home Assistant. Then continue with step 3.
+Copy the folder `custom_components/kegelclub` to `/config/custom_components/kegelclub` and restart Home Assistant. Then continue with step 3.
 </details>
 
 ---
@@ -64,40 +67,119 @@ Copy `custom_components/kegelclub` to `/config/custom_components/kegelclub` and 
 1. **First start**: the card asks how you want to start – **empty**, with **sample fines** or with the **file from “Alle Neune”**.
 2. Add **members** (⚙️ → **Members & fines**, photos too) and set base fee and lane under ⚙️ → **Rules & amounts**.
 3. Someone cancelled in advance? Open **“Plan the evening”** and tap them (coming → excused → no-show). **Start bowling evening** takes that over. The small button under each person switches: bowling → watching → 🚪 left early → excused → no-show. For 🚪 **left early**, set under **“Pays along”** in the bill how many nines they still paid before leaving (handy if you write everything down afterwards).
-4. Tap **“Base fee collected”** once everyone has paid. Forgot? After 30 minutes a hint with **“Collect now”** appears at the top.
-5. **Book a fine**: tap the person first, then the fine.
-6. **Close evening** → the bill goes to the **cash** under “who owes what”. Paid? Tap the green check.
+4. Tap **“Base fee collected”** once everyone has paid at the start. Forgot? After 30 minutes a hint with **“Collect now”** appears at the top.
+5. **Book a fine**: tap the person first, then the fine. The red **−** at the top left takes one back, **“Custom”** = type amount and reason yourself.
+6. At the end, tap the **coin** in the **bill** when someone has paid their fines.
+7. **Close evening**. Whoever still owes something shows up under “Who owes what”. The lane is now booked from the cash.
 
-More in the card under **📖 Guide** (with search).
+Everything else is in the card under **📖 Guide** (with search).
 </details>
 
-<details><summary>📥 Move from “Alle Neune” – <i>expand</i></summary>
+<details><summary>🧮 Example bill – <i>expand</i></summary>
 
-Export the data in the “Alle Neune” app (database file, `.db`), then in the card ⚙️ → **Import & backup** → choose the file. You get a **preview** first; nothing changes until **“Apply”**. Members, former members, guests, fines with prices, all evenings and the complete cash are taken over. Old evenings don't count as open – they were already settled in the app. Games are not taken over. Not affiliated with “Alle Neune”; the import only reads its export file.
+Base fee 7.50 €, gutter ball 0.10 €, “all nine” 0.10 € (all others pay). Anna, Bernd and Carla are bowling, Dieter is watching.
+
+- Anna throws 3 gutter balls and 1 nine → Anna: 7.50 + 0.30 = **7.80 €** (she doesn't pay for her own nine)
+- Bernd and Carla pay for Anna's nine → each 7.50 + 0.10 = **7.60 €**
+- Dieter is watching → **7.50 €** (nines are only paid by those bowling)
+
 </details>
 
-<details><summary>🤖 Sensors and actions – <i>expand</i></summary>
+---
 
-`sensor.kegelclub_kegelkasse` (cash), `sensor.kegelclub_offen` (open, attribute `personen`), `sensor.kegelclub_letzter_abend`, `sensor.kegelclub_abende`, `binary_sensor.kegelclub_abend_laeuft`.
-Actions: `kegelclub.strafe_buchen`, `kegelclub.abend_starten`, `kegelclub.abend_abschliessen`, `kegelclub.einzahlung`, `kegelclub.ausgabe`, `kegelclub.daten_abrufen`. With several clubs use the `club` field.
+## 📥 Move from “Alle Neune”
+
+<details><summary>How your old data comes over – <i>expand</i></summary>
+
+1. In the **“Alle Neune”** app, export the data (database file, `.db`).
+2. In the card ⚙️ → **Import & backup** → choose the file.
+3. First you get a **preview** (club, members, former members, guests, fines, evenings, cash balance). Nothing changes until **“Apply”**.
+
+Taken over are members, former members, guests, fines with prices (“X (others)” becomes “all others pay”), all evenings with all fines and the **complete cash**. Old evenings do **not** count as open – they were already settled in the app. Games are not taken over.
+
+> Kegelclub is not affiliated with the “Alle Neune” app – the import only reads its export file.
 </details>
 
-<details><summary>🎛️ Card options – <i>expand</i></summary>
+---
+
+## 📱 Offline app
+
+<details><summary>For the bowling alley with bad Wi-Fi – <i>expand</i></summary>
+
+The address is in the card under ⚙️ → **Offline app** (`/kegelclub/app/`). Open it in the phone browser, sign in with your Home Assistant user, **“Add to home screen”**.
+Without network everything keeps working: what you book waits in the outbox and is sent as soon as the network is back – on Android phones even in the background when the app is closed (iPhone: the next time you open it). Nothing counts twice, even if two phones book at the same time. On the go you need an **https** address (e.g. Nabu Casa).
+</details>
+
+---
+
+## 🎛️ Card options
+
+<details><summary>What you can set in the card's YAML – <i>expand</i></summary>
 
 ```yaml
 type: custom:kegelclub-card
 title: Kegelclub   # optional
-buch: Ladies       # optional: which club (empty = first club)
+buch: Ladies       # optional: which club (empty = first club), also selectable in the card editor
 privat: true       # optional: show amounts only after tapping 👁️
 language: en       # optional: de or en (default = like Home Assistant)
 ```
+
+</details>
+
+---
+
+## 🤖 For automations
+
+<details><summary>Sensors and actions – <i>expand</i></summary>
+
+| Entity | What |
+|---|---|
+| `sensor.kegelclub_kegelkasse` | Cash balance (attributes: open, target, lane total, evenings) |
+| `sensor.kegelclub_offen` | What is still open (attribute `personen`: who owes how much) |
+| `sensor.kegelclub_letzter_abend` | Date of the last closed evening |
+| `sensor.kegelclub_abende` | Number of evenings |
+| `binary_sensor.kegelclub_abend_laeuft` | on while a bowling evening is running |
+
+Actions: `kegelclub.strafe_buchen` (book fine), `kegelclub.abend_starten` (start evening), `kegelclub.abend_abschliessen` (close evening), `kegelclub.einzahlung` (payment), `kegelclub.ausgabe` (expense), `kegelclub.daten_abrufen` (returns everything as a response). With several clubs there is the `club` field.
+
+Example: reminder if an evening is still open at midnight.
+
+```yaml
+alias: Bowling evening not closed
+description: Reminds shortly after midnight if the bowling evening is still open.
+triggers:
+  - trigger: time
+    at: "00:30:00"
+conditions:
+  - condition: state
+    entity_id: input_boolean.schalter_wartung
+    state: "off"
+  - condition: state
+    entity_id: binary_sensor.kegelclub_abend_laeuft
+    state: "on"
+actions:
+  - action: notify.notify
+    continue_on_error: true
+    data:
+      message: "🎳 The bowling evening is still open – please close it!"
+```
+
+</details>
+
+---
+
+## 🏠 Several clubs
+
+<details><summary>Men's, ladies', youth club … – <i>expand</i></summary>
+
+**Settings → Devices & services → Kegelclub → Add entry** and give it a name. Every club has its own members, fines, cash, PIN and sensors (`sensor.kegelclub_<name>_…`). In the card you choose it under “Which club?”.
 </details>
 
 **⏳ When will the next beta come?** To be honest: I build these integrations with the help of Claude (AI). How fast new betas come depends on how much Claude quota (tokens) is available. Once it is used up, I have to wait until it is refilled – no tokens, no betas. 😅 Thank you for your patience and understanding! 🙏
 
 ---
 
-## 💙 Like it?
+## 💙 Like the bowling club?
 
 ⭐ **Like the card? Give us a star:** on [GitHub](https://github.com/misterm2310/kegelclub-card), tap “⭐ Star” at the top right (free GitHub account needed) – that shows me how many people like the bowling club and helps others find it. The button is also under ⚙️ → Credits.
 
@@ -107,6 +189,26 @@ It is and stays **free**. If you like, you can send me a small donation via PayP
 
 [![PayPal](https://img.shields.io/badge/PayPal-Donate-0070BA?logo=paypal&logoColor=white)](https://paypal.me/MarcoStrickmann)
 
-Ideas → [Discussions](https://github.com/misterm2310/kegelclub-card/discussions) · Bugs → [Issues](https://github.com/misterm2310/kegelclub-card/issues) (please no real club data).
+---
+
+## 💡 Ideas, wishes and bugs
+
+- **Idea or wish?** Write it in the [Discussions](https://github.com/misterm2310/kegelclub-card/discussions).
+- **Something doesn't work?** Open an [Issue](https://github.com/misterm2310/kegelclub-card/issues) with your version (top right in the card). **Please don't send real club data!**
+
+---
+
+## 🧪 For developers
+
+<details><summary>Tests – <i>expand</i></summary>
+
+```bash
+pip install -r requirements_test.txt
+pytest
+```
+
+Plus a **UI test** in the browser (bill, all nine, waive fines, offline outbox, English, offline app): `cd tests/ui && npm install && npx playwright install chromium && node ui.test.mjs`.
+
+</details>
 
 License: MIT · by [Mister-M](https://github.com/misterm2310) · Icons: [Material Design Icons](https://pictogrammers.com) (Apache 2.0)
