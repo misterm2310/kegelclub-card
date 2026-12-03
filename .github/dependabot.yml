@@ -10,4 +10,4 @@ updates:
     commit-message:
       prefix: "Bauplan"
     labels:
-      - abhängigkeiten
+      - dependencies
