@@ -438,8 +438,8 @@ check("Club: Editor zurück auf erstes Buch entfernt „buch“", rb.changed && 
     await p.locator("kegelclub-card >> #kcnews").first().screenshot({ path: path.join(shots, "9-was-ist-neu.png") });
     await sr(`h.host.shadowRoot.getElementById("kcnews")?.remove(); return 1;`);
   }
-  check("Was ist neu: oranger Beta-Kasten „Du bist in der Beta 1.0.5-beta.1“ mit beta.1", /Du bist in der Beta 1\.0\.5-beta\.1/.test(r.box) && r.boxN === 1 && /beta\.1/.test(r.box), JSON.stringify(r));
-  check("Was ist neu: darunter höchstens 15 Neuerungen bis Version 1.0.4", r.n > 0 && r.n <= 15 && /bis Version 1\.0\.4/.test(r.head) && !r.ver, JSON.stringify(r));
+  check("Was ist neu: offizielle Version = kein Beta-Kasten", !r.box && r.boxN === 0, JSON.stringify(r));
+  check("Was ist neu: höchstens 15 Neuerungen bis Version 1.0.5, offizielle 1.0.5 ganz oben", r.n > 0 && r.n <= 15 && /bis Version 1\.0\.5/.test(r.head) && !r.ver, JSON.stringify(r));
 }
 // ⭐ Credits: Stern-Knopf ist nur ein Link zur GitHub-Seite (nichts wird übertragen)
 {
