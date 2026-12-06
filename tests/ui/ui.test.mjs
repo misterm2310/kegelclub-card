@@ -433,8 +433,13 @@ check("Club: Editor zurück auf erstes Buch entfernt „buch“", rb.changed && 
   const r = await sr(`const c = h.host; const d = document.createElement("div"); d.innerHTML = c._newsHtml();
     const box = d.querySelector(".betabox"); const lis = [...d.querySelectorAll(":scope > div > ul > li")];
     return { box: box?.textContent || "", boxN: box?.querySelectorAll("li").length || 0, n: lis.length, head: d.querySelector(":scope > div > p.small")?.textContent || "", ver: [...d.querySelectorAll("b")].some((b) => /^v\d/.test(b.textContent)) };`);
+  if (shots) { // 📸 „Was ist neu“ als Bild (nur mit SHOTS)
+    await sr(`const d = document.createElement("div"); d.id = "kcnews"; d.style.cssText = "padding:12px;background:var(--card-background-color,#fff)"; d.innerHTML = h.host._newsHtml(); h.host.shadowRoot.appendChild(d); return 1;`);
+    await p.locator("kegelclub-card >> #kcnews").first().screenshot({ path: path.join(shots, "9-was-ist-neu.png") });
+    await sr(`h.host.shadowRoot.getElementById("kcnews")?.remove(); return 1;`);
+  }
   check("Was ist neu: offizielle Version = kein Beta-Kasten", !r.box && r.boxN === 0, JSON.stringify(r));
-  check("Was ist neu: höchstens 15 Neuerungen bis Version 1.0.4, offizielle 1.0.4 ganz oben", r.n > 0 && r.n <= 15 && /bis Version 1\.0\.4/.test(r.head) && !r.ver, JSON.stringify(r));
+  check("Was ist neu: höchstens 15 Neuerungen bis Version 1.0.5, offizielle 1.0.5 ganz oben", r.n > 0 && r.n <= 15 && /bis Version 1\.0\.5/.test(r.head) && !r.ver, JSON.stringify(r));
 }
 // ⭐ Credits: Stern-Knopf ist nur ein Link zur GitHub-Seite (nichts wird übertragen)
 {
