@@ -6,7 +6,7 @@
 // - Jede Änderung (Pumpe, Einzahlung, wer da ist …) wird als kleine „Änderung“ verschickt.
 // - Klappt das Verschicken nicht (kein Netz auf der Kegelbahn), landet die Änderung im Postausgang und wird
 //   später nachgeschickt. Bis dahin rechnet die Karte selbst so, als wäre sie schon angekommen.
-const KC_VERSION = "1.0.5";
+const KC_VERSION = "1.0.6-beta.1";
 
 const MONTHS = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
 const QKEY = "kegelclub_queue";
@@ -52,6 +52,7 @@ const KC_GUIDE = [
 ];
 // 🆕 Was ist neu – das Neueste oben (wie bei der Einkaufsliste)
 const KC_NEWS = [
+  ["1.0.6-beta.1", "🔧 <b>Werkzeug-Update unter der Haube:</b> Der Wachhund Dependabot hat gemeldet, dass ein GitHub-Werkzeug (setup-node) eine neue Version hat – jetzt eingebaut. An der Karte selbst ändert sich nichts, die automatischen Prüfungen laufen nur mit frischem Werkzeug"],
   ["1.0.5", "🎉 <b>Offizielle Version 1.0.5:</b> Alles aus 1 Beta ist jetzt fest drin – Gut Holz! · 🧰 <b>Aufräumen unter der Haube</b>, an der Karte selbst ändert sich nichts · 🧪 <b>Doppelt so viele Prüfungen</b> (29 statt 15) bei jeder neuen Version · 🇬🇧 <b>Englische Anleitung komplett</b> · 🐶 <b>Wachhund Dependabot</b> meldet veraltete GitHub-Werkzeuge"],
   ["1.0.5-beta.1", "🧰 <b>Aufräumen unter der Haube</b> – an der Karte selbst ändert sich nichts, sie wird nur sicherer: 🧪 <b>Doppelt so viele Prüfungen</b> (29 statt 15): Bei jeder neuen Version testet GitHub jetzt auch die Verbindung zur Karte und Offline-App, PIN und PIN-Sperre, mehrere Clubs, die Einrichtung, Kasse ändern/löschen und die Einstellungen · 🇬🇧 <b>Englische Anleitung komplett:</b> README.en.md hat jetzt alles, was auch in der deutschen steht (Beispiel-Rechnung, Sensoren-Tabelle, Automation, mehrere Clubs …) · 🐶 <b>Wachhund Dependabot:</b> schaut einmal im Monat, ob die Werkzeuge von GitHub veraltet sind, und schlägt ein Update vor"],
   ["1.0.4", "🎉 <b>Offizielle Version 1.0.4:</b> Alles aus 2 Betas ist jetzt fest drin – Gut Holz! · ⭐ <b>Stern-Knopf</b> unter 🙏 Credits führt direkt zu GitHub · 📦 Jede Version hängt jetzt als <b>fertige ZIP-Datei</b> am Release, so zählt GitHub die Downloads mit · 📥 <b>Download-Zahl in den Credits</b>: „rund N Downloads (Stand letztes Release)“ – die Karte fragt GitHub nie selbst, es wird nichts übertragen"],
