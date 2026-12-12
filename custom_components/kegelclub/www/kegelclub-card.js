@@ -6,7 +6,7 @@
 // - Jede Änderung (Pumpe, Einzahlung, wer da ist …) wird als kleine „Änderung“ verschickt.
 // - Klappt das Verschicken nicht (kein Netz auf der Kegelbahn), landet die Änderung im Postausgang und wird
 //   später nachgeschickt. Bis dahin rechnet die Karte selbst so, als wäre sie schon angekommen.
-const KC_VERSION = "1.0.6-beta.1";
+const KC_VERSION = "1.0.6-beta.2";
 
 const MONTHS = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
 const QKEY = "kegelclub_queue";
@@ -52,6 +52,7 @@ const KC_GUIDE = [
 ];
 // 🆕 Was ist neu – das Neueste oben (wie bei der Einkaufsliste)
 const KC_NEWS = [
+  ["1.0.6-beta.2", "🧹 <b>Kasse aufgeräumt:</b> Unter „Wer schuldet was“ steht beim Namen keine graue Zeile <b>„bezahlt …“</b> mehr – die bisher gezahlte Summe hat neben dem roten offenen Betrag nur verwirrt. Jetzt siehst du nur noch, was wirklich offen ist"],
   ["1.0.6-beta.1", "🔧 <b>Werkzeug-Update unter der Haube:</b> Der Wachhund Dependabot hat gemeldet, dass ein GitHub-Werkzeug (setup-node) eine neue Version hat – jetzt eingebaut. An der Karte selbst ändert sich nichts, die automatischen Prüfungen laufen nur mit frischem Werkzeug"],
   ["1.0.5", "🎉 <b>Offizielle Version 1.0.5:</b> Alles aus 1 Beta ist jetzt fest drin – Gut Holz! · 🧰 <b>Aufräumen unter der Haube</b>, an der Karte selbst ändert sich nichts · 🧪 <b>Doppelt so viele Prüfungen</b> (29 statt 15) bei jeder neuen Version · 🇬🇧 <b>Englische Anleitung komplett</b> · 🐶 <b>Wachhund Dependabot</b> meldet veraltete GitHub-Werkzeuge"],
   ["1.0.5-beta.1", "🧰 <b>Aufräumen unter der Haube</b> – an der Karte selbst ändert sich nichts, sie wird nur sicherer: 🧪 <b>Doppelt so viele Prüfungen</b> (29 statt 15): Bei jeder neuen Version testet GitHub jetzt auch die Verbindung zur Karte und Offline-App, PIN und PIN-Sperre, mehrere Clubs, die Einrichtung, Kasse ändern/löschen und die Einstellungen · 🇬🇧 <b>Englische Anleitung komplett:</b> README.en.md hat jetzt alles, was auch in der deutschen steht (Beispiel-Rechnung, Sensoren-Tabelle, Automation, mehrere Clubs …) · 🐶 <b>Wachhund Dependabot:</b> schaut einmal im Monat, ob die Werkzeuge von GitHub veraltet sind, und schlägt ein Update vor"],
@@ -2198,7 +2199,7 @@ ${scope} .ksf{text-align:center;font-size:10px;color:#999;margin-top:12px}`;
     if (!d.pin) h += `<div class="tip">💡 Tipp: Mit einer <b>PIN</b> (⚙️ → Schutz) öffnet sich die Kasse nur noch mit PIN – und fertige Abende lassen sich nur noch mit PIN ändern.</div>`;
     const debtors = s.people.filter((p) => p.debt > 0.004).sort((a, b) => b.debt - a.debt);
     h += this._gh("account-cash-outline", "var(--kc-red)", "Wer schuldet was", debtors.length ? this._m(s.open, "neg") : "");
-    h += debtors.length ? debtors.map((p) => (`<div class="item click" style="--cc:${mcol(d, p.id)}" data-a="open" data-k="pay" data-id="${esc(p.id)}" title="Antippen = Teilbetrag"><div class="n"><b data-noicon>${esc(p.name)}</b><div class="meta">${p.guest ? `<span class="tag">Gast</span>` : ""}<span class="tag">bezahlt ${money(p.paid)}</span></div></div><div class="amt">${this._m(p.debt, "neg")}</div>
+    h += debtors.length ? debtors.map((p) => (`<div class="item click" style="--cc:${mcol(d, p.id)}" data-a="open" data-k="pay" data-id="${esc(p.id)}" title="Antippen = Teilbetrag"><div class="n"><b data-noicon>${esc(p.name)}</b>${p.guest ? `<div class="meta"><span class="tag">Gast</span></div>` : ""}</div><div class="amt">${this._m(p.debt, "neg")}</div>
         <button class="iconbtn okbtn" data-a="payall" data-id="${esc(p.id)}" title="✓ Hat alles bezahlt" aria-label="bezahlt">${ic("check-bold")}${this._lb("bezahlt")}</button></div>` + (this._open?.kind === "pay" && this._open.id === p.id ? this._payForm(p) : ""))).join("") : `<div class="empty">Alle haben bezahlt 🎉</div>`;
     // ＋ Einzahlung / − Ausgabe – zum Einklappen (Standard zu, jedes Gerät merkt es sich)
     const mem = d.members.filter((m) => m.active !== false);

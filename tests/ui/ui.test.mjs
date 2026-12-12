@@ -180,6 +180,7 @@ check("Kegelkasse (Bahn nur für abgeschlossene Abende)", (await heroBig()) === 
 check("Kegelbahn als eigene Zeile in den Buchungen", await sr(`return [...h.querySelectorAll('.item b')].filter((x) => /^Kegelbahn /.test(x.textContent)).length === 3;`));
 check("Schuldner-Liste da", await sr(`return h.querySelectorAll('[data-a="open"][data-k="pay"]').length >= 3;`), await sr(`return h.querySelectorAll('[data-a="open"][data-k="pay"]').length;`));
 check("Kasse: kein „Guthaben“, „Buchen“ ist zugeklappt", await sr(`return !/Guthaben/.test(h.textContent) && !!h.querySelector('[data-a="kfold"]') && !h.querySelector('form[data-a="kadd"]');`));
+check("Kasse: bei „Wer schuldet was“ keine graue „bezahlt …“-Zeile mehr", await sr(`const it = [...h.querySelectorAll('.item[data-k="pay"]')]; return it.length > 0 && !it.some((e) => /bezahlt/.test(e.querySelector(".n")?.textContent || ""));`));
 await shot("3-kasse.png");
 // 🧮 Taschenrechner auf der Kasse
 await tap('[data-a="calc"]');
@@ -438,7 +439,7 @@ check("Club: Editor zurück auf erstes Buch entfernt „buch“", rb.changed && 
     await p.locator("kegelclub-card >> #kcnews").first().screenshot({ path: path.join(shots, "9-was-ist-neu.png") });
     await sr(`h.host.shadowRoot.getElementById("kcnews")?.remove(); return 1;`);
   }
-  check("Was ist neu: oranger Beta-Kasten „Du bist in der Beta 1.0.6-beta.1“ mit beta.1", /Du bist in der Beta 1\.0\.6-beta\.1/.test(r.box) && r.boxN === 1 && /beta\.1/.test(r.box), JSON.stringify(r));
+  check("Was ist neu: oranger Beta-Kasten „Du bist in der Beta 1.0.6-beta.2“ mit beta.2 und beta.1", /Du bist in der Beta 1\.0\.6-beta\.2/.test(r.box) && r.boxN === 2 && /beta\.2/.test(r.box) && /beta\.1/.test(r.box), JSON.stringify(r));
   check("Was ist neu: darunter höchstens 15 Neuerungen bis Version 1.0.5", r.n > 0 && r.n <= 15 && /bis Version 1\.0\.5/.test(r.head) && !r.ver, JSON.stringify(r));
 }
 // ⭐ Credits: Stern-Knopf ist nur ein Link zur GitHub-Seite (nichts wird übertragen)
