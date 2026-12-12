@@ -575,5 +575,8 @@
  "nach 30 Minuten im laufenden Abend · Standard an": "after 30 minutes into the evening · on by default",
  "Läuft der Kegelabend seit 30 Minuten und „Grundbetrag kassiert“ wurde noch nicht gedrückt, steht oben ein kleiner Hinweis mit „Jetzt kassieren“. Mit ✕ ist er für diesen Abend weg.": "If the evening has been running for 30 minutes and “Base fee collected” has not been pressed yet, a small hint with “Collect now” appears at the top. ✕ hides it for this evening.",
  "Live-Rekorde im laufenden Abend": "Live records during the evening",
- "„Heute 12× Pumpe · Rekord 18“ · Standard an": "“Today 12× gutter ball · record 18” · on by default"
+ "„Heute 12× Pumpe · Rekord 18“ · Standard an": "“Today 12× gutter ball · record 18” · on by default",
+ "Hinweis:": "Note:",
+ "Diese Übersicht der Kegelrunde ist ohne Gewähr.": "This overview of the bowling group comes without guarantee.",
+ "<b>Hinweis:</b> Diese Übersicht der Kegelrunde ist ohne Gewähr.": "<b>Note:</b> This overview of the bowling group comes without guarantee."
 }
