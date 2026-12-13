@@ -30,7 +30,7 @@ One click opens it right in your Home Assistant: [![Open in HACS](https://my.hom
 - 🚫 **No credit, only debts**: whoever pays more than they owe stays at 0 € – the money simply stays in the cash box.
 - 🎯 **Game mode** during the evening: only players, only fines, swipe sideways = next player.
 - 📊 **Statistics** (one year or all years): overview with previous-year comparison and records, kings, cash history · people with their own detail page · evening-by-evening table · fines by type and a “who got what” table.
-- 📤 **Print & share**: print an evening's bill, share a real PDF (iPhone: Share → Print), QR code for phones or plain text. A short ⚖️ note sits at the bottom of every PDF and printout (see below). 📸 Member photos.
+- 📤 **Print & share**: print an evening's bill, share a real PDF (iPhone: Share → Print), QR code for phones or plain text. A short ⚖️ “no guarantee” note sits at the bottom of every PDF and printout. 📸 Member photos.
 - 🏠 **About the club**: name, founding date (with a greeting on the anniversary), lane, schedule, notes. ✉️ E-mail per member and “Mail everyone”. 💡 The screen stays on during the evening.
 - 📥 **Move from the “Alle Neune” app** – with all old evenings, fines and the complete cash.
 - 📱 **Offline app** for the bowling alley, 🔒 **PIN lock** (unlocking also works offline), 💾 **backup**, 📜 **history**.
@@ -179,10 +179,9 @@ actions:
 
 ---
 
-## ⚖️ Note: no guarantee and privacy
+## ⚖️ Note
 
-- **No guarantee:** the bowling club card is an overview for your bowling group – not bookkeeping, not a receipt. Users are responsible for the correctness of their entries. The same note is printed at the bottom of every PDF and printout.
-- **Privacy:** the bill, PDF, QR code and text contain names and amounts. Please share them only with members of the group – sharing is at your own risk. The card keeps everything locally in your Home Assistant and sends nothing to the internet.
+This overview of the bowling group comes without guarantee – the same sentence is printed at the bottom of every PDF and printout.
 
 ---
 

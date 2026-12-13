@@ -6,7 +6,7 @@
 // - Jede Änderung (Pumpe, Einzahlung, wer da ist …) wird als kleine „Änderung“ verschickt.
 // - Klappt das Verschicken nicht (kein Netz auf der Kegelbahn), landet die Änderung im Postausgang und wird
 //   später nachgeschickt. Bis dahin rechnet die Karte selbst so, als wäre sie schon angekommen.
-const KC_VERSION = "1.0.6-beta.3";
+const KC_VERSION = "1.0.6";
 
 const MONTHS = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
 const QKEY = "kegelclub_queue";
@@ -52,6 +52,7 @@ const KC_GUIDE = [
 ];
 // 🆕 Was ist neu – das Neueste oben (wie bei der Einkaufsliste)
 const KC_NEWS = [
+  ["1.0.6", "🎉 <b>Offizielle Version 1.0.6:</b> Alles aus 3 Betas ist jetzt fest drin – Gut Holz! · ⚖️ <b>Hinweis unten auf PDF und Ausdruck:</b> „Diese Übersicht der Kegelrunde ist ohne Gewähr.“ · 🧹 <b>Kasse aufgeräumt:</b> keine graue „bezahlt …“-Zeile mehr unter „Wer schuldet was“, nur noch der offene Betrag · 🔧 <b>Werkzeug-Update</b> unter der Haube (setup-node 7)"],
   ["1.0.6-beta.3", "⚖️ <b>Hinweis unten auf PDF und Ausdruck:</b> „Diese Übersicht der Kegelrunde ist ohne Gewähr.“ – ein kleiner grauer Kasten über „Erstellt mit Kegelclub“"],
   ["1.0.6-beta.2", "🧹 <b>Kasse aufgeräumt:</b> Unter „Wer schuldet was“ steht beim Namen keine graue Zeile <b>„bezahlt …“</b> mehr – die bisher gezahlte Summe hat neben dem roten offenen Betrag nur verwirrt. Jetzt siehst du nur noch, was wirklich offen ist"],
   ["1.0.6-beta.1", "🔧 <b>Werkzeug-Update unter der Haube:</b> Der Wachhund Dependabot hat gemeldet, dass ein GitHub-Werkzeug (setup-node) eine neue Version hat – jetzt eingebaut. An der Karte selbst ändert sich nichts, die automatischen Prüfungen laufen nur mit frischem Werkzeug"],
