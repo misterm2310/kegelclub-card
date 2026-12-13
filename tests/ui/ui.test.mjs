@@ -163,6 +163,13 @@ const pdfPath = path.join(process.env.SHOTS || "/tmp", "abrechnung-test.pdf");
 await dl.saveAs(pdfPath);
 const pdfHead = fs.readFileSync(pdfPath).subarray(0, 5).toString();
 check("PDF ist eine echte PDF-Datei", pdfHead === "%PDF-", pdfHead);
+{ // ⚖️ Hinweis „ohne Gewähr“ steht in PDF und Vorschau, nie „Verein“ oder „Quittung“
+  const pdfTxt = [...fs.readFileSync(pdfPath).toString("latin1").matchAll(/\(((?:\\.|[^\\)])*)\) Tj/g)] // alle Texte der PDF, Zeilen zusammen
+    .map((x) => x[1].replace(/\\([0-7]{3})/g, (_, o) => String.fromCharCode(parseInt(o, 8))).replace(/\\(.)/g, "$1")).join(" ");
+  check("PDF: Hinweis „Diese Übersicht der Kegelrunde ist ohne Gewähr.“ steht drin", /Hinweis: Diese Übersicht der Kegelrunde ist ohne Gewähr\./.test(pdfTxt) && !/Verein|Quittung/i.test(pdfTxt), pdfTxt.slice(-200));
+  const prev = await sr(`return h.querySelector('.kcprev .ksnote')?.textContent || "";`);
+  check("Vorschau: Hinweis-Kasten „ohne Gewähr“", /Hinweis: Diese Übersicht der Kegelrunde ist ohne Gewähr\./.test(prev) && !/Verein/i.test(prev), prev);
+}
 await tap('[data-a="back"]');
 check("Zurück aus Teilen landet wieder am Abend", await sr(`return !!h.querySelector('.bill');`));
 // ⚠️ Abschließen mit Offenen fragt nach (hier: Nein)
@@ -180,6 +187,7 @@ check("Kegelkasse (Bahn nur für abgeschlossene Abende)", (await heroBig()) === 
 check("Kegelbahn als eigene Zeile in den Buchungen", await sr(`return [...h.querySelectorAll('.item b')].filter((x) => /^Kegelbahn /.test(x.textContent)).length === 3;`));
 check("Schuldner-Liste da", await sr(`return h.querySelectorAll('[data-a="open"][data-k="pay"]').length >= 3;`), await sr(`return h.querySelectorAll('[data-a="open"][data-k="pay"]').length;`));
 check("Kasse: kein „Guthaben“, „Buchen“ ist zugeklappt", await sr(`return !/Guthaben/.test(h.textContent) && !!h.querySelector('[data-a="kfold"]') && !h.querySelector('form[data-a="kadd"]');`));
+check("Kasse: bei „Wer schuldet was“ keine graue „bezahlt …“-Zeile mehr", await sr(`const it = [...h.querySelectorAll('.item[data-k="pay"]')]; return it.length > 0 && !it.some((e) => /bezahlt/.test(e.querySelector(".n")?.textContent || ""));`));
 await shot("3-kasse.png");
 // 🧮 Taschenrechner auf der Kasse
 await tap('[data-a="calc"]');
@@ -439,7 +447,7 @@ check("Club: Editor zurück auf erstes Buch entfernt „buch“", rb.changed && 
     await sr(`h.host.shadowRoot.getElementById("kcnews")?.remove(); return 1;`);
   }
   check("Was ist neu: offizielle Version = kein Beta-Kasten", !r.box && r.boxN === 0, JSON.stringify(r));
-  check("Was ist neu: höchstens 15 Neuerungen bis Version 1.0.5, offizielle 1.0.5 ganz oben", r.n > 0 && r.n <= 15 && /bis Version 1\.0\.5/.test(r.head) && !r.ver, JSON.stringify(r));
+  check("Was ist neu: höchstens 15 Neuerungen bis Version 1.0.6, offizielle 1.0.6 ganz oben", r.n > 0 && r.n <= 15 && /bis Version 1\.0\.6/.test(r.head) && !r.ver, JSON.stringify(r));
 }
 // ⭐ Credits: Stern-Knopf ist nur ein Link zur GitHub-Seite (nichts wird übertragen)
 {

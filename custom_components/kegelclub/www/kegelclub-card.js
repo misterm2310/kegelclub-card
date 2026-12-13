@@ -6,7 +6,7 @@
 // - Jede Änderung (Pumpe, Einzahlung, wer da ist …) wird als kleine „Änderung“ verschickt.
 // - Klappt das Verschicken nicht (kein Netz auf der Kegelbahn), landet die Änderung im Postausgang und wird
 //   später nachgeschickt. Bis dahin rechnet die Karte selbst so, als wäre sie schon angekommen.
-const KC_VERSION = "1.0.5";
+const KC_VERSION = "1.0.6";
 
 const MONTHS = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
 const QKEY = "kegelclub_queue";
@@ -52,6 +52,10 @@ const KC_GUIDE = [
 ];
 // 🆕 Was ist neu – das Neueste oben (wie bei der Einkaufsliste)
 const KC_NEWS = [
+  ["1.0.6", "🎉 <b>Offizielle Version 1.0.6:</b> Alles aus 3 Betas ist jetzt fest drin – Gut Holz! · ⚖️ <b>Hinweis unten auf PDF und Ausdruck:</b> „Diese Übersicht der Kegelrunde ist ohne Gewähr.“ · 🧹 <b>Kasse aufgeräumt:</b> keine graue „bezahlt …“-Zeile mehr unter „Wer schuldet was“, nur noch der offene Betrag · 🔧 <b>Werkzeug-Update</b> unter der Haube (setup-node 7)"],
+  ["1.0.6-beta.3", "⚖️ <b>Hinweis unten auf PDF und Ausdruck:</b> „Diese Übersicht der Kegelrunde ist ohne Gewähr.“ – ein kleiner grauer Kasten über „Erstellt mit Kegelclub“"],
+  ["1.0.6-beta.2", "🧹 <b>Kasse aufgeräumt:</b> Unter „Wer schuldet was“ steht beim Namen keine graue Zeile <b>„bezahlt …“</b> mehr – die bisher gezahlte Summe hat neben dem roten offenen Betrag nur verwirrt. Jetzt siehst du nur noch, was wirklich offen ist"],
+  ["1.0.6-beta.1", "🔧 <b>Werkzeug-Update unter der Haube:</b> Der Wachhund Dependabot hat gemeldet, dass ein GitHub-Werkzeug (setup-node) eine neue Version hat – jetzt eingebaut. An der Karte selbst ändert sich nichts, die automatischen Prüfungen laufen nur mit frischem Werkzeug"],
   ["1.0.5", "🎉 <b>Offizielle Version 1.0.5:</b> Alles aus 1 Beta ist jetzt fest drin – Gut Holz! · 🧰 <b>Aufräumen unter der Haube</b>, an der Karte selbst ändert sich nichts · 🧪 <b>Doppelt so viele Prüfungen</b> (29 statt 15) bei jeder neuen Version · 🇬🇧 <b>Englische Anleitung komplett</b> · 🐶 <b>Wachhund Dependabot</b> meldet veraltete GitHub-Werkzeuge"],
   ["1.0.5-beta.1", "🧰 <b>Aufräumen unter der Haube</b> – an der Karte selbst ändert sich nichts, sie wird nur sicherer: 🧪 <b>Doppelt so viele Prüfungen</b> (29 statt 15): Bei jeder neuen Version testet GitHub jetzt auch die Verbindung zur Karte und Offline-App, PIN und PIN-Sperre, mehrere Clubs, die Einrichtung, Kasse ändern/löschen und die Einstellungen · 🇬🇧 <b>Englische Anleitung komplett:</b> README.en.md hat jetzt alles, was auch in der deutschen steht (Beispiel-Rechnung, Sensoren-Tabelle, Automation, mehrere Clubs …) · 🐶 <b>Wachhund Dependabot:</b> schaut einmal im Monat, ob die Werkzeuge von GitHub veraltet sind, und schlägt ein Update vor"],
   ["1.0.4", "🎉 <b>Offizielle Version 1.0.4:</b> Alles aus 2 Betas ist jetzt fest drin – Gut Holz! · ⭐ <b>Stern-Knopf</b> unter 🙏 Credits führt direkt zu GitHub · 📦 Jede Version hängt jetzt als <b>fertige ZIP-Datei</b> am Release, so zählt GitHub die Downloads mit · 📥 <b>Download-Zahl in den Credits</b>: „rund N Downloads (Stand letztes Release)“ – die Karte fragt GitHub nie selbst, es wird nichts übertragen"],
@@ -629,6 +633,11 @@ function kcPdfRgb(hex, fallback = [0.33, 0.43, 0.48]) {
 
 // 📄 Die Einkaufsliste als PDF (Uint8Array). m = Daten aus _printModel; t = Übersetzer für feste Wörter
 
+// ⚖️ Hinweis unten auf PDF, Ausdruck und Vorschau: Übersicht ohne Gewähr (Kegelrunde, kein Verein)
+const KC_BILL_NOTES = [
+  ["Hinweis:", "Diese Übersicht der Kegelrunde ist ohne Gewähr."],
+];
+
 // 📄 Die Abrechnung eines Kegelabends als PDF (Uint8Array). m = Daten aus _billModel
 function kcBillPdf(m) {
   const PW = 595.28, PH = 841.89, M = 36, BOTTOM = M + 22;
@@ -686,6 +695,22 @@ function kcBillPdf(m) {
   y -= 8;
   if (y - 16 * m.sums.length < BOTTOM) { newPage(); y = PH - M - 10; }
   for (const [label, val] of m.sums) { text(M, y, kcPdfChars(label), 10.5, false); right(PW - M, y, kcPdfChars(val), 10.5, true); y -= 16; }
+  // ⚖️ Hinweis-Kasten ganz unten auf der letzten Seite (passt er nicht mehr drauf: neue Seite)
+  const NW = PW - 2 * M - 16, notes = KC_BILL_NOTES.map(([h, t]) => { const head = kcPdfChars(kcT(h)); return [head, kcPdfWrap(kcPdfChars(`${head} ${kcT(t)}`), false, 7.5, NW)]; });
+  const noteH = notes.reduce((x, n) => x + n[1].length * 9.5, 0) + (notes.length - 1) * 3 + 12;
+  if (y - 6 - noteH < BOTTOM) newPage();
+  let ny = BOTTOM + noteH;
+  fill(M, BOTTOM, PW - 2 * M, noteH, [0.96, 0.96, 0.96]);
+  fill(M, BOTTOM, 2, noteH, accent);
+  ny -= 12;
+  for (const [head, ls] of notes) {
+    ls.forEach((l, k) => {
+      if (k === 0 && l.startsWith(head)) { text(M + 8, ny, head, 7.5, true, [0.3, 0.3, 0.3]); text(M + 8 + kcPdfWidth(`${head} `, true, 7.5), ny, l.slice(head.length + 1), 7.5, false, [0.35, 0.35, 0.35]); }
+      else text(M + 8, ny, l, 7.5, false, [0.35, 0.35, 0.35]);
+      ny -= 9.5;
+    });
+    ny -= 3;
+  }
   // 🔢 Fußzeile auf jeder Seite
   pages.forEach((pg, k) => {
     ops = pg;
@@ -2074,7 +2099,7 @@ class KegelclubCard extends HTMLElement {
   _billSheet(m) {
     return `<div class="kcsheet"><div class="ksh"><div>${m.club ? `<div class="ksc">${esc(m.club)}</div>` : ""}<div class="kst">${esc(m.title)}</div><div class="kss">${esc(m.sub)}</div><div class="kss">${esc(m.by)}</div></div><div class="ksn">${esc(m.bigVal)}</div></div><div class="ksbar"></div>
       <table class="kstab"><tr><th>Name</th><th>Status</th><th>Grundbetrag</th><th>Strafen</th><th>Betrag</th></tr>${m.rows.map((r) => `<tr class="${r.here ? "" : "ksaway"}"><td><b>${esc(r.name)}</b></td><td>${esc(r.status)}</td><td class="${r.base ? (r.baseOk ? "ok" : "no") : ""}">${r.base ? `${esc(r.base)} ${r.baseOk ? "✓" : "offen"}` : ""}</td><td class="det">${esc(r.detail)}</td><td class="amt ${r.paid ? "ok" : r.open ? "no" : ""}"><b>${esc(r.amount)}</b>${r.paidTxt ? `<small>${esc(r.paidTxt)}</small>` : ""}</td></tr>`).join("")}</table>
-      <table class="kssum">${m.sums.map(([l, v]) => `<tr><td>${esc(l)}</td><td>${esc(v)}</td></tr>`).join("")}</table><div class="ksf">Erstellt mit Kegelclub</div></div>`;
+      <table class="kssum">${m.sums.map(([l, v]) => `<tr><td>${esc(l)}</td><td>${esc(v)}</td></tr>`).join("")}</table><div class="ksnote">${KC_BILL_NOTES.map(([h, t]) => `<p><b>${h}</b> ${t}</p>`).join("")}</div><div class="ksf">Erstellt mit Kegelclub</div></div>`;
   }
   _billCss(scope) {
     return `${scope} .kcsheet{font:13px/1.35 Roboto,Helvetica,Arial,sans-serif;color:#222;background:#fff;padding:14px;border-radius:10px}
@@ -2085,6 +2110,7 @@ ${scope} .kstab td{border-bottom:1px solid #ddd;padding:5px 4px;vertical-align:t
 ${scope} .kstab td.amt{text-align:right;white-space:nowrap}${scope} .kstab th:last-child{text-align:right}${scope} .kstab td.amt small{display:block;font-size:9.5px}
 ${scope} .kstab .ok{color:#2e7d32}${scope} .kstab .no{color:#c62828}${scope} .kstab tr.ksaway td{color:#888}
 ${scope} .kssum{margin:10px 0 0 auto;border-collapse:collapse}${scope} .kssum td{padding:2px 4px;font-size:12.5px}${scope} .kssum td:last-child{text-align:right;font-weight:700;padding-left:18px}
+${scope} .ksnote{margin-top:14px;padding:6px 9px;background:#f5f5f5;border-left:2px solid #fb8c00;border-radius:4px;font-size:9.5px;line-height:1.35;color:#555}${scope} .ksnote p{margin:2px 0}${scope} .ksnote b{color:#444}
 ${scope} .ksf{text-align:center;font-size:10px;color:#999;margin-top:12px}`;
   }
   _sharePage(d) {
@@ -2197,7 +2223,7 @@ ${scope} .ksf{text-align:center;font-size:10px;color:#999;margin-top:12px}`;
     if (!d.pin) h += `<div class="tip">💡 Tipp: Mit einer <b>PIN</b> (⚙️ → Schutz) öffnet sich die Kasse nur noch mit PIN – und fertige Abende lassen sich nur noch mit PIN ändern.</div>`;
     const debtors = s.people.filter((p) => p.debt > 0.004).sort((a, b) => b.debt - a.debt);
     h += this._gh("account-cash-outline", "var(--kc-red)", "Wer schuldet was", debtors.length ? this._m(s.open, "neg") : "");
-    h += debtors.length ? debtors.map((p) => (`<div class="item click" style="--cc:${mcol(d, p.id)}" data-a="open" data-k="pay" data-id="${esc(p.id)}" title="Antippen = Teilbetrag"><div class="n"><b data-noicon>${esc(p.name)}</b><div class="meta">${p.guest ? `<span class="tag">Gast</span>` : ""}<span class="tag">bezahlt ${money(p.paid)}</span></div></div><div class="amt">${this._m(p.debt, "neg")}</div>
+    h += debtors.length ? debtors.map((p) => (`<div class="item click" style="--cc:${mcol(d, p.id)}" data-a="open" data-k="pay" data-id="${esc(p.id)}" title="Antippen = Teilbetrag"><div class="n"><b data-noicon>${esc(p.name)}</b>${p.guest ? `<div class="meta"><span class="tag">Gast</span></div>` : ""}</div><div class="amt">${this._m(p.debt, "neg")}</div>
         <button class="iconbtn okbtn" data-a="payall" data-id="${esc(p.id)}" title="✓ Hat alles bezahlt" aria-label="bezahlt">${ic("check-bold")}${this._lb("bezahlt")}</button></div>` + (this._open?.kind === "pay" && this._open.id === p.id ? this._payForm(p) : ""))).join("") : `<div class="empty">Alle haben bezahlt 🎉</div>`;
     // ＋ Einzahlung / − Ausgabe – zum Einklappen (Standard zu, jedes Gerät merkt es sich)
     const mem = d.members.filter((m) => m.active !== false);
