@@ -29,7 +29,7 @@ Ein Klick öffnet es direkt in deinem Home Assistant: [![In HACS öffnen](https:
 - 🧮 **Taschenrechner** wie bei Fixkosten auf Kasse und nach „Abend abschließen“ – auf der Kasse geht das Ergebnis direkt als Einzahlung oder Ausgabe.
 - 🚫 **Kein Guthaben, nur Schulden**: Wer mehr zahlt, als er schuldet, steht auf 0 € – das Geld liegt einfach in der Kasse.
 - 🎯 **Spielmodus** am Kegelabend: nur wer kegelt, nur Strafen, seitlich wischen = nächster Spieler.
-- 📊 **Statistik** (ein Jahr oder alle Jahre): Überblick mit Vergleich zum Vorjahr und Rekorden, Könige, Kasse-Verlauf · Personen mit eigener Detailseite · Tabelle Abend für Abend · Strafen nach Art und „Wer hat was?“-Tabelle. Im Look der Einkaufsliste: Jahr oben antippen, lila Reiter, Balken und Kasse als Monats-Säulen.
+- 📊 **Statistik** (ein Jahr oder alle Jahre): Überblick mit Vergleich zum Vorjahr und Rekorden, Könige, Kasse-Verlauf · Personen mit eigener Detailseite · Tabelle Abend für Abend · Strafen nach Art und „Wer hat was?“-Tabelle. Im Look der Einkaufsliste: Jahr oben per Ausklappliste, lila Reiter, Balken und Kasse als Monats-Säulen.
 - 📤 **Drucken & Teilen**: Abrechnung eines Abends drucken, als echte PDF teilen (iPhone: Teilen → Drucken), als QR-Code fürs Handy oder als Text. Unten auf PDF und Ausdruck steht ein kurzer ⚖️ Hinweis „ohne Gewähr“. 📸 Fotos für Mitglieder.
 - 🏠 **Über den Club**: Name, Gründung (mit Glückwunsch am Jahrestag), Bahn, Termin, Notizen. ✉️ E-Mail je Mitglied und „Mail an alle“. 💡 Bildschirm bleibt beim Kegelabend an.
 - 📥 **Umzug aus der App „Alle Neune“** – mit allen alten Abenden, Strafen und der kompletten Kasse.

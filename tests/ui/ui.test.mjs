@@ -250,12 +250,12 @@ check("Abend aus Statistik: Zurück landet wieder in Statistik", await sr(`retur
 await tap('[data-a="stattab"][data-v="fines"]');
 check("Statistik Strafen: Matrix", await sr(`return h.querySelectorAll('table.matrix td').length > 0 && !!h.querySelector('.pie .disc');`));
 await shot("4e-statistik-strafen.png");
-await tap('[data-a="yearpick"][data-v="0"]');
+await p.locator("#c1").locator('select[data-a="yearpick"]').selectOption("0"); await p.waitForTimeout(150);
 await tap('[data-a="stattab"][data-v="over"]');
-check("Statistik alle Jahre (Chip „Alle Jahre“ aktiv)", await sr(`return /Alle Jahre/.test(h.querySelector('.yearnav .btn.main').textContent) && h.querySelectorAll('.kpis .tile').length >= 4;`));
+check("Statistik alle Jahre (Ausklappliste „Alle Jahre“ ganz oben und gewählt)", await sr(`const s = h.querySelector('.yearnav select'); return s.value === "0" && /Alle Jahre/.test(s.options[0].textContent) && !h.querySelector('.yearnav .btn') && h.querySelectorAll('.kpis .tile').length >= 4;`));
 // 🎨 1.0.7-beta.1: Look wie Statistik der Einkaufsliste
-check("Statistik-Look wie Einkaufsliste: lila Reiter-Pillen, Jahr-Chips, Emoji-Überschriften, Kasse als Säulen", await sr(`return h.querySelectorAll('.st .sttabs .tab').length === 4 && !!h.querySelector('.st .sttabs .tab.active') && h.querySelectorAll('.st .yrchips .btn').length >= 2 && h.querySelectorAll('.st h4.sth .em').length >= 3 && !h.querySelector('.st .ghead');`));
-await tap('.yearnav [data-a="yearpick"]:nth-child(2)');
+check("Statistik-Look wie Einkaufsliste: lila Reiter-Pillen, Jahr-Chips, Emoji-Überschriften, Kasse als Säulen", await sr(`return h.querySelectorAll('.st .sttabs .tab').length === 4 && !!h.querySelector('.st .sttabs .tab.active') && h.querySelectorAll('.st .yrsel select option').length >= 2 && h.querySelectorAll('.st h4.sth .em').length >= 3 && !h.querySelector('.st .ghead');`));
+await p.locator("#c1").locator('select[data-a="yearpick"]').selectOption({ index: 1 }); await p.waitForTimeout(150);
 check("Kein Reiter „Mitglieder“ mehr", await sr(`return !h.querySelector('[data-a="tab"][data-v="edit"]');`));
 await tap('[data-a="tab"][data-v="set"]');
 await tap('.lgbox >> nth=0');
@@ -449,7 +449,7 @@ check("Club: Editor zurück auf erstes Buch entfernt „buch“", rb.changed && 
     await p.locator("kegelclub-card >> #kcnews").first().screenshot({ path: path.join(shots, "9-was-ist-neu.png") });
     await sr(`h.host.shadowRoot.getElementById("kcnews")?.remove(); return 1;`);
   }
-  check("Was ist neu: oranger Beta-Kasten „Du bist in der Beta 1.0.7-beta.1“ mit beta.1", /Du bist in der Beta 1\.0\.7-beta\.1/.test(r.box) && r.boxN === 1 && /beta\.1/.test(r.box), JSON.stringify(r));
+  check("Was ist neu: oranger Beta-Kasten „Du bist in der Beta 1.0.7-beta.2“ mit beta.1 + beta.2", /Du bist in der Beta 1\.0\.7-beta\.2/.test(r.box) && r.boxN === 2 && /beta\.1/.test(r.box), JSON.stringify(r));
   check("Was ist neu: darunter höchstens 15 Neuerungen bis Version 1.0.6", r.n > 0 && r.n <= 15 && /bis Version 1\.0\.6/.test(r.head) && !r.ver, JSON.stringify(r));
 }
 // ⭐ Credits: Stern-Knopf ist nur ein Link zur GitHub-Seite (nichts wird übertragen)

@@ -6,7 +6,7 @@
 // - Jede Änderung (Pumpe, Einzahlung, wer da ist …) wird als kleine „Änderung“ verschickt.
 // - Klappt das Verschicken nicht (kein Netz auf der Kegelbahn), landet die Änderung im Postausgang und wird
 //   später nachgeschickt. Bis dahin rechnet die Karte selbst so, als wäre sie schon angekommen.
-const KC_VERSION = "1.0.7-beta.1";
+const KC_VERSION = "1.0.7-beta.2";
 
 const MONTHS = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
 const QKEY = "kegelclub_queue";
@@ -39,7 +39,7 @@ const KC_GUIDE = [
   { icon: "hand-okay", title: "Heute keine Strafen berechnen", text: `Ausflug, Weihnachtsfeier, Geburtstag? Im Abend (oder später in der Liste der Abende) den Schalter <b>„Heute keine Strafen berechnen“</b> an: Gezählt wird trotzdem (für die Statistik), bezahlt wird nur der Grundbetrag.` },
   { icon: "calculator-variant-outline", title: "Taschenrechner", text: `Oben auf <b>🧮</b> tippen – den Knopf gibt es auf dem Reiter <b>„Kasse“</b> und nach <b>„Abend abschließen“</b> (bei „In Kasse buchen“). Rechnet mit + − × ÷ und %. <b>K</b> setzt den Kassenstand ein (Kasse). Unten: <b>„Als Einzahlung“</b> bzw. <b>„Als Ausgabe“</b> trägt das Ergebnis ins Buchen-Feld der Kasse ein, <b>„Kopieren“</b> z. B. für WhatsApp. Am PC geht auch die <b>Tastatur</b> (Ziffern, + − * /, Enter, Esc).` },
   { icon: "bank-outline", title: "Kegelkasse", text: `Reiter <b>„Kasse“</b>: oben der <b>Kassenstand</b>, darunter <b>„Wer schuldet was“</b>. Hat jemand bezahlt: <b>grünen Haken ✓</b> antippen – dann ist alles beglichen (Rückgängig geht 8 Sekunden lang). Teilbetrag? Auf die Person tippen.<br><b>＋ Einzahlung</b> und <b>− Ausgabe</b> (z. B. Kegelfahrt, Essen) für alles andere. Die Kegelbahn bucht sich je nach Einstellung selbst.<br><b>„Soll“</b> = Kasse + was noch offen ist.` },
-  { icon: "chart-bar", title: "Statistik & Ehrungen", text: `Reiter <b>„Statistik“</b>: oben das Jahr antippen (oder „Alle Jahre“). Oben die <b>Könige</b> (wer hat die meisten Pumpen, Neunen …), dann <b>Strafen pro Person</b> (Balken), <b>Strafen nach Art</b> (Kuchen), <b>Kasse übers Jahr</b> (Säulen) und <b>Anwesenheit</b>.` },
+  { icon: "chart-bar", title: "Statistik & Ehrungen", text: `Reiter <b>„Statistik“</b>: oben das Jahr in der Liste wählen (oder „Alle Jahre“). Oben die <b>Könige</b> (wer hat die meisten Pumpen, Neunen …), dann <b>Strafen pro Person</b> (Balken), <b>Strafen nach Art</b> (Kuchen), <b>Kasse übers Jahr</b> (Säulen) und <b>Anwesenheit</b>.` },
   { icon: "history", title: "Alte Abende", text: `Unten im Reiter „Abend“ stehen die letzten Abende. Antippen = Abrechnung ansehen, <b>wieder öffnen</b> (z. B. vergessene Pumpe nachtragen), Datum ändern oder löschen.` },
   { icon: "database-import-outline", title: "Aus „Alle Neune“ umziehen", text: `In der App „Alle Neune“ die Daten <b>exportieren</b> (Datenbank-Datei). Dann hier ⚙️ → <b>„Import & Sicherung“</b> → Datei wählen. Erst kommt eine <b>Vorschau</b> (wie viele Abende, Personen, Buchungen, Kassenstand), erst nach „Übernehmen“ wird etwas geändert.<br>Übernommen werden Mitglieder, Ehemalige, Gäste, Strafen mit Preisen, alle Abende mit Strafen (für die Statistik) und die <b>komplette Kasse</b>. Alte Abende zählen nicht als „offen“ – die waren in der App ja schon abgerechnet. Spiele werden nicht übernommen.` },
   { icon: "content-save-outline", title: "Sichern", text: `⚙️ → „Import & Sicherung“: <b>„Sicherung speichern“</b> lädt alles als Datei herunter (.json). Mit derselben Datei holst du später alles zurück. Die Kasse gibt es zusätzlich als <b>CSV</b> für Excel.` },
@@ -52,6 +52,7 @@ const KC_GUIDE = [
 ];
 // 🆕 Was ist neu – das Neueste oben (wie bei der Einkaufsliste)
 const KC_NEWS = [
+  ["1.0.7-beta.2", "📅 <b>Jahr per Ausklappliste:</b> In der Statistik stehen die Jahre nicht mehr alle einzeln als Knöpfe nebeneinander. Oben ist jetzt eine Liste „2026 ▾“ – antippen, Jahr wählen, „Alle Jahre“ steht ganz oben"],
   ["1.0.7-beta.1", "📊 <b>Statistik im Look der Einkaufsliste:</b> Die Reiter <b>Überblick · Personen · Abende · Strafen</b> sind jetzt lila Pillen, das Jahr wählst du oben per Antippen (neuestes zuerst, „Alle Jahre“ vorne) · 🏷️ Überschriften mit Emoji statt grauer Großbuchstaben · 🔢 Zahlen-Kacheln mit großer Zahl in der Mitte, Vorjahresvergleich darunter · 📏 Balken mit grauer Spur, Betrag grau rechts daneben · 📈 <b>Kasse übers Jahr</b> als Säulen pro Monat (die letzte = Kasse jetzt, Minus wird rot) · Inhalte und Zahlen bleiben genau gleich"],
   ["1.0.6", "🎉 <b>Offizielle Version 1.0.6:</b> Alles aus 3 Betas ist jetzt fest drin – Gut Holz! · ⚖️ <b>Hinweis unten auf PDF und Ausdruck:</b> „Diese Übersicht der Kegelrunde ist ohne Gewähr.“ · 🧹 <b>Kasse aufgeräumt:</b> keine graue „bezahlt …“-Zeile mehr unter „Wer schuldet was“, nur noch der offene Betrag · 🔧 <b>Werkzeug-Update</b> unter der Haube (setup-node 7)"],
   ["1.0.6-beta.3", "⚖️ <b>Hinweis unten auf PDF und Ausdruck:</b> „Diese Übersicht der Kegelrunde ist ohne Gewähr.“ – ein kleiner grauer Kasten über „Erstellt mit Kegelclub“"],
@@ -1493,10 +1494,10 @@ table.matrix td:not(:first-child) { background:rgba(142, 36, 170, var(--a)); }
 table.matrix th small { display:block; font-size:9.5px; font-weight:400; color:var(--secondary-text-color); max-width:62px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin:2px auto 0; }
 /* 🎨 Statistik im Look der Einkaufsliste (1.0.7-beta.1): lila Reiter-Pillen, Jahr-Chips, Emoji-Überschriften, Balken mit grauer Spur */
 .st { --sc:#5e35b1; }
-.st .yrchips { display:flex; justify-content:flex-start; gap:6px; overflow-x:auto; scrollbar-width:none; padding:2px 2px 4px; margin:0 0 6px; font-weight:500; }
-.st .yrchips::-webkit-scrollbar { display:none; }
-.st .yrchips .btn { flex:0 0 auto; margin:0; }
-.st .yrchips .btn.main { background:var(--sc); }
+.st .yrsel { justify-content:flex-start; margin:0 2px 8px; font-weight:500; }
+.st .yrsel label { display:inline-flex; align-items:center; gap:6px; color:var(--sc); }
+.st .yrsel ha-icon { --mdc-icon-size:20px; }
+.st .yrsel select { width:auto; min-width:130px; border-radius:999px; padding:6px 12px; border:1.5px solid color-mix(in srgb, var(--sc) 55%, transparent); font-weight:500; cursor:pointer; }
 .st .sttabs { display:flex; flex-wrap:wrap; justify-content:flex-start; gap:6px; margin:2px 2px 6px; }
 .st .sttabs .tab { border-color:color-mix(in srgb, var(--sc) 55%, transparent); color:var(--primary-text-color); font:inherit; font-size:.9em; }
 .st .sttabs .tab.active { background:var(--sc); border-color:var(--sc); color:#fff; }
@@ -2304,9 +2305,9 @@ ${scope} .ksf{text-align:center;font-size:10px;color:#999;margin-top:12px}`;
     const [members, strafen] = maps(d);
     const fn = (mid) => esc(String(members[mid]?.name || "?")); // 👤 immer voller Name (es gibt mehrere Sandras)
     const ys = statYears(d);
-    // 📅 Jahr wählen wie im Jahresrückblick der Einkaufsliste: Chips nebeneinander (neuestes zuerst)
+    // 📅 Jahr wählen per Ausklappliste „2026 ▾“, „Alle Jahre“ ganz oben (Marco 19.12.: nicht alle Jahre als Knöpfe)
     const yl = [...new Set([...(y ? [y] : []), ...ys])].sort((a, b) => b - a);
-    let h = `<div class="yearnav yrchips">${[0, ...yl].map((v) => `<button class="btn small ${v === y ? "main" : ""}" data-a="yearpick" data-v="${v}">${v ? v : `${ic("calendar-multiple")}Alle Jahre`}</button>`).join("")}</div>`;
+    let h = `<div class="yearnav yrsel"><label>${ic("calendar-multiple")}<select data-a="yearpick" aria-label="Jahr">${[0, ...yl].map((v) => `<option value="${v}" ${v === y ? "selected" : ""}>${v ? v : "Alle Jahre"}</option>`).join("")}</select></label></div>`;
     h += `<div class="stseg sttabs">${[["over", "view-dashboard-outline", "Überblick"], ["people", "account-group-outline", "Personen"], ["evs", "calendar-text-outline", "Abende"], ["fines", "gavel", "Strafen"]].map(([k, i, t]) => `<button class="tab ${tab === k ? "active" : ""}" data-a="stattab" data-v="${k}">${ic(i)}${t}</button>`).join("")}</div>`;
     if (!st.evs.length) return h + `<div class="empty">${y ? `In ${y} gab es keinen Kegelabend.` : "Noch kein Kegelabend."}</div>`;
     if (tab === "people") return h + this._statPeople(d, st, members, strafen, fn);
@@ -3006,7 +3007,7 @@ ${scope} .ksf{text-align:center;font-size:10px;color:#999;margin-top:12px}`;
     else if (a === "kdel") { this._open = null; this._removeWithUndo("kasse", id, "🗑️ Buchung gelöscht"); }
     else if (a === "allk") { this._allK = true; redraw(); }
     else if (a === "year") { this._year = (this._year || new Date().getFullYear()) + Number(el.dataset.v); redraw(); }
-    else if (a === "yearpick") { this._year = Number(el.dataset.v) || 0; redraw(); }
+    else if (a === "yearpick") { this._year = Number(el.tagName === "SELECT" ? el.value : el.dataset.v) || 0; redraw(); }
     else if (a === "yearall") { this._year = this._year ? 0 : new Date().getFullYear(); redraw(); }
     else if (a === "stattab") { this._statTab = el.dataset.v; this._statP = null; redraw(); }
     else if (a === "statp") { this._statP = id || null; redraw(); }
