@@ -6,7 +6,7 @@
 // - Jede Änderung (Pumpe, Einzahlung, wer da ist …) wird als kleine „Änderung“ verschickt.
 // - Klappt das Verschicken nicht (kein Netz auf der Kegelbahn), landet die Änderung im Postausgang und wird
 //   später nachgeschickt. Bis dahin rechnet die Karte selbst so, als wäre sie schon angekommen.
-const KC_VERSION = "1.0.6";
+const KC_VERSION = "1.0.7-beta.1";
 
 const MONTHS = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
 const QKEY = "kegelclub_queue";
@@ -39,7 +39,7 @@ const KC_GUIDE = [
   { icon: "hand-okay", title: "Heute keine Strafen berechnen", text: `Ausflug, Weihnachtsfeier, Geburtstag? Im Abend (oder später in der Liste der Abende) den Schalter <b>„Heute keine Strafen berechnen“</b> an: Gezählt wird trotzdem (für die Statistik), bezahlt wird nur der Grundbetrag.` },
   { icon: "calculator-variant-outline", title: "Taschenrechner", text: `Oben auf <b>🧮</b> tippen – den Knopf gibt es auf dem Reiter <b>„Kasse“</b> und nach <b>„Abend abschließen“</b> (bei „In Kasse buchen“). Rechnet mit + − × ÷ und %. <b>K</b> setzt den Kassenstand ein (Kasse). Unten: <b>„Als Einzahlung“</b> bzw. <b>„Als Ausgabe“</b> trägt das Ergebnis ins Buchen-Feld der Kasse ein, <b>„Kopieren“</b> z. B. für WhatsApp. Am PC geht auch die <b>Tastatur</b> (Ziffern, + − * /, Enter, Esc).` },
   { icon: "bank-outline", title: "Kegelkasse", text: `Reiter <b>„Kasse“</b>: oben der <b>Kassenstand</b>, darunter <b>„Wer schuldet was“</b>. Hat jemand bezahlt: <b>grünen Haken ✓</b> antippen – dann ist alles beglichen (Rückgängig geht 8 Sekunden lang). Teilbetrag? Auf die Person tippen.<br><b>＋ Einzahlung</b> und <b>− Ausgabe</b> (z. B. Kegelfahrt, Essen) für alles andere. Die Kegelbahn bucht sich je nach Einstellung selbst.<br><b>„Soll“</b> = Kasse + was noch offen ist.` },
-  { icon: "chart-bar", title: "Statistik & Ehrungen", text: `Reiter <b>„Statistik“</b>: Jahr mit ‹ › wählen. Oben die <b>Könige</b> (wer hat die meisten Pumpen, Neunen …), dann <b>Strafen pro Person</b> (Säulen), <b>Strafen nach Art</b> (Kuchen), <b>Kasse übers Jahr</b> (Linie) und <b>Anwesenheit</b>.` },
+  { icon: "chart-bar", title: "Statistik & Ehrungen", text: `Reiter <b>„Statistik“</b>: oben das Jahr antippen (oder „Alle Jahre“). Oben die <b>Könige</b> (wer hat die meisten Pumpen, Neunen …), dann <b>Strafen pro Person</b> (Balken), <b>Strafen nach Art</b> (Kuchen), <b>Kasse übers Jahr</b> (Säulen) und <b>Anwesenheit</b>.` },
   { icon: "history", title: "Alte Abende", text: `Unten im Reiter „Abend“ stehen die letzten Abende. Antippen = Abrechnung ansehen, <b>wieder öffnen</b> (z. B. vergessene Pumpe nachtragen), Datum ändern oder löschen.` },
   { icon: "database-import-outline", title: "Aus „Alle Neune“ umziehen", text: `In der App „Alle Neune“ die Daten <b>exportieren</b> (Datenbank-Datei). Dann hier ⚙️ → <b>„Import & Sicherung“</b> → Datei wählen. Erst kommt eine <b>Vorschau</b> (wie viele Abende, Personen, Buchungen, Kassenstand), erst nach „Übernehmen“ wird etwas geändert.<br>Übernommen werden Mitglieder, Ehemalige, Gäste, Strafen mit Preisen, alle Abende mit Strafen (für die Statistik) und die <b>komplette Kasse</b>. Alte Abende zählen nicht als „offen“ – die waren in der App ja schon abgerechnet. Spiele werden nicht übernommen.` },
   { icon: "content-save-outline", title: "Sichern", text: `⚙️ → „Import & Sicherung“: <b>„Sicherung speichern“</b> lädt alles als Datei herunter (.json). Mit derselben Datei holst du später alles zurück. Die Kasse gibt es zusätzlich als <b>CSV</b> für Excel.` },
@@ -52,6 +52,7 @@ const KC_GUIDE = [
 ];
 // 🆕 Was ist neu – das Neueste oben (wie bei der Einkaufsliste)
 const KC_NEWS = [
+  ["1.0.7-beta.1", "📊 <b>Statistik im Look der Einkaufsliste:</b> Die Reiter <b>Überblick · Personen · Abende · Strafen</b> sind jetzt lila Pillen, das Jahr wählst du oben per Antippen (neuestes zuerst, „Alle Jahre“ vorne) · 🏷️ Überschriften mit Emoji statt grauer Großbuchstaben · 🔢 Zahlen-Kacheln mit großer Zahl in der Mitte, Vorjahresvergleich darunter · 📏 Balken mit grauer Spur, Betrag grau rechts daneben · 📈 <b>Kasse übers Jahr</b> als Säulen pro Monat (die letzte = Kasse jetzt, Minus wird rot) · Inhalte und Zahlen bleiben genau gleich"],
   ["1.0.6", "🎉 <b>Offizielle Version 1.0.6:</b> Alles aus 3 Betas ist jetzt fest drin – Gut Holz! · ⚖️ <b>Hinweis unten auf PDF und Ausdruck:</b> „Diese Übersicht der Kegelrunde ist ohne Gewähr.“ · 🧹 <b>Kasse aufgeräumt:</b> keine graue „bezahlt …“-Zeile mehr unter „Wer schuldet was“, nur noch der offene Betrag · 🔧 <b>Werkzeug-Update</b> unter der Haube (setup-node 7)"],
   ["1.0.6-beta.3", "⚖️ <b>Hinweis unten auf PDF und Ausdruck:</b> „Diese Übersicht der Kegelrunde ist ohne Gewähr.“ – ein kleiner grauer Kasten über „Erstellt mit Kegelclub“"],
   ["1.0.6-beta.2", "🧹 <b>Kasse aufgeräumt:</b> Unter „Wer schuldet was“ steht beim Namen keine graue Zeile <b>„bezahlt …“</b> mehr – die bisher gezahlte Summe hat neben dem roten offenen Betrag nur verwirrt. Jetzt siehst du nur noch, was wirklich offen ist"],
@@ -1490,6 +1491,35 @@ table.matrix th ha-icon { --mdc-icon-size:18px; color:#fb8c00; }
 table.matrix td:not(:first-child) { background:rgba(142, 36, 170, var(--a)); }
 .tile b span:not(.tki):not(.tkg), .tile b .m { font-size:inherit !important; color:inherit !important; display:inline !important; }
 table.matrix th small { display:block; font-size:9.5px; font-weight:400; color:var(--secondary-text-color); max-width:62px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin:2px auto 0; }
+/* 🎨 Statistik im Look der Einkaufsliste (1.0.7-beta.1): lila Reiter-Pillen, Jahr-Chips, Emoji-Überschriften, Balken mit grauer Spur */
+.st { --sc:#5e35b1; }
+.st .yrchips { display:flex; justify-content:flex-start; gap:6px; overflow-x:auto; scrollbar-width:none; padding:2px 2px 4px; margin:0 0 6px; font-weight:500; }
+.st .yrchips::-webkit-scrollbar { display:none; }
+.st .yrchips .btn { flex:0 0 auto; margin:0; }
+.st .yrchips .btn.main { background:var(--sc); }
+.st .sttabs { display:flex; flex-wrap:wrap; justify-content:flex-start; gap:6px; margin:2px 2px 6px; }
+.st .sttabs .tab { border-color:color-mix(in srgb, var(--sc) 55%, transparent); color:var(--primary-text-color); font:inherit; font-size:.9em; }
+.st .sttabs .tab.active { background:var(--sc); border-color:var(--sc); color:#fff; }
+.st h4.sth { display:flex; align-items:baseline; gap:6px; margin:14px 2px 6px; font-size:1em; font-weight:600; }
+.st h4.sth small { margin-left:auto; font-weight:400; font-size:.8em; color:var(--secondary-text-color); }
+.st .tile { border:0; border-radius:12px; background:var(--secondary-background-color, rgba(127,127,127,.12)); }
+.st .kpis .tile { display:flex; flex-direction:column; align-items:center; text-align:center; padding:10px 8px; }
+.st .kpis .tile b { order:-1; font-size:1.6em; line-height:1.15; max-width:100%; }
+.st .kpis .tile > span:first-child { justify-content:center; }
+.st .kpis .tile .rs, .st .kpis .tile .dl { text-align:center; }
+.st .tile.rec { border-left:0; }
+.st .hbar { margin:4px 2px; font-size:1em; }
+.st .hbar > span.bar { display:block; height:10px; border-radius:5px; background:var(--divider-color, rgba(127,127,127,.2)); overflow:hidden; }
+.st .hbar .bar i { display:block; height:100%; border-radius:5px; background:var(--bc, var(--pc)); }
+.st .hbar > b { min-width:2.2em; text-align:right; font-weight:400; color:var(--secondary-text-color); font-variant-numeric:tabular-nums; }
+.st .minibars { border-bottom:0; gap:3px; }
+.st .minibars i { opacity:.55; }
+.st .minibars i.best { opacity:1; }
+.st .yrmonths { display:flex; align-items:flex-end; gap:3px; height:72px; margin:6px 2px 2px; }
+.st .yrmonths span { flex:1; min-width:0; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; height:100%; font-size:.65em; color:var(--secondary-text-color); overflow:hidden; }
+.st .yrmonths span i { display:block; width:100%; min-height:2px; border-radius:3px 3px 0 0; background:#43a047; opacity:.55; }
+.st .yrmonths span.best i { opacity:1; }
+.st .yrmonths span.neg i { background:#e53935; }
 /* 📸 Mitglieder-Fotos (beta.6) */
 .pp .av.ph { padding:0; overflow:hidden; box-shadow:0 0 0 2px var(--ac, #607d8b); }
 .pp .av.ph img { width:100%; height:100%; object-fit:cover; display:block; }
@@ -1694,6 +1724,8 @@ class KegelclubCard extends HTMLElement {
     const on = this._peek?.key === key && this._peek.until > Date.now();
     return `<span class="${cls} veil ${on ? "peek" : ""}" data-a="peek" data-v="${esc(key)}" title="Antippen = 4 Sekunden zeigen">${money(v)}</span>`;
   }
+  // 📊 Überschrift in der Statistik wie bei der Einkaufsliste: Emoji + fett, Zusatz klein und grau
+  _sh(emoji, title, right = "") { return `<h4 class="sth"><span class="em">${emoji}</span><span>${title}</span>${right ? `<small>${right}</small>` : ""}</h4>`; }
   _gh(icon, color, title, right = "") { return `<div class="ghead"><span class="gdot" style="--gc:${color}">${ic(icon)}</span><span>${title}</span><span class="n">${right}</span></div>`; }
   // 📸 Mitglieder-Foto (nur wenn eins da ist – sonst bleibt alles wie vorher)
   _avatar(d, mid, size = 28) { const ph = d.members.find((m) => m.id === mid)?.photo; return ph ? `<img class="phav" src="${esc(ph)}" alt="" style="width:${size}px;height:${size}px">` : ""; }
@@ -2266,13 +2298,16 @@ ${scope} .ksf{text-align:center;font-size:10px;color:#999;margin-top:12px}`;
   }
 
   // ---------------------------------------------------------------- 📊 Statistik
-  _statsView(d) {
+  _statsView(d) { return `<div class="st">${this._statsInner(d)}</div>`; } // 🎨 Optik wie die Statistik der Einkaufsliste (1.0.7-beta.1)
+  _statsInner(d) {
     const y = this._year, st = yearStats(d, y), tab = this._statTab || "over";
     const [members, strafen] = maps(d);
     const fn = (mid) => esc(String(members[mid]?.name || "?")); // 👤 immer voller Name (es gibt mehrere Sandras)
     const ys = statYears(d);
-    let h = `<div class="yearnav"><button class="iconbtn" data-a="year" data-v="-1" title="Jahr davor" ${!y ? "disabled" : ""}>${ic("chevron-left")}</button><span>${y || "Alle Jahre"}</span><button class="iconbtn" data-a="year" data-v="1" title="Jahr danach" ${!y ? "disabled" : ""}>${ic("chevron-right")}</button><button class="btn small ${y ? "" : "main"}" data-a="yearall">${ic("calendar-multiple")}${y ? "Alle Jahre" : "Ein Jahr"}</button></div>`;
-    h += `<div class="seg stseg">${[["over", "view-dashboard-outline", "Überblick"], ["people", "account-group-outline", "Personen"], ["evs", "calendar-text-outline", "Abende"], ["fines", "gavel", "Strafen"]].map(([k, i, t]) => `<button data-a="stattab" data-v="${k}" class="${tab === k ? "on" : ""}">${ic(i)}${t}</button>`).join("")}</div>`;
+    // 📅 Jahr wählen wie im Jahresrückblick der Einkaufsliste: Chips nebeneinander (neuestes zuerst)
+    const yl = [...new Set([...(y ? [y] : []), ...ys])].sort((a, b) => b - a);
+    let h = `<div class="yearnav yrchips">${[0, ...yl].map((v) => `<button class="btn small ${v === y ? "main" : ""}" data-a="yearpick" data-v="${v}">${v ? v : `${ic("calendar-multiple")}Alle Jahre`}</button>`).join("")}</div>`;
+    h += `<div class="stseg sttabs">${[["over", "view-dashboard-outline", "Überblick"], ["people", "account-group-outline", "Personen"], ["evs", "calendar-text-outline", "Abende"], ["fines", "gavel", "Strafen"]].map(([k, i, t]) => `<button class="tab ${tab === k ? "active" : ""}" data-a="stattab" data-v="${k}">${ic(i)}${t}</button>`).join("")}</div>`;
     if (!st.evs.length) return h + `<div class="empty">${y ? `In ${y} gab es keinen Kegelabend.` : "Noch kein Kegelabend."}</div>`;
     if (tab === "people") return h + this._statPeople(d, st, members, strafen, fn);
     if (tab === "evs") return h + this._statEvs(d, st, members, fn);
@@ -2287,7 +2322,7 @@ ${scope} .ksf{text-align:center;font-size:10px;color:#999;margin-top:12px}`;
       return `<span class="dl ${dv > 0 ? "up" : "down"}">${dv > 0 ? "▲" : "▼"} ${isMoney ? this._m(Math.abs(dv)) : numDe(Math.abs(dv))} zu ${y - 1}</span>`;
     };
     const kpi = (icon, label, val, cur, old, isMoney) => `<div class="tile"><span>${ic(icon)}${label}</span><b>${val}</b>${delta(cur, old, isMoney)}</div>`;
-    h += this._gh("counter", "#3949ab", "Zahlen", prev ? `Vergleich mit ${y - 1}` : "");
+    h += this._sh("📋", "Zahlen", prev ? `Vergleich mit ${y - 1}` : "");
     h += `<div class="tiles kpis">${kpi("calendar-check-outline", "Abende", String(st.evs.length), st.evs.length, prev?.evs.length, false)}${kpi("cash-multiple", "Strafen", this._m(st.fineSum), st.fineSum, prev?.fineSum, true)}${kpi("pound", "Strafen (Anzahl)", `${st.fineCnt}×`, st.fineCnt, prev?.fineCnt, false)}${kpi("division", "Ø pro Abend", this._m(r2(avg(st))), r2(avg(st)), prev ? r2(avg(prev)) : 0, true)}${kpi("account-multiple-outline", "Ø anwesend", numDe(r2(st.perEv.reduce((s, r) => s + r.here, 0) / st.evs.length)), r2(st.perEv.reduce((s, r) => s + r.here, 0) / st.evs.length), prev && prev.evs.length ? r2(prev.perEv.reduce((s, r) => s + r.here, 0) / prev.evs.length) : 0, false)}</div>`;
     // 🏆 Rekorde
     const r = st.rec, recs = [];
@@ -2296,16 +2331,16 @@ ${scope} .ksf{text-align:center;font-size:10px;color:#999;margin-top:12px}`;
     if (r.cMax && strafen[r.cMax.maxCnt.sid]) recs.push([icn(strafen[r.cMax.maxCnt.sid].icon), "#8e24aa", `Meiste „${esc(strafen[r.cMax.maxCnt.sid].name)}“ an einem Abend`, `${fn(r.cMax.maxCnt.mid)} · ${r.cMax.maxCnt.n}×`, fmtDate(r.cMax.ev.date)]);
     if (r.hereMax) recs.push(["account-group", "#00897b", "Volles Haus", `${r.hereMax.here} da`, fmtDate(r.hereMax.ev.date)]);
     if (r.streak) recs.push(["fire", "#f4511e", "Längste Serie dabei", `${fn(r.streak.mid)} · ${r.streak.n} Abende`, "ohne zu fehlen"]);
-    if (recs.length) h += this._gh("trophy-outline", "#f9a825", "Rekorde", "") + `<div class="recs">${recs.map(([i, c, t, v, s]) => `<div class="tile rec" style="--rc:${c}"><span>${ic(i)}<span class="tk" data-noicon>${t}</span></span><b class="tk" data-noicon>${v}</b><span class="rs">${esc(s)}</span></div>`).join("")}</div>`;
+    if (recs.length) h += this._sh("🏆", "Rekorde") + `<div class="recs">${recs.map(([i, c, t, v, s]) => `<div class="tile rec" style="--rc:${c}"><span>${ic(i)}<span class="tk" data-noicon>${t}</span></span><b class="tk" data-noicon>${v}</b><span class="rs">${esc(s)}</span></div>`).join("")}</div>`;
     // 👑 Könige
     const kings = Object.entries(st.kings).map(([sid, per]) => { const top = Object.entries(per).sort((a, b) => b[1] - a[1])[0]; return top && top[1] > 0 && strafen[sid] ? { s: strafen[sid], mid: top[0], n: top[1] } : null; }).filter(Boolean).sort((a, b) => b.n - a.n);
-    if (kings.length) h += this._gh("crown-outline", "#f9a825", "Könige", "") + `<div class="kings">${kings.map((k) => `<div class="tile"><span><ha-icon icon="${esc(k.s.icon || "mdi:bowling")}"></ha-icon><span class="tk" data-noicon>${esc(k.s.name)}</span></span><b class="tk" data-noicon>${fn(k.mid)} · ${k.n}×</b></div>`).join("")}</div>`;
+    if (kings.length) h += this._sh("👑", "Könige") + `<div class="kings">${kings.map((k) => `<div class="tile"><span><ha-icon icon="${esc(k.s.icon || "mdi:bowling")}"></ha-icon><span class="tk" data-noicon>${esc(k.s.name)}</span></span><b class="tk" data-noicon>${fn(k.mid)} · ${k.n}×</b></div>`).join("")}</div>`;
     // 📈 Kasse
     if (st.line.length > 1) {
-      const vals = st.line.map((x) => x[1]), mn = Math.min(...vals), mx = Math.max(...vals), span = mx - mn || 1, n = st.line.length;
-      const W = 320, H = 90, px = (j) => (y ? (st.line[j][0] / 11) : j / Math.max(1, n - 1)) * (W - 20) + 10, py = (v) => H - 10 - ((v - mn) / span) * (H - 24);
+      // 📊 Säulen wie „Monate“ in der Einkaufsliste: die letzte (= Kasse jetzt) kräftig, Minus rot
+      const vals = st.line.map((x) => x[1]), mx = Math.max(...vals.map((v) => Math.abs(v)), 0.01), n = st.line.length;
       const lbl = (x) => (y ? (KC_LANG === "en" ? MONTHS_EN : MONTHS)[x] : String(x));
-      h += this._gh("chart-line", "#43a047", y ? "Kasse übers Jahr" : "Kasse über die Jahre", this._m(vals[vals.length - 1])) + `<svg viewBox="0 0 ${W} ${H + 14}" style="width:100%;height:auto;margin:4px 0"><polyline fill="none" stroke="#43a047" stroke-width="3" stroke-linejoin="round" points="${st.line.map(([, v], j) => `${px(j).toFixed(1)},${py(v).toFixed(1)}`).join(" ")}"/>${st.line.map(([, v], j) => `<circle cx="${px(j).toFixed(1)}" cy="${py(v).toFixed(1)}" r="3" fill="#43a047"/>`).join("")}${st.line.map(([x], j) => `<text x="${px(j).toFixed(1)}" y="${H + 10}" font-size="9" text-anchor="middle" fill="currentColor" opacity=".6">${lbl(x)}</text>`).join("")}</svg>`;
+      h += this._sh("📈", y ? "Kasse übers Jahr" : "Kasse über die Jahre", this._m(vals[vals.length - 1])) + `<div class="yrmonths">${st.line.map(([x, v], j) => `<span class="${j === n - 1 ? "best" : ""}${v < 0 ? " neg" : ""}" title="${esc(lbl(x))}: ${esc(money(v))}"><i style="height:${Math.max(2, (Math.abs(v) / mx) * 100).toFixed(0)}%"></i>${esc(lbl(x))}</span>`).join("")}</div>`;
     }
     return h;
   }
@@ -2317,10 +2352,10 @@ ${scope} .ksf{text-align:center;font-size:10px;color:#999;margin-top:12px}`;
     const pp = this._order(d, Object.keys(st.perPerson).filter((m) => st.perPerson[m] > 0)).sort((a, b) => st.perPerson[b] - st.perPerson[a]).slice(0, 20);
     if (pp.length) {
       const max = Math.max(...pp.map((m) => st.perPerson[m]), 1);
-      h += this._gh("chart-bar", "#1e88e5", `Strafen pro Person (${KC_MONEY.sym})`, "antippen = Details") + pp.map((mid) => `<div class="hbar click" data-a="statp" data-id="${esc(mid)}"><span>${this._avatar(d, mid, 20)}<span class="tk" data-noicon>${fn(mid)}</span></span><i style="width:${Math.max(3, (st.perPerson[mid] / max) * 100).toFixed(0)}%;--bc:${mcol(d, mid)}"></i><b>${r2(st.perPerson[mid]).toFixed(2).replace(".", ",")}</b></div>`).join("");
+      h += this._sh("💸", `Strafen pro Person (${KC_MONEY.sym})`, "antippen = Details") + pp.map((mid) => `<div class="hbar click" data-a="statp" data-id="${esc(mid)}"><span>${this._avatar(d, mid, 20)}<span class="tk" data-noicon>${fn(mid)}</span></span><span class="bar"><i style="width:${Math.max(3, (st.perPerson[mid] / max) * 100).toFixed(0)}%;--bc:${mcol(d, mid)}"></i></span><b>${r2(st.perPerson[mid]).toFixed(2).replace(".", ",")}</b></div>`).join("");
     }
     const ids = this._order(d, [...new Set([...Object.keys(st.attend), ...Object.keys(st.perPerson)])]);
-    h += this._gh("account-check-outline", "#00897b", "Alle Personen", "antippen = Details") + `<table class="sttab"><tr><th></th><th>da</th><th>Strafen</th><th>Ø</th></tr>${ids.map((mid) => { const a = st.attend[mid] || 0; return `<tr class="click" data-a="statp" data-id="${esc(mid)}"><td data-noicon>${this._avatar(d, mid, 22) || `<i class="dot" style="background:${mcol(d, mid)}"></i>`}${esc(members[mid]?.name || "?")}</td><td>${a} / ${st.evs.length}</td><td>${this._m(r2(st.perPerson[mid] || 0))}</td><td>${a ? this._m(r2((st.perPerson[mid] || 0) / a)) : "–"}</td></tr>`; }).join("")}</table>`;
+    h += this._sh("👥", "Alle Personen", "antippen = Details") + `<table class="sttab"><tr><th></th><th>da</th><th>Strafen</th><th>Ø</th></tr>${ids.map((mid) => { const a = st.attend[mid] || 0; return `<tr class="click" data-a="statp" data-id="${esc(mid)}"><td data-noicon>${this._avatar(d, mid, 22) || `<i class="dot" style="background:${mcol(d, mid)}"></i>`}${esc(members[mid]?.name || "?")}</td><td>${a} / ${st.evs.length}</td><td>${this._m(r2(st.perPerson[mid] || 0))}</td><td>${a ? this._m(r2((st.perPerson[mid] || 0) / a)) : "–"}</td></tr>`; }).join("")}</table>`;
     return h;
   }
   _statPerson(d, st, mid, members, strafen) {
@@ -2333,13 +2368,13 @@ ${scope} .ksf{text-align:center;font-size:10px;color:#999;margin-top:12px}`;
     const kinds = Object.entries(st.kings).map(([sid, per]) => [sid, per[mid] || 0]).filter(([sid, n]) => n > 0 && strafen[sid]).sort((x, z) => z[1] - x[1]);
     if (kinds.length) {
       const mx = Math.max(...kinds.map((k) => k[1]));
-      h += this._gh("gavel", "#e53935", "Welche Strafen?", "") + kinds.map(([sid, n]) => `<div class="hbar"><span><ha-icon icon="${esc(strafen[sid].icon || "mdi:bowling")}"></ha-icon><span data-noicon>${esc(strafen[sid].name)}</span></span><i style="width:${Math.max(4, (n / mx) * 100).toFixed(0)}%;--bc:${mcol(d, mid)}"></i><b>${n}×</b></div>`).join("");
+      h += this._sh("🎳", "Welche Strafen?") + kinds.map(([sid, n]) => `<div class="hbar"><span><ha-icon icon="${esc(strafen[sid].icon || "mdi:bowling")}"></ha-icon><span data-noicon>${esc(strafen[sid].name)}</span></span><span class="bar"><i style="width:${Math.max(4, (n / mx) * 100).toFixed(0)}%;--bc:${mcol(d, mid)}"></i></span><b>${n}×</b></div>`).join("");
     }
     // Verlauf je Abend
     const rows = st.perEv.filter((r) => mid in r.per);
     if (rows.length) {
       const mx = Math.max(...rows.map((r) => r.per[mid]), 0.01);
-      h += this._gh("chart-timeline-variant", "#1e88e5", "Abend für Abend", "") + `<div class="minibars">${rows.map((r) => `<i title="${esc(fmtDate(r.ev.date))}: ${esc(money(r.per[mid]))}" style="height:${Math.max(2, (r.per[mid] / mx) * 60).toFixed(0)}px;--bc:${mcol(d, mid)}"></i>`).join("")}</div>`;
+      h += this._sh("📅", "Abend für Abend") + `<div class="minibars" style="--bc:${mcol(d, mid)}">${rows.map((r) => `<i class="${r.per[mid] >= mx ? "best" : ""}" title="${esc(fmtDate(r.ev.date))}: ${esc(money(r.per[mid]))}" style="height:${Math.max(2, (r.per[mid] / mx) * 60).toFixed(0)}px"></i>`).join("")}</div>`;
       h += `<table class="sttab">${rows.slice().reverse().slice(0, 30).map((r) => { const s = (d.abende.find((e) => e.id === r.ev.id)?.status || {})[mid] || "play"; return `<tr><td>${esc(fmtDate(r.ev.date))}</td><td>${esc(STATUS[s]?.label || "")}</td><td>${this._m(r.per[mid])}</td></tr>`; }).join("")}</table>`;
     }
     return h;
@@ -2348,7 +2383,7 @@ ${scope} .ksf{text-align:center;font-size:10px;color:#999;margin-top:12px}`;
   _statEvs(d, st, members, fn) {
     const rows = st.perEv.slice().reverse();
     const mx = Math.max(...rows.map((r) => r.sum), 0.01);
-    return this._gh("calendar-text-outline", "#546e7a", "Abend für Abend", `${rows.length}`) + `<table class="sttab"><tr><th>Datum</th><th>da</th><th>Strafen</th><th>Meiste</th></tr>${rows.map((r) => `<tr class="click" data-a="evopen" data-id="${esc(r.ev.id)}"><td>${esc(fmtDate(r.ev.date, { day: "2-digit", month: "2-digit", year: "2-digit" }))}${r.ev.no_fines ? " 🙌" : ""}</td><td>${r.here}</td><td><span class="cellbar"><i style="width:${((r.sum / mx) * 100).toFixed(0)}%"></i>${this._m(r.sum)}</span></td><td data-noicon>${r.top && r.topAmt > 0 ? `${fn(r.top)} ${this._m(r.topAmt)}` : "–"}</td></tr>`).join("")}</table>`;
+    return this._sh("📅", "Abend für Abend", `${rows.length}`) + `<table class="sttab"><tr><th>Datum</th><th>da</th><th>Strafen</th><th>Meiste</th></tr>${rows.map((r) => `<tr class="click" data-a="evopen" data-id="${esc(r.ev.id)}"><td>${esc(fmtDate(r.ev.date, { day: "2-digit", month: "2-digit", year: "2-digit" }))}${r.ev.no_fines ? " 🙌" : ""}</td><td>${r.here}</td><td><span class="cellbar"><i style="width:${((r.sum / mx) * 100).toFixed(0)}%"></i>${this._m(r.sum)}</span></td><td data-noicon>${r.top && r.topAmt > 0 ? `${fn(r.top)} ${this._m(r.topAmt)}` : "–"}</td></tr>`).join("")}</table>`;
   }
   // 🧮 Strafen: Kuchen + Matrix
   _statFines(d, st, members, strafen, fn) {
@@ -2358,11 +2393,11 @@ ${scope} .ksf{text-align:center;font-size:10px;color:#999;margin-top:12px}`;
       const tot = pt.reduce((s, x) => s + x[1], 0);
       let acc = 0;
       const grad = pt.map(([, n], i) => { const a0 = acc; acc += (n / tot) * 100; return `${PIE[i % PIE.length]} ${a0.toFixed(2)}% ${acc.toFixed(2)}%`; }).join(",");
-      h += this._gh("chart-pie", "#fb8c00", "Strafen nach Art", `${tot}×`) + `<div class="pie"><div class="disc" style="background:conic-gradient(${grad})"></div><div class="lg">${pt.map(([sid, n], i) => `<div><i style="background:${PIE[i % PIE.length]}"></i><span data-noicon>${esc(strafen[sid].name)}</span> ${n}× · ${Math.round((n / tot) * 100)} %</div>`).join("")}</div></div>`;
+      h += this._sh("🥧", "Strafen nach Art", `${tot}×`) + `<div class="pie"><div class="disc" style="background:conic-gradient(${grad})"></div><div class="lg">${pt.map(([sid, n], i) => `<div><i style="background:${PIE[i % PIE.length]}"></i><span data-noicon>${esc(strafen[sid].name)}</span> ${n}× · ${Math.round((n / tot) * 100)} %</div>`).join("")}</div></div>`;
       const ids = this._order(d, Object.keys(st.attend).filter((mid) => pt.some(([sid]) => (st.kings[sid] || {})[mid])));
       if (ids.length) {
         const mx = Math.max(...ids.flatMap((mid) => pt.map(([sid]) => (st.kings[sid] || {})[mid] || 0)), 1);
-        h += this._gh("table-large", "#8e24aa", "Wer hat was?", "Anzahl") + `<div class="mxwrap"><table class="matrix"><tr><th></th>${pt.map(([sid]) => `<th title="${esc(strafen[sid].name)}"><ha-icon icon="${esc(strafen[sid].icon || "mdi:bowling")}"></ha-icon><small data-noicon>${esc(strafen[sid].name)}</small></th>`).join("")}</tr>${ids.map((mid) => `<tr><td data-noicon>${fn(mid)}</td>${pt.map(([sid]) => { const n = (st.kings[sid] || {})[mid] || 0; return `<td style="--a:${n ? (0.12 + (n / mx) * 0.6).toFixed(2) : 0}">${n || ""}</td>`; }).join("")}</tr>`).join("")}</table></div><p class="small">Je dunkler das Feld, desto öfter. Zu breit? Einfach seitlich wischen.</p>`;
+        h += this._sh("🧮", "Wer hat was?", "Anzahl") + `<div class="mxwrap"><table class="matrix"><tr><th></th>${pt.map(([sid]) => `<th title="${esc(strafen[sid].name)}"><ha-icon icon="${esc(strafen[sid].icon || "mdi:bowling")}"></ha-icon><small data-noicon>${esc(strafen[sid].name)}</small></th>`).join("")}</tr>${ids.map((mid) => `<tr><td data-noicon>${fn(mid)}</td>${pt.map(([sid]) => { const n = (st.kings[sid] || {})[mid] || 0; return `<td style="--a:${n ? (0.12 + (n / mx) * 0.6).toFixed(2) : 0}">${n || ""}</td>`; }).join("")}</tr>`).join("")}</table></div><p class="small">Je dunkler das Feld, desto öfter. Zu breit? Einfach seitlich wischen.</p>`;
       }
     } else h += `<div class="empty">Keine Strafen gezählt.</div>`;
     return h;
@@ -2971,6 +3006,7 @@ ${scope} .ksf{text-align:center;font-size:10px;color:#999;margin-top:12px}`;
     else if (a === "kdel") { this._open = null; this._removeWithUndo("kasse", id, "🗑️ Buchung gelöscht"); }
     else if (a === "allk") { this._allK = true; redraw(); }
     else if (a === "year") { this._year = (this._year || new Date().getFullYear()) + Number(el.dataset.v); redraw(); }
+    else if (a === "yearpick") { this._year = Number(el.dataset.v) || 0; redraw(); }
     else if (a === "yearall") { this._year = this._year ? 0 : new Date().getFullYear(); redraw(); }
     else if (a === "stattab") { this._statTab = el.dataset.v; this._statP = null; redraw(); }
     else if (a === "statp") { this._statP = id || null; redraw(); }
