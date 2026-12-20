@@ -6,7 +6,7 @@
 // - Jede Änderung (Pumpe, Einzahlung, wer da ist …) wird als kleine „Änderung“ verschickt.
 // - Klappt das Verschicken nicht (kein Netz auf der Kegelbahn), landet die Änderung im Postausgang und wird
 //   später nachgeschickt. Bis dahin rechnet die Karte selbst so, als wäre sie schon angekommen.
-const KC_VERSION = "1.0.7-beta.2";
+const KC_VERSION = "1.0.7";
 
 const MONTHS = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
 const QKEY = "kegelclub_queue";
@@ -52,6 +52,7 @@ const KC_GUIDE = [
 ];
 // 🆕 Was ist neu – das Neueste oben (wie bei der Einkaufsliste)
 const KC_NEWS = [
+  ["1.0.7", "🎉 <b>Offizielle Version 1.0.7:</b> Alles aus 2 Betas ist jetzt fest drin – Gut Holz! · 📊 <b>Statistik im Look der Einkaufsliste:</b> lila Reiter, Überschriften mit Emoji, Zahlen-Kacheln mit großer Zahl, Balken mit grauer Spur und <b>Kasse übers Jahr</b> als Monats-Säulen · 📅 <b>Jahr per Ausklappliste</b> oben („Alle Jahre“ ganz oben) · Inhalte und Zahlen bleiben genau gleich"],
   ["1.0.7-beta.2", "📅 <b>Jahr per Ausklappliste:</b> In der Statistik stehen die Jahre nicht mehr alle einzeln als Knöpfe nebeneinander. Oben ist jetzt eine Liste „2026 ▾“ – antippen, Jahr wählen, „Alle Jahre“ steht ganz oben"],
   ["1.0.7-beta.1", "📊 <b>Statistik im Look der Einkaufsliste:</b> Die Reiter <b>Überblick · Personen · Abende · Strafen</b> sind jetzt lila Pillen, das Jahr wählst du oben per Antippen (neuestes zuerst, „Alle Jahre“ vorne) · 🏷️ Überschriften mit Emoji statt grauer Großbuchstaben · 🔢 Zahlen-Kacheln mit großer Zahl in der Mitte, Vorjahresvergleich darunter · 📏 Balken mit grauer Spur, Betrag grau rechts daneben · 📈 <b>Kasse übers Jahr</b> als Säulen pro Monat (die letzte = Kasse jetzt, Minus wird rot) · Inhalte und Zahlen bleiben genau gleich"],
   ["1.0.6", "🎉 <b>Offizielle Version 1.0.6:</b> Alles aus 3 Betas ist jetzt fest drin – Gut Holz! · ⚖️ <b>Hinweis unten auf PDF und Ausdruck:</b> „Diese Übersicht der Kegelrunde ist ohne Gewähr.“ · 🧹 <b>Kasse aufgeräumt:</b> keine graue „bezahlt …“-Zeile mehr unter „Wer schuldet was“, nur noch der offene Betrag · 🔧 <b>Werkzeug-Update</b> unter der Haube (setup-node 7)"],
