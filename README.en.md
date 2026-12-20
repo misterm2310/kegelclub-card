@@ -29,7 +29,7 @@ One click opens it right in your Home Assistant: [![Open in HACS](https://my.hom
 - 🧮 **Calculator** like in Fixkosten on the cash tab and after “Close evening” – on the cash tab the result goes straight into a payment or expense.
 - 🚫 **No credit, only debts**: whoever pays more than they owe stays at 0 € – the money simply stays in the cash box.
 - 🎯 **Game mode** during the evening: only players, only fines, swipe sideways = next player.
-- 📊 **Statistics** (one year or all years): overview with previous-year comparison and records, kings, cash history · people with their own detail page · evening-by-evening table · fines by type and a “who got what” table.
+- 📊 **Statistics** (one year or all years): overview with previous-year comparison and records, kings, cash history · people with their own detail page · evening-by-evening table · fines by type and a “who got what” table. Same look as the shopping list card: pick the year from a drop-down at the top, purple tabs, bars and the cash as monthly columns.
 - 📤 **Print & share**: print an evening's bill, share a real PDF (iPhone: Share → Print), QR code for phones or plain text. A short ⚖️ “no guarantee” note sits at the bottom of every PDF and printout. 📸 Member photos.
 - 🏠 **About the club**: name, founding date (with a greeting on the anniversary), lane, schedule, notes. ✉️ E-mail per member and “Mail everyone”. 💡 The screen stays on during the evening.
 - 📥 **Move from the “Alle Neune” app** – with all old evenings, fines and the complete cash.

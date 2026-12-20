@@ -233,6 +233,7 @@ check("Wieder online: nachgeschickt", await p.evaluate((n) => fake.applied.lengt
 // 📊 Statistik + 👥 Mitglieder + ⚙️
 await tap('[data-a="tab"][data-v="stats"]');
 check("Statistik Überblick: Zahlen, Rekorde, Könige", await sr(`return h.querySelectorAll('.kpis .tile').length >= 4 && h.querySelectorAll('.recs .tile').length > 0 && h.querySelectorAll('.kings .tile').length > 0;`));
+check("Statistik: Kasse übers Jahr als Säulen (letzte = jetzt)", await sr(`return h.querySelectorAll('.st .yrmonths span').length === 12 && !!h.querySelector('.st .yrmonths span.best');`));
 await shot("4-statistik.png");
 await tap('[data-a="stattab"][data-v="people"]');
 check("Statistik Personen: Balken + Tabelle", await sr(`return h.querySelectorAll('.hbar.click').length > 0 && h.querySelectorAll('table.sttab tr.click').length > 0;`));
@@ -249,10 +250,12 @@ check("Abend aus Statistik: Zurück landet wieder in Statistik", await sr(`retur
 await tap('[data-a="stattab"][data-v="fines"]');
 check("Statistik Strafen: Matrix", await sr(`return h.querySelectorAll('table.matrix td').length > 0 && !!h.querySelector('.pie .disc');`));
 await shot("4e-statistik-strafen.png");
-await tap('[data-a="yearall"]');
+await p.locator("#c1").locator('select[data-a="yearpick"]').selectOption("0"); await p.waitForTimeout(150);
 await tap('[data-a="stattab"][data-v="over"]');
-check("Statistik alle Jahre", await sr(`return /Alle Jahre/.test(h.querySelector('.yearnav').textContent) && h.querySelectorAll('.kpis .tile').length >= 4;`));
-await tap('[data-a="yearall"]');
+check("Statistik alle Jahre (Ausklappliste „Alle Jahre“ ganz oben und gewählt)", await sr(`const s = h.querySelector('.yearnav select'); return s.value === "0" && /Alle Jahre/.test(s.options[0].textContent) && !h.querySelector('.yearnav .btn') && h.querySelectorAll('.kpis .tile').length >= 4;`));
+// 🎨 1.0.7-beta.1: Look wie Statistik der Einkaufsliste
+check("Statistik-Look wie Einkaufsliste: lila Reiter-Pillen, Jahr-Chips, Emoji-Überschriften, Kasse als Säulen", await sr(`return h.querySelectorAll('.st .sttabs .tab').length === 4 && !!h.querySelector('.st .sttabs .tab.active') && h.querySelectorAll('.st .yrsel select option').length >= 2 && h.querySelectorAll('.st h4.sth .em').length >= 3 && !h.querySelector('.st .ghead');`));
+await p.locator("#c1").locator('select[data-a="yearpick"]').selectOption({ index: 1 }); await p.waitForTimeout(150);
 check("Kein Reiter „Mitglieder“ mehr", await sr(`return !h.querySelector('[data-a="tab"][data-v="edit"]');`));
 await tap('[data-a="tab"][data-v="set"]');
 await tap('.lgbox >> nth=0');
@@ -447,7 +450,7 @@ check("Club: Editor zurück auf erstes Buch entfernt „buch“", rb.changed && 
     await sr(`h.host.shadowRoot.getElementById("kcnews")?.remove(); return 1;`);
   }
   check("Was ist neu: offizielle Version = kein Beta-Kasten", !r.box && r.boxN === 0, JSON.stringify(r));
-  check("Was ist neu: höchstens 15 Neuerungen bis Version 1.0.6, offizielle 1.0.6 ganz oben", r.n > 0 && r.n <= 15 && /bis Version 1\.0\.6/.test(r.head) && !r.ver, JSON.stringify(r));
+  check("Was ist neu: höchstens 15 Neuerungen bis Version 1.0.7, offizielle 1.0.7 ganz oben", r.n > 0 && r.n <= 15 && /bis Version 1\.0\.7/.test(r.head) && !r.ver, JSON.stringify(r));
 }
 // ⭐ Credits: Stern-Knopf ist nur ein Link zur GitHub-Seite (nichts wird übertragen)
 {
