@@ -800,7 +800,7 @@ class KegelclubManager:
                 raise HomeAssistantError("Betrag muss größer als 0 sein")
             kid = str(op.get("id") or oid)
             if not any(k["id"] == kid for k in d["kasse"]):
-                entry = {"id": kid, "ts": ts, "kind": "in", "member": mid, "amount": amount, "name": str(op.get("name") or "Einzahlung")[:80], "by": user}
+                entry = {"id": kid, "ts": int(op.get("when") or ts), "kind": "in", "member": mid, "amount": amount, "name": str(op.get("name") or "Einzahlung")[:80], "by": user}
                 if op.get("abend"):  # 💶 am Kegeltisch kassiert: gehört zu diesem Abend (Grundbetrag oder Strafen)
                     entry["abend"] = str(op["abend"])
                     entry["tag"] = "base" if op.get("tag") == "base" else "fines"
@@ -876,6 +876,8 @@ class KegelclubManager:
                         else:
                             cur.pop(x, None)
                 v = cur
+            elif k == "payout_text":  # 💸 Text der Erklärung (leer = Mustertext)
+                v = str(v or "").replace("\r\n", "\n").strip()[:2000]
             elif k == "view":
                 v = {**(st.get("view") or {}), **{x: bool(y) for x, y in (v or {}).items() if x in VIEW_KEYS}}
             else:

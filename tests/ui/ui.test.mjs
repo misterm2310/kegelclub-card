@@ -199,6 +199,129 @@ await shot("3c-rechner.png");
 await tap('.calc [data-a="cuse"][data-v="out"]');
 check("Rechner: „Als Ausgabe“ trägt 25 ins Buchen-Feld ein und klappt zu", await sr(`return !h.querySelector('.calc') && h.querySelector('form[data-a="kadd"] input[name="amount"]').value === "25" && h.querySelector('[data-a="kform"][data-v="out"]').classList.contains("on");`), await sr(`return h.querySelector('form[data-a="kadd"] input[name="amount"]').value;`));
 
+// 📅 Einzahlung mit Person: gewähltes Datum geht mit, „heute“ bleibt der Zeitpunkt der Buchung
+await tap('[data-a="kform"][data-v="in"]');
+const paid = await sr(`const c = h.host, out = [];
+  const own = Object.prototype.hasOwnProperty.call(c, "_send"), old = c._send; c._send = (op) => { out.push(op); };
+  for (const day of ["2026-01-15", null]) {
+    const f = h.querySelector('form[data-a="kadd"]'), sel = f.querySelector('[name="member"]');
+    sel.value = [...sel.options].find((o) => o.value).value; f.querySelector('[name="amount"]').value = "5";
+    if (day) f.querySelector('[name="date"]').value = day;
+    f.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true, composed: true }));
+  }
+  if (own) c._send = old; else delete c._send;
+  return out.map((o) => [o.type, !!o.member, o.when ? new Date(o.when).toLocaleDateString("sv") : null]);`);
+check("Einzahlung mit Person: gewähltes Datum wird übernommen", JSON.stringify(paid) === '[["pay",true,"2026-01-15"],["pay",true,null]]', JSON.stringify(paid));
+// 📖 Anleitung: jedes Kapitel hat sein eigenes Symbol und seinen Untertitel
+const heads = await sr(`const g = document.createElement("div"); g.innerHTML = h.host._guideView(); return [...g.querySelectorAll("summary")].map((x) => x.textContent.replace(/\\s+/g, " ").trim());`);
+check("Anleitung: Symbole und Untertitel passen zum Kapitel", [/^👤.*Gäste.*gleiche Regeln/, /^🧮.*Taschenrechner.*Betrag ausrechnen/, /^🏦.*Kegelkasse.*Stand, Schulden/, /^💸.*Auszahlung berechnen.*Anteile/, /^📊.*Statistik.*Könige/, /^👁️.*Ansicht, Verlauf.*für alle/].every((re) => heads.some((x) => re.test(x))) && !heads.some((x) => x.includes("📌")), JSON.stringify(heads));
+
+// 💸 Auszahlung berechnen
+const pdfText = (file) => [...fs.readFileSync(file).toString("latin1").matchAll(/\(((?:\\.|[^\\)])*)\) Tj/g)].map((x) => x[1].replace(/\\([0-7]{3})/g, (_, o) => String.fromCharCode(parseInt(o, 8))).replace(/\\(.)/g, "$1")).join(" ").replaceAll("\x80", "€").replaceAll("\x96", "–").replaceAll("\xa0", " ");
+{ // 🧮 Rechnen ohne Oberfläche, mit ausgedachten Zahlen
+  const r = await p.evaluate(() => {
+    const P = customElements.get("kegelclub-card").payout, iso = (n) => { const d = new Date(); d.setDate(d.getDate() - n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+    const at = (n, h = "20:00") => new Date(`${iso(n)}T${h}:00`).getTime();
+    const mem = (...ids) => ids.map((id) => ({ id, name: id.toUpperCase(), active: true }));
+    const club = (o) => ({ members: mem("a", "b", "c"), strafen: [], abende: [], kasse: [], settings: { base_fee: 0, lane_mode: "off", start_balance: 0, ...o.settings }, ...o, ...(o.settings ? { settings: { base_fee: 0, lane_mode: "off", unexcused_extra: 0, start_balance: 0, ...o.settings } } : {}) });
+    const ev = (id, n, status, x = {}) => ({ id, date: iso(n), started: at(n, "19:00"), closed: true, booked: true, hours: 0, status, counts: {}, ...x });
+    const fee = (id, n, status, f) => ev(id, n, status, { rules: { base_fee: f, lane_mode: "off", unexcused_extra: 0, watch_pays: true, missing_pays: true } });
+    const net = (c) => c.rows.map((x) => x.net).join(), sum = (c) => c.rows.reduce((s, x) => s + x.net, 0);
+    const out = {};
+    // README-Beispiel: 100 € Kasse, A schuldet 20 €, A 2× da, B 4× da
+    const two = club({ members: mem("a", "b"), settings: { start_balance: 100 }, abende: [fee("e1", 40, { a: "play" }, 20), ev("e2", 30, { a: "watch", b: "gone" }), ev("e3", 20, { a: "excused", b: "play" }), ev("e4", 10, { a: "absent", b: "play" }), ev("e5", 5, { b: "play" })] });
+    let c = P(two, "", "evenings"); out.bsp = [c.pot, c.sumN, c.rows.map((x) => x.n).join(), net(c), sum(c) === c.kasse].join("|");
+    // übrige Cents: 100,00 € auf 3 gleiche = 33,34 / 33,33 / 33,33
+    c = P(club({ settings: { start_balance: 100 } }), "", "equal"); out.cent = net(c);
+    // größter Rest zuerst: 0,10 € auf 1/2/4 Abende = 1,43 / 2,86 / 5,71 Cent
+    const many = [0, 1, 2, 3].map((i) => ev("m" + i, 10 + i, { a: i < 1 ? "play" : "excused", b: i < 2 ? "play" : "absent", c: "play" }));
+    c = P(club({ settings: { start_balance: 0.1 }, abende: many }), "", "evenings"); out.rest = net(c);
+    // Ehemalige und Gäste zählen nicht – auch ihre Schulden nicht
+    c = P(club({ members: [...mem("a", "b"), { id: "x", name: "X", active: false, left: true }, { id: "g", name: "G", active: true, guest: true }], settings: { start_balance: 50 }, abende: [fee("f", 3, { a: "play", b: "play", x: "play", g: "play" }, 5)] }), "", "evenings");
+    out.weg = [c.rows.length, c.sumN, c.open, c.pot, c.otherOpen, net(c)].join("|");
+    // Stichtag: späterer Abend und spätere Buchung fehlen, nach Mitternacht kassiert gehört noch zum Abend
+    const st = club({ settings: { start_balance: 10 }, abende: [fee("s1", 20, { a: "play", b: "play" }, 5), fee("s2", 2, { a: "play", b: "play", c: "play" }, 5)],
+      kasse: [{ id: "k1", ts: at(19, "00:40"), kind: "in", member: "a", amount: 5, abend: "s1", tag: "base" }, { id: "k2", ts: at(8), kind: "in", member: "b", amount: 5 }, { id: "k3", ts: at(25), kind: "out", amount: 3 }] });
+    c = P(st, iso(20), "evenings"); out.tag = [c.kasse, c.open, c.sumN, net(c)].join("|");
+    c = P(st, iso(8), "evenings"); out.tag2 = [c.kasse, c.open, c.sumN].join("|");
+    c = P(st, "2999-01-01", "evenings"); const S = customElements.get("kegelclub-card").summary(st); out.heute = c.day === iso(0) && c.kasse === Math.round(S.kasse * 100) && c.open === Math.round(S.open * 100);
+    // Sonderfälle
+    out.leer = P(club({}), "", "evenings").err; out.minus = P(club({ settings: { start_balance: -5 } }), "", "equal").err;
+    out.null0 = P(club({ settings: { start_balance: 5 } }), "", "evenings").err; out.niemand = P(club({ members: [], settings: { start_balance: 5 } }), "", "equal").err;
+    c = P(club({ members: mem("a", "b"), settings: { start_balance: 10 }, abende: [fee("d", 5, { a: "excused", b: "play" }, 0), fee("d2", 4, { a: "play" }, 50)] }), "", "evenings"); out.schuld = [net(c), sum(c)].join("|");
+    // 🎲 200 ausgedachte Clubs: Summe immer genau der Kassenstand
+    let bad = 0, z = 7; const rnd = (n) => (z = (z * 1103515245 + 12345) % 2147483648) % n;
+    for (let i = 0; i < 200; i++) { const ids = [..."abcdefghijk"].slice(0, 1 + rnd(11)); const x = P(club({ members: mem(...ids), settings: { start_balance: (1 + rnd(99999)) / 100 }, abende: Array.from({ length: 1 + rnd(9) }, (_, k) => fee("r" + k, k + 1, Object.fromEntries(ids.map((m) => [m, ["play", "watch", "gone", "excused", "absent"][rnd(5)]])), rnd(900) / 100)) }), "", i % 2 ? "equal" : "evenings"); if (!x.err && (sum(x) !== x.kasse || x.rows.some((y) => y.share < 0 || !Number.isInteger(y.net)))) bad++; }
+    out.bad = bad;
+    return out;
+  });
+  const want = { bsp: "12000|6|2,4|2000,8000|true", cent: "3334,3333,3333", rest: "1,3,6", weg: "2|2|1000|6000|1000|2500,2500", tag: "1200|500|2|850,350,0", tag2: "1700|0|2", heute: true, leer: "empty", minus: "minus", null0: "evenings", niemand: "members", schuld: "-2000,3000|1000", bad: 0 };
+  for (const [k, v] of Object.entries(want)) check(`Auszahlung rechnen: ${k}`, r[k] === v, `${r[k]} statt ${v}`);
+}
+{
+  const n0 = await p.evaluate(() => fake.applied.length), before0 = await p.evaluate(() => JSON.stringify([fake.data.members, fake.data.kasse, fake.data.abende]));
+  await tap('[data-a="tab"][data-v="kasse"]');
+  const club = (name) => p.evaluate((n) => { const c = document.querySelector("#c1"); fake.data.settings.club_info = c._server.settings.club_info = n ? { name: n } : {}; c._undo = null; c._force = true; c._render(); }, name);
+  await club("Die Testkugeln");
+  await shot("20-kasse-knopf.png");
+  await tap('[data-a="payout"]');
+  check("Auszahlung: niemand angekreuzt, heute, nach Abenden", await sr(`const i = [...h.querySelectorAll('[data-a="posel"]')], t = new Date(); return i.length === 6 && i.every((x) => !x.checked) && h.querySelector('[data-a="poday"]').value === [t.getFullYear(), String(t.getMonth() + 1).padStart(2, "0"), String(t.getDate()).padStart(2, "0")].join("-") && h.querySelector('[data-a="pomode"].on').dataset.v === "evenings";`));
+  check("Auszahlung: Gast steht nicht in der Liste, Summe = Kassenstand", await sr(`return !/Gast Gustav/.test(h.textContent) && h.querySelector('.posum .amt').textContent === h.querySelector('.tiles .tile b').textContent;`));
+  await tap('[data-a="posel"][data-id="m1"]'); await tap('[data-a="posel"][data-id="m5"]');
+  const calc = await p.evaluate(() => { const c = document.querySelector("#c1"), x = c._poCalc(c._data), f = (v) => new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" }).format(v / 100).replace(/\u00a0/g, " "); return { a: f(x.rows[0].net), sum: f(x.sum), left: f(x.left), ok: x.sum === x.rows[0].net + x.rows[4].net && x.sum + x.left === x.kasse }; });
+  const two = await sr(`return [...h.querySelectorAll('.tile.po2 b')].map((x) => x.textContent.replace(/\\u00a0/g, " ")).join("|");`);
+  check("Auszahlung: Summe und Rest stimmen", calc.ok && two === `${calc.sum}|${calc.left}`, JSON.stringify(calc) + two);
+  await shot("21-auszahlung.png");
+  const save = async (name) => { const [x] = await Promise.all([p.waitForEvent("download"), p.locator("#c1").locator('[data-a="popdf"]').click()]); const file = path.join(process.env.SHOTS || "/tmp", name); await x.saveAs(file); return pdfText(file); };
+  const pages = (name) => (fs.readFileSync(path.join(process.env.SHOTS || "/tmp", name)).toString("latin1").match(/\/Type \/Page /g) || []).length;
+  const t2 = await save("22-zwei-personen.pdf");
+  check("PDF: ein Blatt pro Person mit Tabelle, Rechenweg, Hinweis, Erklärung, Unterschrift, ohne Gewähr", pages("22-zwei-personen.pdf") === 2 && ["Rechnerische Anteile an der Kegelkasse · Stand", "# Name Abende Anteil offen Rechn. Anteil", "So gerechnet:", "Der Kegelclub wird nicht", "Name Datum Unterschrift", "ohne Gewähr."].every((x) => t2.split(x).length === 3) && !/Gast Gustav/.test(t2), t2);
+  check("PDF: Name und Betrag eingetragen, kein Platzhalter übrig", t2.includes(`Kulanzzahlung von ${calc.a}.`) && !/\[|____/.test(t2) && (t2.match(/Anna Beispiel/g) || []).length === 3 && (t2.match(/Emil Neuner/g) || []).length === 3, t2);
+  check("PDF: Kegelabend läuft noch → kein Satz „Kegelbahn ist bereits bezahlt“", !/Kegelbahn/.test(t2));
+  await tap('[data-a="posel"][data-id="m1"]'); await tap('[data-a="posel"][data-id="m5"]');
+  const t1 = await save("23-leer.pdf");
+  check("PDF ohne Häkchen: ein Blatt mit leeren Linien", pages("23-leer.pdf") === 1 && /Kulanzzahlung von ____________ €\./.test(t1) && (t1.match(/Anna Beispiel/g) || []).length === 1, t1);
+  await tap('[data-a="posel"][data-id="m1"]'); await tap('[data-a="posel"][data-id="m5"]');
+  // ✍️ eigener Text über ⚙️, Zurück führt wieder zur Auszahlung, die Häkchen bleiben
+  await tap('[data-a="potextgo"]');
+  check("Text der Erklärung: Mustertext + Hinweis „nicht rechtlich geprüft“", await sr(`return /einmalige, freiwillige Kulanzzahlung von \\[Betrag\\]/.test(h.querySelector('[data-a="potext"]').value) && /Mustertext, nicht rechtlich geprüft/.test(h.querySelector('.pagebody').textContent);`));
+  await shot("24-text.png");
+  await p.locator("#c1").locator('[data-a="potext"]').fill("[Name] bekommt [Betrag] von [Clubname]. Tschüss!");
+  await p.locator("#c1").locator(".sechead").click(); await p.waitForTimeout(300);
+  await tap('[data-a="back"]');
+  check("Zurück zur Auszahlung, Häkchen noch da", await sr(`return h.querySelectorAll('[data-a="posel"]:checked').length === 2;`));
+  const t3 = await save("abrechnung-eigener-text.pdf");
+  check("PDF mit eigenem Text", t3.includes(`Anna Beispiel bekommt ${calc.a} von Die Testkugeln. Tschüss!`), t3);
+  await tap('[data-a="potextgo"]'); await tap('[data-a="potextreset"]');
+  check("Mustertext zurückgeholt", await sr(`return /^Ich erhalte aus der Kegelkasse/.test(h.querySelector('[data-a="potext"]').value) && !h.querySelector('[data-a="potextreset"]');`));
+  await tap('[data-a="back"]');
+  await tap('[data-a="pomode"][data-v="equal"]');
+  check("Zu gleichen Teilen: alle Anteile höchstens 1 Cent auseinander", await p.evaluate(() => { const c = document.querySelector("#c1"), s = c._poCalc(c._data).rows.map((x) => x.share); return Math.max(...s) - Math.min(...s) <= 1; }));
+  await p.locator("#c1").locator('[data-a="poday"]').fill("2001-01-01"); await p.locator("#c1").locator('[data-a="poday"]').blur(); await p.waitForTimeout(200);
+  await tap('[data-a="pomode"][data-v="evenings"]');
+  check("Stichtag vor dem ersten Abend: Hinweis statt Tabelle, keine PDFs", await sr(`return /war niemand an einem Kegelabend/.test(h.textContent) && !h.querySelector('[data-a="popdf"]');`));
+  await club(""); // ohne Clubnamen steht „unserem Kegelclub“ da
+  // 🌍 Englisch: auf der Seite und in den PDFs bleibt kein deutsches Wort stehen
+  await p.evaluate(() => { const c = document.querySelector("#c1"); c._po = { day: "", mode: "evenings", sel: new Set(["m1"]) }; c.setConfig({ title: "Kegelclub", language: "en" }); c.hass = c._hass; });
+  await p.waitForTimeout(500);
+  const de = /[äöüß]|\b(der|die|das|und|nicht|Abend|Kasse|Anteil|offen|Summe|Betrag)\b/i, enPage = await sr(`return h.querySelector('.pagehost').textContent;`);
+  check("Englisch: Seite ganz übersetzt", /Calculate payout/.test(enPage) && !de.test(enPage), enPage.match(de)?.[0] + " in " + enPage);
+  await shot("25-english.png");
+  const e1 = await save("26-en.pdf");
+  check("Englisch: PDF ganz übersetzt", /Calculated shares of the club cash · as of/.test(e1) && /I receive a one-time, voluntary goodwill payment of €/.test(e1) && /our bowling club/.test(e1) && /Signature/.test(e1) && !de.test(e1), e1.match(de)?.[0] + " in " + e1);
+  await tap('[data-a="potextgo"]');
+  const enSet = await sr(`return h.querySelector('.pagebody').textContent + h.querySelector('[data-a="potext"]').value;`);
+  check("Englisch: Text-Seite ganz übersetzt", !de.test(enSet), enSet.match(de)?.[0] + " in " + enSet);
+  const enGuide = await sr(`const g = document.createElement("div"); g.innerHTML = h.host._guideView(); return [...g.querySelectorAll("details")].filter((x) => /Auszahlung berechnen/.test(x.querySelector("summary").textContent)).map((x) => customElements.get("kegelclub-card").i18n.kcT(customElements.get("kegelclub-card").i18n.kcBlockKey(x.querySelector(":scope > div")))).join();`);
+  check("Englisch: Anleitungs-Kapitel übersetzt", /only calculates/.test(enGuide) && !/Ankreuzen/.test(enGuide), enGuide.slice(0, 200));
+  await p.evaluate(() => { const c = document.querySelector("#c1"); c.setConfig({ title: "Kegelclub", language: "de" }); c.hass = c._hass; });
+  await p.waitForTimeout(100);
+  await tap('[data-a="back"]'); await tap('[data-a="back"]');
+  check("Zurück führt zur Kasse", await sr(`return !!h.querySelector('[data-a="payout"]');`));
+  const sent = await p.evaluate((n) => fake.applied.slice(n).map((o) => o.type).join(), n0);
+  check("Auszahlung bucht nichts und ändert nichts (nur der Text wurde gespeichert)", sent === "settings,settings" && before0 === await p.evaluate(() => JSON.stringify([fake.data.members, fake.data.kasse, fake.data.abende])), sent);
+}
+
 // 📴 Offline: Strafe landet im Postausgang und wird später nachgeschickt
 await tap('[data-a="tab"][data-v="abend"]');
 await p.evaluate(() => setOnline(false));
@@ -233,7 +356,8 @@ check("Wieder online: nachgeschickt", await p.evaluate((n) => fake.applied.lengt
 // 📊 Statistik + 👥 Mitglieder + ⚙️
 await tap('[data-a="tab"][data-v="stats"]');
 check("Statistik Überblick: Zahlen, Rekorde, Könige", await sr(`return h.querySelectorAll('.kpis .tile').length >= 4 && h.querySelectorAll('.recs .tile').length > 0 && h.querySelectorAll('.kings .tile').length > 0;`));
-check("Statistik: Kasse übers Jahr als Säulen (letzte = jetzt)", await sr(`return h.querySelectorAll('.st .yrmonths span').length === 12 && !!h.querySelector('.st .yrmonths span.best');`));
+const months = new Date().getMonth() + 1; // 📅 das laufende Jahr zeigt nur die Monate bis heute, im Januar (1 Monat) noch keine Säulen
+check("Statistik: Kasse übers Jahr als Säulen (letzte = jetzt)", await sr(`return h.querySelectorAll('.st .yrmonths span').length === ${months > 1 ? months : 0} && !!h.querySelector('.st .yrmonths span.best') === ${months > 1};`));
 await shot("4-statistik.png");
 await tap('[data-a="stattab"][data-v="people"]');
 check("Statistik Personen: Balken + Tabelle", await sr(`return h.querySelectorAll('.hbar.click').length > 0 && h.querySelectorAll('table.sttab tr.click').length > 0;`));
@@ -381,6 +505,9 @@ if (shots) await a.screenshot({ path: path.join(shots, "6-app-anmeldung.png") })
   await tap('[data-a="tab"][data-v="kasse"]');
   check("Mit PIN: Kasse fragt nach der PIN", await sr(`return !!h.querySelector('.ppad') && /die Kasse/.test(h.textContent);`));
   await shot("9-kasse-pin.png");
+  await p.evaluate(() => { const c = document.querySelector("#c1"); c._pad = null; c._view = "payout"; });
+  await redraw(); await p.waitForTimeout(100);
+  check("Mit PIN: Auszahlung fragt nach der PIN", await sr(`return !!h.querySelector('.ppad') && !h.querySelector('[data-a="posel"]') && /die Kasse/.test(h.textContent);`));
   await p.evaluate(() => { const c = document.querySelector("#c1"); c._pad = null; c._view = "ev"; c._evId = "ev7"; });
   await redraw(); await p.waitForTimeout(100);
   check("Mit PIN: fertiger Abend fragt nach der PIN", await sr(`return !!h.querySelector('.ppad') && /abgeschlossene Kegelabende/.test(h.textContent);`));
@@ -449,7 +576,7 @@ check("Club: Editor zurück auf erstes Buch entfernt „buch“", rb.changed && 
     await p.locator("kegelclub-card >> #kcnews").first().screenshot({ path: path.join(shots, "9-was-ist-neu.png") });
     await sr(`h.host.shadowRoot.getElementById("kcnews")?.remove(); return 1;`);
   }
-  check("Was ist neu: offizielle Version = kein Beta-Kasten", !r.box && r.boxN === 0, JSON.stringify(r));
+  check("Was ist neu: Beta-Kasten für 1.0.8-beta.1 mit „Auszahlung berechnen“", /Du bist in der Beta 1\.0\.8-beta\.1/.test(r.box) && /Auszahlung berechnen/.test(r.box) && r.boxN === 1, JSON.stringify(r));
   check("Was ist neu: höchstens 15 Neuerungen bis Version 1.0.7, offizielle 1.0.7 ganz oben", r.n > 0 && r.n <= 15 && /bis Version 1\.0\.7/.test(r.head) && !r.ver, JSON.stringify(r));
 }
 // ⭐ Credits: Stern-Knopf ist nur ein Link zur GitHub-Seite (nichts wird übertragen)

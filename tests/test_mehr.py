@@ -259,3 +259,24 @@ async def test_einstellungen_pruefen(hass, setup):
         assert not m.apply([{"type": "settings", "settings": bad}])[0]["ok"]
     ok(m, {"type": "settings", "settings": {"club_info": {"name": ""}}})  # leer = Feld weg
     assert "name" not in m.data["settings"]["club_info"]
+
+
+async def test_auszahlung_text(hass, setup):
+    """💸 Text der Erklärung: wird gemerkt (höchstens 2000 Zeichen), leer = wieder der Mustertext."""
+    m = mgr(hass)
+    assert m.data["settings"]["payout_text"] == ""
+    ok(m, {"type": "settings", "settings": {"payout_text": "  Ich bekomme [Betrag].\r\nDanke!  "}})
+    assert m.snapshot()["settings"]["payout_text"] == "Ich bekomme [Betrag].\nDanke!"
+    ok(m, {"type": "settings", "settings": {"payout_text": "x" * 5000}})
+    assert len(m.data["settings"]["payout_text"]) == 2000
+    ok(m, {"type": "settings", "settings": {"payout_text": None}})
+    assert m.data["settings"]["payout_text"] == ""
+
+
+async def test_einzahlung_mit_datum(hass, setup):
+    """📅 Einzahlung mit Person: das gewählte Datum zählt, ohne Datum der Zeitpunkt der Buchung."""
+    m = mgr(hass)
+    club(m)
+    m.apply([{"type": "pay", "member": "a", "amount": 5, "id": "p1", "ts": 2000, "when": 1000},
+             {"type": "pay", "member": "a", "amount": 5, "id": "p2", "ts": 2000}], "Test")
+    assert {k["id"]: k["ts"] for k in m.data["kasse"] if k["id"] in ("p1", "p2")} == {"p1": 1000, "p2": 2000}

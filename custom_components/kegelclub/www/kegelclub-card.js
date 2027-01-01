@@ -6,7 +6,7 @@
 // - Jede Änderung (Pumpe, Einzahlung, wer da ist …) wird als kleine „Änderung“ verschickt.
 // - Klappt das Verschicken nicht (kein Netz auf der Kegelbahn), landet die Änderung im Postausgang und wird
 //   später nachgeschickt. Bis dahin rechnet die Karte selbst so, als wäre sie schon angekommen.
-const KC_VERSION = "1.0.7";
+const KC_VERSION = "1.0.8-beta.1";
 
 const MONTHS = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
 const QKEY = "kegelclub_queue";
@@ -39,6 +39,7 @@ const KC_GUIDE = [
   { icon: "hand-okay", title: "Heute keine Strafen berechnen", text: `Ausflug, Weihnachtsfeier, Geburtstag? Im Abend (oder später in der Liste der Abende) den Schalter <b>„Heute keine Strafen berechnen“</b> an: Gezählt wird trotzdem (für die Statistik), bezahlt wird nur der Grundbetrag.` },
   { icon: "calculator-variant-outline", title: "Taschenrechner", text: `Oben auf <b>🧮</b> tippen – den Knopf gibt es auf dem Reiter <b>„Kasse“</b> und nach <b>„Abend abschließen“</b> (bei „In Kasse buchen“). Rechnet mit + − × ÷ und %. <b>K</b> setzt den Kassenstand ein (Kasse). Unten: <b>„Als Einzahlung“</b> bzw. <b>„Als Ausgabe“</b> trägt das Ergebnis ins Buchen-Feld der Kasse ein, <b>„Kopieren“</b> z. B. für WhatsApp. Am PC geht auch die <b>Tastatur</b> (Ziffern, + − * /, Enter, Esc).` },
   { icon: "bank-outline", title: "Kegelkasse", text: `Reiter <b>„Kasse“</b>: oben der <b>Kassenstand</b>, darunter <b>„Wer schuldet was“</b>. Hat jemand bezahlt: <b>grünen Haken ✓</b> antippen – dann ist alles beglichen (Rückgängig geht 8 Sekunden lang). Teilbetrag? Auf die Person tippen.<br><b>＋ Einzahlung</b> und <b>− Ausgabe</b> (z. B. Kegelfahrt, Essen) für alles andere. Die Kegelbahn bucht sich je nach Einstellung selbst.<br><b>„Soll“</b> = Kasse + was noch offen ist.` },
+  { icon: "hand-coin-outline", emo: "💸", sub: "Anteile und PDF mit Unterschrift", title: "Auszahlung berechnen", text: `Reiter <b>„Kasse“</b> → <b>„Auszahlung berechnen“</b>. Die Karte <b>rechnet nur</b>: Sie bucht kein Geld aus und ändert keine Mitglieder.<br><b>1.</b> <b>Stichtag</b> wählen: Kassenstand, offene Beträge und Abende zählen bis zu diesem Tag.<br><b>2.</b> <b>Verteilung</b> wählen: nach besuchten Abenden oder zu gleichen Teilen.<br><b>3.</b> <b>Ankreuzen</b>, wer eine Auszahlung bekommt. Darunter stehen die Summe und was in der Kasse bleibt.<br><b>So wird gerechnet:</b> Kassenstand + offene Beträge der Mitglieder = zu verteilen. Davon bekommt jeder seinen Anteil, sein offener Betrag geht wieder ab. Jeder Abend zählt, an dem man da war (kegelt, schaut zu oder gegangen). Gäste und Ehemalige zählen nicht mit.<br><b>PDF mit Unterschrift:</b> Tabelle, Rechenweg, Erklärung und Unterschrift stehen zusammen auf einem Blatt. Mit Häkchen gibt es ein Blatt pro Person, Name und Betrag sind schon eingetragen. Ohne Häkchen bleiben sie leer zum Ausfüllen von Hand. Den Text änderst du unter ⚙️ → Regeln → <b>„Text der Erklärung“</b>. Er ist ein Mustertext, nicht rechtlich geprüft.` },
   { icon: "chart-bar", title: "Statistik & Ehrungen", text: `Reiter <b>„Statistik“</b>: oben das Jahr in der Liste wählen (oder „Alle Jahre“). Oben die <b>Könige</b> (wer hat die meisten Pumpen, Neunen …), dann <b>Strafen pro Person</b> (Balken), <b>Strafen nach Art</b> (Kuchen), <b>Kasse übers Jahr</b> (Säulen) und <b>Anwesenheit</b>.` },
   { icon: "history", title: "Alte Abende", text: `Unten im Reiter „Abend“ stehen die letzten Abende. Antippen = Abrechnung ansehen, <b>wieder öffnen</b> (z. B. vergessene Pumpe nachtragen), Datum ändern oder löschen.` },
   { icon: "database-import-outline", title: "Aus „Alle Neune“ umziehen", text: `In der App „Alle Neune“ die Daten <b>exportieren</b> (Datenbank-Datei). Dann hier ⚙️ → <b>„Import & Sicherung“</b> → Datei wählen. Erst kommt eine <b>Vorschau</b> (wie viele Abende, Personen, Buchungen, Kassenstand), erst nach „Übernehmen“ wird etwas geändert.<br>Übernommen werden Mitglieder, Ehemalige, Gäste, Strafen mit Preisen, alle Abende mit Strafen (für die Statistik) und die <b>komplette Kasse</b>. Alte Abende zählen nicht als „offen“ – die waren in der App ja schon abgerechnet. Spiele werden nicht übernommen.` },
@@ -52,6 +53,7 @@ const KC_GUIDE = [
 ];
 // 🆕 Was ist neu – das Neueste oben (wie bei der Einkaufsliste)
 const KC_NEWS = [
+  ["1.0.8-beta.1", "💸 <b>Auszahlung berechnen:</b> neuer Knopf im Reiter <b>„Kasse“</b>. Stichtag und Verteilung wählen (nach besuchten Abenden oder zu gleichen Teilen), ankreuzen, wer etwas bekommt – die Karte zeigt die Summe und was in der Kasse bleibt · 📄 <b>PDF mit Unterschrift:</b> Tabelle, Rechenweg und Erklärung auf einem Blatt, je angekreuzter Person schon mit Name und Betrag (ohne Häkchen: leer zum Ausfüllen) · ✍️ <b>Text der Erklärung</b> änderbar unter ⚙️ → Regeln → „Text der Erklärung“ · 🔒 Die Funktion <b>rechnet nur</b>: Sie bucht kein Geld und ändert keine Mitglieder · 🔤 <b>Namen auf PDFs:</b> Buchstaben wie ł oder č fallen nicht mehr weg, sondern werden zu l und c · 📅 <b>Fix Einzahlung mit Person:</b> Das gewählte Datum wird jetzt übernommen (vorher stand immer heute da) · 📖 <b>Fix Anleitung:</b> Symbole und Untertitel passen wieder zum Kapitel"],
   ["1.0.7", "🎉 <b>Offizielle Version 1.0.7:</b> Alles aus 2 Betas ist jetzt fest drin – Gut Holz! · 📊 <b>Statistik im Look der Einkaufsliste:</b> lila Reiter, Überschriften mit Emoji, Zahlen-Kacheln mit großer Zahl, Balken mit grauer Spur und <b>Kasse übers Jahr</b> als Monats-Säulen · 📅 <b>Jahr per Ausklappliste</b> oben („Alle Jahre“ ganz oben) · Inhalte und Zahlen bleiben genau gleich"],
   ["1.0.7-beta.2", "📅 <b>Jahr per Ausklappliste:</b> In der Statistik stehen die Jahre nicht mehr alle einzeln als Knöpfe nebeneinander. Oben ist jetzt eine Liste „2026 ▾“ – antippen, Jahr wählen, „Alle Jahre“ steht ganz oben"],
   ["1.0.7-beta.1", "📊 <b>Statistik im Look der Einkaufsliste:</b> Die Reiter <b>Überblick · Personen · Abende · Strafen</b> sind jetzt lila Pillen, das Jahr wählst du oben per Antippen (neuestes zuerst, „Alle Jahre“ vorne) · 🏷️ Überschriften mit Emoji statt grauer Großbuchstaben · 🔢 Zahlen-Kacheln mit großer Zahl in der Mitte, Vorjahresvergleich darunter · 📏 Balken mit grauer Spur, Betrag grau rechts daneben · 📈 <b>Kasse übers Jahr</b> als Säulen pro Monat (die letzte = Kasse jetzt, Minus wird rot) · Inhalte und Zahlen bleiben genau gleich"],
@@ -92,8 +94,8 @@ const KC_NEWS = [
   ["0.1.0-beta.2", "➖ <b>Minus oben links</b> auf der Strafen-Kachel · ✍️ <b>Eigene Strafe</b> mit Betrag und Grund · 💶 <b>Grundbetrag kassiert</b> am Anfang und 🪙 <b>Münze</b> in der Abrechnung (rechts nur noch die Strafen) · 🙈 Wer fehlt, ist ausgeblendet („Fehlen heute“) · ⠿ feste Reihenfolge wie unter „Mitglieder“ · 🎳 Kegelbahn erst beim Abschließen aus der Kasse, als eigene Zeile · ⚠️ Hinweis beim Abschließen, wenn noch jemand offen ist · ↩️ Rückgängig-Knopf repariert"],
   ["0.1.0-beta.1", "🎉 <b>Erste Beta!</b> · 🎳 Kegelabend mit großen Strafen-Knöpfen, vier Zuständen (kegelt, schaut zu, abgemeldet, nicht abgemeldet) und Gästen · 💸 eigenes Sündenregister, auch „<b>alle anderen zahlen</b>“ (Alle Neune) · 🙌 Strafen erlassen · 🏦 Kegelkasse mit „Wer schuldet was“, Einzahlungen, Ausgaben und Kegelbahn (aus der Kasse, aufgeteilt oder aus) · 📊 Statistik mit Königen, Säulen, Kuchen und Linie · 📥 Umzug aus <b>„Alle Neune“</b> inkl. aller alten Abende und der Kasse · 💾 Sicherung · 📱 Offline-App für die Kegelbahn · 🔒 PIN · 📖 Anleitung"],
 ];
-const GUIDE_EMO = ["🚀", "🎳", "👤", "💶", "💸", "🙌", "🏦", "📊", "🕘", "📥", "💾", "📱", "🔒", "🏠", "🤖", "🛡️", "👁️"];
-const GUIDE_SUB = ["leer, Vorlage oder Umzug", "starten, buchen, abschließen", "gleiche Regeln wie Mitglieder", "Grundbetrag, Fehlende, Kegelbahn", "selbst angelegt, wer zahlt", "Ausflug & Co.", "Stand, Schulden, Einzahlung", "Könige und Diagramme", "nachtragen, ansehen", "Datei einlesen", "alles als Datei", "ohne Netz auf der Bahn", "PIN, Schloss, Seitenleiste", "mehrere Clubs", "für Automationen", "alles bleibt bei dir", "für alle oder nur hier"];
+const GUIDE_EMO = ["🚀", "🎳", "✅", "✏️", "👤", "💶", "💸", "🙌", "🧮", "🏦", "📊", "🕘", "📥", "💾", "📱", "🔒", "🏠", "🤖", "🛡️", "👁️"];
+const GUIDE_SUB = ["leer, Vorlage oder Umzug", "starten, buchen, abschließen", "nach dem Abschließen", "Name, Betrag, Datum, Person", "gleiche Regeln wie Mitglieder", "Grundbetrag, Fehlende, Kegelbahn", "selbst angelegt, wer zahlt", "Ausflug & Co.", "Betrag ausrechnen und übernehmen", "Stand, Schulden, Einzahlung", "Könige und Diagramme", "nachtragen, ansehen", "Datei einlesen", "alles als Datei", "ohne Netz auf der Bahn", "PIN, Schloss, Seitenleiste", "mehrere Clubs", "für Automationen", "alles bleibt bei dir", "für alle oder nur hier"];
 const KC_CARDS = new Set(); // ↩️ alle Kegelclub-Karten auf der Seite (für die Zurück-Taste)
 const DKEY = "kegelclub_data";
 const HKEY = "kegelclub_hidden";
@@ -601,6 +603,7 @@ function kcPdfChars(text) { // Text → WinAnsi; Emojis und Unbekanntes fallen w
     else if (KC_CP1252[c]) out += String.fromCharCode(KC_CP1252[c]);
     else if (c === 0xff0b) out += "+";
     else if (c === 9 || c === 10 || c === 13) out += " ";
+    else { const b = ({ "ł": "l", "Ł": "L", "đ": "d", "Đ": "D", "ı": "i" })[ch] || ch.normalize("NFD")[0]; if (/^[A-Za-z]$/.test(b)) out += b; } // 🔤 č → c, ł → l: lieber ohne Häkchen als ganz weg
   }
   return out.replace(/\s+/g, " ").trim();
 }
@@ -641,8 +644,8 @@ const KC_BILL_NOTES = [
   ["Hinweis:", "Diese Übersicht der Kegelrunde ist ohne Gewähr."],
 ];
 
-// 📄 Die Abrechnung eines Kegelabends als PDF (Uint8Array). m = Daten aus _billModel
-function kcBillPdf(m) {
+// 🧱 Leeres A4-Blatt mit Stiften (Text, Linie, Fläche), Hinweis-Kasten und Fußzeile – für alle PDFs der Karte
+function kcPdfDoc() {
   const PW = 595.28, PH = 841.89, M = 36, BOTTOM = M + 22;
   const f = (n) => (Math.round(n * 100) / 100).toString();
   const str = (x) => `(${x.replace(/[\\()]/g, (c) => `\\${c}`).replace(/[\x80-\xff]/g, (c) => `\\${c.charCodeAt(0).toString(8).padStart(3, "0")}`)})`;
@@ -654,9 +657,73 @@ function kcBillPdf(m) {
   const right = (x, y, s, size, bold, rgb) => text(x - kcPdfWidth(s, bold, size), y, s, size, bold, rgb);
   const fill = (x, y, w, h, rgb) => ops.push(`${col(rgb)} rg ${f(x)} ${f(y)} ${f(w)} ${f(h)} re f`);
   const line = (x1, y1, x2, y2, rgb = [0.8, 0.8, 0.8], lw = 0.6) => ops.push(`${f(lw)} w ${col(rgb)} RG ${f(x1)} ${f(y1)} m ${f(x2)} ${f(y2)} l S`);
-  const gray = [0.42, 0.42, 0.42], red = [0.83, 0.18, 0.18], green = [0.18, 0.55, 0.2];
+  // ⬭ Rechteck mit runden Ecken als Pfad, dazu Kreis/Ellipse und Farbverlauf von links nach rechts
+  const path = (x, y, w, h, rx, ry = rx) => { const a = rx * 0.448, b = ry * 0.448, X = x + w, Y = y + h; return `${f(x + rx)} ${f(y)} m ${f(X - rx)} ${f(y)} l ${f(X - a)} ${f(y)} ${f(X)} ${f(y + b)} ${f(X)} ${f(y + ry)} c ${f(X)} ${f(Y - ry)} l ${f(X)} ${f(Y - b)} ${f(X - a)} ${f(Y)} ${f(X - rx)} ${f(Y)} c ${f(x + rx)} ${f(Y)} l ${f(x + a)} ${f(Y)} ${f(x)} ${f(Y - b)} ${f(x)} ${f(Y - ry)} c ${f(x)} ${f(y + ry)} l ${f(x)} ${f(y + b)} ${f(x + a)} ${f(y)} ${f(x + rx)} ${f(y)} c h`; };
+  const round = (x, y, w, h, r, rgb) => ops.push(`${col(rgb)} rg ${path(x, y, w, h, r)} f`);
+  const oval = (cx, cy, rx, ry, rgb) => ops.push(`${col(rgb)} rg ${path(cx - rx, cy - ry, 2 * rx, 2 * ry, rx, ry)} f`);
+  const gradient = (x, y, w, h, r, from, to) => {
+    ops.push(`q ${path(x, y, w, h, r)} W n`);
+    for (let k = 0; k < 64; k++) fill(x + (w * k) / 64, y, w - (w * k) / 64, h, from.map((v, i) => v + ((to[i] - v) * k) / 63)); // jeder Streifen reicht bis rechts – so gibt es keine Ritzen
+    ops.push("Q");
+  };
   const accent = kcPdfRgb("#fb8c00");
+  // ⚖️ Hinweis-Kasten ganz unten auf der letzten Seite (passt er nicht mehr drauf: neue Seite)
+  const notes = (y, soft = false) => { // soft = rund und ohne orangen Strich
+    const NW = PW - 2 * M - 16, list = KC_BILL_NOTES.map(([h, t]) => { const head = kcPdfChars(kcT(h)); return [head, kcPdfWrap(kcPdfChars(`${head} ${kcT(t)}`), false, 7.5, NW)]; });
+    const noteH = list.reduce((x, n) => x + n[1].length * 9.5, 0) + (list.length - 1) * 3 + 12;
+    if (y - 6 - noteH < BOTTOM) newPage();
+    let ny = BOTTOM + noteH;
+    if (soft) round(M, BOTTOM, PW - 2 * M, noteH, 5, [0.95, 0.955, 0.965]);
+    else { fill(M, BOTTOM, PW - 2 * M, noteH, [0.96, 0.96, 0.96]); fill(M, BOTTOM, 2, noteH, accent); }
+    ny -= 12;
+    for (const [head, ls] of list) {
+      ls.forEach((l, k) => {
+        if (k === 0 && l.startsWith(head)) { text(M + 8, ny, head, 7.5, true, [0.3, 0.3, 0.3]); text(M + 8 + kcPdfWidth(`${head} `, true, 7.5), ny, l.slice(head.length + 1), 7.5, false, [0.35, 0.35, 0.35]); }
+        else text(M + 8, ny, l, 7.5, false, [0.35, 0.35, 0.35]);
+        ny -= 9.5;
+      });
+      ny -= 3;
+    }
+  };
+  // 🧱 Fertig: Fußzeile auf jede Seite und die Datei zusammensetzen (numbered = „1/2“, foot = Übersetzung der Fußzeile)
+  const finish = (title, numbered = true, foot = "Erstellt mit Kegelclub") => {
+    // 🔢 Fußzeile auf jeder Seite
+    pages.forEach((pg, k) => {
+      ops = pg;
+      const ft = kcPdfChars(`${foot}${numbered && pages.length > 1 ? ` · ${k + 1}/${pages.length}` : ""}`);
+      text(PW / 2 - kcPdfWidth(ft, false, 8) / 2, M - 4, ft, 8, false, [0.55, 0.55, 0.55]);
+    });
+    // 🧱 Datei zusammensetzen
+    const objs = [];
+    const add = (o) => { objs.push(o); return objs.length; };
+    const cat = add(""), pagesId = add("");
+    const f1 = add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
+    const f2 = add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
+    const kids = [];
+    for (const pg of pages) {
+      const body = pg.join("\n");
+      const cs = add(`<< /Length ${body.length} >>\nstream\n${body}\nendstream`);
+      kids.push(add(`<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 ${f(PW)} ${f(PH)}] /Resources << /Font << /F1 ${f1} 0 R /F2 ${f2} 0 R >> >> /Contents ${cs} 0 R >>`));
+    }
+    objs[cat - 1] = `<< /Type /Catalog /Pages ${pagesId} 0 R >>`;
+    objs[pagesId - 1] = `<< /Type /Pages /Kids [${kids.map((k) => `${k} 0 R`).join(" ")}] /Count ${kids.length} >>`;
+    const info = add(`<< /Title ${str(kcPdfChars(title))} /Producer (Kegelclub) >>`);
+    let out = "%PDF-1.4\n%\xe2\xe3\xcf\xd3\n";
+    const offs = [];
+    objs.forEach((o, k) => { offs.push(out.length); out += `${k + 1} 0 obj\n${o}\nendobj\n`; });
+    const xref = out.length;
+    out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n${offs.map((o) => `${String(o).padStart(10, "0")} 00000 n \n`).join("")}`;
+    out += `trailer\n<< /Size ${objs.length + 1} /Root ${cat} 0 R /Info ${info} 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
+    const bytes = new Uint8Array(out.length);
+    for (let k = 0; k < out.length; k++) bytes[k] = out.charCodeAt(k) & 255;
+    return bytes;
+  };
   newPage();
+  return { PW, PH, M, BOTTOM, gray: [0.42, 0.42, 0.42], red: [0.83, 0.18, 0.18], green: [0.18, 0.55, 0.2], accent, newPage, text, right, fill, line, round, oval, gradient, notes, finish };
+}
+// 📄 Die Abrechnung eines Kegelabends als PDF (Uint8Array). m = Daten aus _billModel
+function kcBillPdf(m) {
+  const { PW, PH, M, BOTTOM, gray, red, green, accent, newPage, text, right, fill, line, notes, finish } = kcPdfDoc();
   // 🧾 Kopf
   let y = PH - M;
   if (m.club) { text(M, y - 10, kcPdfChars(m.club).toUpperCase(), 11, true, accent); y -= 16; }
@@ -698,52 +765,95 @@ function kcBillPdf(m) {
   y -= 8;
   if (y - 16 * m.sums.length < BOTTOM) { newPage(); y = PH - M - 10; }
   for (const [label, val] of m.sums) { text(M, y, kcPdfChars(label), 10.5, false); right(PW - M, y, kcPdfChars(val), 10.5, true); y -= 16; }
-  // ⚖️ Hinweis-Kasten ganz unten auf der letzten Seite (passt er nicht mehr drauf: neue Seite)
-  const NW = PW - 2 * M - 16, notes = KC_BILL_NOTES.map(([h, t]) => { const head = kcPdfChars(kcT(h)); return [head, kcPdfWrap(kcPdfChars(`${head} ${kcT(t)}`), false, 7.5, NW)]; });
-  const noteH = notes.reduce((x, n) => x + n[1].length * 9.5, 0) + (notes.length - 1) * 3 + 12;
-  if (y - 6 - noteH < BOTTOM) newPage();
-  let ny = BOTTOM + noteH;
-  fill(M, BOTTOM, PW - 2 * M, noteH, [0.96, 0.96, 0.96]);
-  fill(M, BOTTOM, 2, noteH, accent);
-  ny -= 12;
-  for (const [head, ls] of notes) {
-    ls.forEach((l, k) => {
-      if (k === 0 && l.startsWith(head)) { text(M + 8, ny, head, 7.5, true, [0.3, 0.3, 0.3]); text(M + 8 + kcPdfWidth(`${head} `, true, 7.5), ny, l.slice(head.length + 1), 7.5, false, [0.35, 0.35, 0.35]); }
-      else text(M + 8, ny, l, 7.5, false, [0.35, 0.35, 0.35]);
-      ny -= 9.5;
+  notes(y);
+  return finish(m.title);
+}
+
+// 💸 Auszahlung berechnen: feste Texte (Marco) – der Mustertext ist unter ⚙️ → Regeln → „Text der Erklärung“ änderbar
+const KC_PAYOUT_NOTE = "Die Abrechnung zeigt nur rechnerisch, welcher Anteil auf jeden entfallen würde. Der Kegelclub wird nicht aufgelöst und die Kasse wird nicht an alle verteilt. Ausgezahlt wird nur, wenn die Gruppe einer Kulanzzahlung zustimmt.";
+const KC_DECLARE = "Ich erhalte aus der Kegelkasse von [Clubname] eine einmalige, freiwillige Kulanzzahlung von [Betrag]. Mit Erhalt der Zahlung trete ich aus dem Kegelclub aus. Damit sind alle meine Ansprüche an die Kegelkasse und den Club erledigt.";
+const KC_DECLARE_MAX = 2000; // ✍️ gleiche Grenze wie in manager.py
+// ✍️ Platzhalter füllen (deutsch und englisch), in einem Rutsch – ein Name mit „[Betrag]“ darin stört dann nicht
+function kcDeclareText(tpl, v) {
+  return String(tpl).replace(/\[(Clubname|Club name|Betrag|Amount|Name)\]/gi, (_, k) => ({ clubname: v.club, "club name": v.club, betrag: v.amount, amount: v.amount, name: v.name })[k.toLowerCase()]);
+}
+// 📄 Abrechnung zur Auszahlung: Tabelle, Rechenweg, Hinweis, Erklärung und Unterschrift auf einem Blatt (Look nach Marcos Vorlage).
+// m = Daten aus _payoutPdf; m.sheets = ein Eintrag pro Blatt: { name, text } – name leer = von Hand ausfüllen
+function kcPayoutPdf(m) {
+  const { PW, PH, M, BOTTOM, newPage, text, right, line, round, oval, gradient, notes, finish } = kcPdfDoc();
+  const W = PW - 2 * M, c = (t) => kcPdfChars(t), T = (t) => kcPdfChars(kcT(t)), eur = (v) => c(money(v / 100));
+  const keep = (t) => String(t).split("\u00a0").map(c).join("\u00a0"); // 💶 Betrag und Währung nie auf zwei Zeilen trennen
+  const blue = kcPdfRgb("#1e3a8a"), pale = kcPdfRgb("#e8eefb"), tile = kcPdfRgb("#f1f4fc"), gray = [0.33, 0.33, 0.36], red = [0.78, 0.16, 0.16], white = [1, 1, 1];
+  const fit = (t, bold, size, max) => { while (size > 6 && kcPdfWidth(t, bold, size) > max) size -= 0.5; return size; }; // 🔎 zu lang → kleiner schreiben
+  const mid = (x, w, y, t, size, bold, rgb) => { const z = fit(t, bold, size, w - 10); text(x + (w - kcPdfWidth(t, bold, z)) / 2, y, t, z, bold, rgb); };
+  const lead = T("So gerechnet:"), way = kcPdfWrap(keep(`${kcT("So gerechnet:")} ${m.way}`), false, 9, W - 4);
+  const note = kcPdfWrap(T(KC_PAYOUT_NOTE), true, 10, W - 24), noteH = note.length * 13.5 + 15;
+  const X = [M + 255, M + 335, M + 420, PW - M - 8];
+  m.sheets.forEach((p, i) => {
+    if (i) newPage();
+    const decl = p.text.split(/\r?\n/).flatMap((x) => kcPdfWrap(keep(x), false, 11.5, W)); // leere Zeile = Abstand
+    // 📏 Alles soll auf ein Blatt: bei vielen Mitgliedern werden die Zeilen niedriger. Reicht auch das nicht, geht es auf dem nächsten Blatt weiter
+    const free = PH - M - BOTTOM - 32 - (68 + 66 + 20 + 16 + way.length * 12 + 10 + noteH + 24 + decl.length * 16 + 74);
+    const rh = Math.max(13.5, Math.min(20, free / (m.rows.length + 1))), fs = Math.min(10.5, rh * 0.62);
+    let y = PH - M;
+    const need = (h) => { if (y - h < BOTTOM) { newPage(); y = PH - M; } };
+    // 🎳 Kopf mit Clubname, gezeichnetem Kegel und Kugel (die PDF-Schrift kennt keine Emojis)
+    gradient(M, y - 60, W, 60, 9, kcPdfRgb("#1e88e5"), kcPdfRgb("#3949ab"));
+    const kx = M + 33, ky = y - 32;
+    oval(kx, ky - 1, 5.2, 9.5, white); oval(kx, ky + 11, 3.3, 4.2, white); round(kx - 2.3, ky + 3, 4.6, 8, 1, white); round(kx - 2.4, ky + 6, 4.8, 1.6, 0.5, [0.9, 0.22, 0.21]);
+    oval(kx - 9, ky - 5, 6.5, 6.5, [0.13, 0.15, 0.22]); for (const [a, b] of [[-11, -2.5], [-8, -2], [-9.8, -5]]) oval(kx + a, ky + b, 0.9, 0.9, [0.75, 0.78, 0.85]);
+    const club = c(m.club); text(M + 50, y - 28, club, fit(club, true, 19, W - 64), true, white);
+    const title = c(m.title); text(M + 50, y - 46, title, fit(title, false, 10.5, W - 64), false, white);
+    y -= 68;
+    // 🔢 Vier Kästchen
+    const tw = (W - 24) / 4;
+    [[eur(m.kasse), T("Kegelkasse")], [eur(m.open), T("noch offen")], [eur(m.pot), T("zu verteilen")], [String(m.sumN), T(`Anwesenheiten der ${m.rows.length} Mitglieder`)]].forEach(([v, l], k) => {
+      const x = M + k * (tw + 8);
+      round(x, y - 56, tw, 56, 7, tile); mid(x, tw, y - 22, v, 15, true, blue);
+      const ls = kcPdfWrap(l, false, 8.5, tw - 12); ls.slice(0, 2).forEach((t, j) => mid(x, tw, y - 36 - j * 10.5, t, 8.5, false, gray));
     });
-    ny -= 3;
-  }
-  // 🔢 Fußzeile auf jeder Seite
-  pages.forEach((pg, k) => {
-    ops = pg;
-    const ft = kcPdfChars(`Erstellt mit Kegelclub${pages.length > 1 ? ` · ${k + 1}/${pages.length}` : ""}`);
-    text(PW / 2 - kcPdfWidth(ft, false, 8) / 2, M - 4, ft, 8, false, [0.55, 0.55, 0.55]);
+    y -= 66;
+    // 📋 Tabelle
+    const head = () => {
+      round(M, y - 19, W, 19, 3, pale);
+      text(M + 7, y - 13, "#", 9, true); text(M + 30, y - 13, T("Name"), 9, true);
+      ["Abende", "Anteil", "offen", "Rechn. Anteil"].forEach((t, k) => right(X[k], y - 13, T(t), 9, true));
+      y -= 20;
+    };
+    head();
+    const base = () => y - rh / 2 - fs * 0.35;
+    m.rows.forEach((r, k) => {
+      if (y - rh < BOTTOM) { newPage(); y = PH - M; head(); }
+      const b = base(), nm = c(r.name);
+      text(M + 7, b, String(k + 1), fs); text(M + 30, b, nm, fit(nm, false, fs, 175));
+      right(X[0], b, String(r.n), fs); right(X[1], b, eur(r.share), fs); right(X[2], b, r.open ? `${c("–")} ${eur(r.open)}` : c("–"), fs); right(X[3], b, eur(r.net), fs, true, r.net < 0 ? red : blue);
+      y -= rh; line(M, y, PW - M, y, [0.87, 0.88, 0.91], 0.5);
+    });
+    if (y - rh < BOTTOM) { newPage(); y = PH - M; head(); }
+    line(M, y, PW - M, y, blue, 1.3);
+    const b = base(); text(M + 30, b, T("Summe"), fs, true);
+    [String(m.sumN), eur(m.pot), m.open ? `${c("–")} ${eur(m.open)}` : c("–"), eur(m.kasse)].forEach((t, k) => right(X[k], b, t, fs, true));
+    y -= rh + 16;
+    // 🧮 Rechenweg
+    need(way.length * 12);
+    way.forEach((l, k) => {
+      if (!k && l.startsWith(lead)) { text(M, y, lead, 9, true, gray); text(M + kcPdfWidth(`${lead} `, true, 9), y, l.slice(lead.length + 1), 9, false, gray); } else text(M, y, l, 9, false, gray);
+      y -= 12;
+    });
+    y -= 2;
+    need(noteH);
+    round(M, y - noteH, W, noteH, 6, pale);
+    note.forEach((l, k) => text(M + 12, y - 17 - k * 13.5, l, 10, true, blue));
+    y -= noteH + 24;
+    // ✍️ Erklärung und Unterschrift
+    for (const l of decl) { need(16); text(M, y, l, 11.5); y -= 16; }
+    need(74 + 32);
+    y -= 52;
+    const nm = c(p.name); if (nm) text(M + 2, y + 5, nm, fit(nm, true, 11, 180), true);
+    for (const [x1, x2, t] of [[M, M + 184, "Name"], [M + 200, M + 306, "Datum"], [M + 322, PW - M, "Unterschrift"]]) { line(x1, y, x2, y, [0.25, 0.25, 0.25], 0.8); text(x1, y - 12, T(t), 8.5, false, gray); }
+    notes(y - 16, true);
   });
-  // 🧱 Datei zusammensetzen
-  const objs = [];
-  const add = (o) => { objs.push(o); return objs.length; };
-  const cat = add(""), pagesId = add("");
-  const f1 = add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
-  const f2 = add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
-  const kids = [];
-  for (const pg of pages) {
-    const body = pg.join("\n");
-    const cs = add(`<< /Length ${body.length} >>\nstream\n${body}\nendstream`);
-    kids.push(add(`<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 ${f(PW)} ${f(PH)}] /Resources << /Font << /F1 ${f1} 0 R /F2 ${f2} 0 R >> >> /Contents ${cs} 0 R >>`));
-  }
-  objs[cat - 1] = `<< /Type /Catalog /Pages ${pagesId} 0 R >>`;
-  objs[pagesId - 1] = `<< /Type /Pages /Kids [${kids.map((k) => `${k} 0 R`).join(" ")}] /Count ${kids.length} >>`;
-  const info = add(`<< /Title ${str(kcPdfChars(m.title))} /Producer (Kegelclub) >>`);
-  let out = "%PDF-1.4\n%\xe2\xe3\xcf\xd3\n";
-  const offs = [];
-  objs.forEach((o, k) => { offs.push(out.length); out += `${k + 1} 0 obj\n${o}\nendobj\n`; });
-  const xref = out.length;
-  out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n${offs.map((o) => `${String(o).padStart(10, "0")} 00000 n \n`).join("")}`;
-  out += `trailer\n<< /Size ${objs.length + 1} /Root ${cat} 0 R /Info ${info} 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
-  const bytes = new Uint8Array(out.length);
-  for (let k = 0; k < out.length; k++) bytes[k] = out.charCodeAt(k) & 255;
-  return bytes;
+  return finish(m.title, m.sheets.length < 2, kcT("Erstellt mit Kegelclub")); // mehrere Personen: ohne „1/3“, jedes Blatt gehört jemand anderem
 }
 
 // ---------------------------------------------------------------- 🧮 Rechnen (genau wie in manager.py)
@@ -834,7 +944,36 @@ function summary(d) {
   const unb = d.abende.find((e) => e.closed && e.booked === false);
   return { unbooked: unb?.id || null, kasse, open: r2(open), soll: r2(kasse + open), lane_total: r2(laneKasse), people, debtors: people.filter((p) => p.debt > 0).length, running: run?.id || null, running_date: run?.date || null, evenings: d.abende.length, last };
 }
-const todayIso = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+const isoOf = (ts) => { const d = new Date(ts); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+const todayIso = () => isoOf(Date.now());
+// 💸 Auszahlung berechnen (rechnet nur, ändert nichts). Alle Beträge im Ergebnis in Cent, damit kein Cent verloren geht.
+// day = Stichtag „JJJJ-MM-TT“ (höchstens heute), mode = "evenings" (nach besuchten Abenden) oder "equal" (zu gleichen Teilen)
+function payoutCalc(d, day, mode) {
+  const today = todayIso();
+  day = /^\d{4}-\d{2}-\d{2}$/.test(day || "") && day < today ? day : today;
+  // 📅 Stand am Stichtag: gleiche Rechnung wie die Kasse, nur ohne alles, was später kam
+  const evDate = Object.fromEntries(d.abende.map((e) => [e.id, String(e.date).slice(0, 10)]));
+  const upTo = (k) => {
+    const ts = k.ts || 0, ev = k.abend && evDate[k.abend];
+    if (ev && (ev > day || isoOf(ts - 12 * 3600e3) <= ev)) return ev <= day; // 🌙 nach Mitternacht kassiert (bis mittags) zählt noch zum Kegelabend
+    return isoOf(ts) <= day;
+  };
+  const abende = d.abende.filter((e) => evDate[e.id] <= day);
+  const s = summary({ ...d, abende, kasse: d.kasse.filter(upTo) });
+  const ct = (v) => Math.round((Number(v) || 0) * 100), debt = Object.fromEntries(s.people.map((p) => [p.id, ct(p.debt)]));
+  const rows = d.members.filter((m) => m.active !== false && !m.guest).map((m) => ({ id: m.id, name: m.name, open: debt[m.id] || 0, n: abende.filter((e) => ["play", "watch", "gone"].includes(e.status?.[m.id])).length, share: 0, net: 0 }));
+  const kasse = ct(s.kasse), open = rows.reduce((x, r) => x + r.open, 0), pot = kasse + open, sumN = rows.reduce((x, r) => x + r.n, 0);
+  const all = mode === "equal" ? rows.length : sumN;
+  const err = !rows.length ? "members" : kasse < 0 ? "minus" : !kasse ? "empty" : !all ? "evenings" : null;
+  if (!err) {
+    for (const r of rows) { const x = pot * (mode === "equal" ? 1 : r.n); r.share = Math.floor(x / all); r.rest = x % all; }
+    // 🪙 übrige Cents an die größten Rundungsreste (bei Gleichstand: Reihenfolge der Mitglieder)
+    const left = pot - rows.reduce((x, r) => x + r.share, 0);
+    [...rows].sort((a, b) => b.rest - a.rest).slice(0, left).forEach((r) => { r.share++; });
+    for (const r of rows) r.net = r.share - r.open;
+  }
+  return { day, mode: mode === "equal" ? "equal" : "evenings", kasse, open, pot, sumN, rows, err, otherOpen: ct(s.open) - open, running: !!s.running, unbooked: !!s.unbooked, lanePaid: s.lane_total > 0 && !s.running && !s.unbooked };
+}
 const evFind = (d, ref) => ref ? d.abende.find((e) => e.id === ref) : [...d.abende].reverse().find((e) => !e.closed);
 const sortAbende = (d) => d.abende.sort((a, b) => String(a.date).localeCompare(String(b.date)) || (a.started || 0) - (b.started || 0));
 // Eine Änderung schon mal hier anwenden (damit man sofort sieht, was passiert – auch ohne Netz auf der Kegelbahn)
@@ -914,7 +1053,7 @@ function applyLocal(d, op) {
     else if (t === "abend_extra_delete") ev.extra = (ev.extra || []).filter((x) => x.id !== op.id);
     else if (t === "abend_date") { ev.date = op.date; sortAbende(d); }
   } else if (t === "pay") {
-    if (!d.kasse.some((k) => k.id === (op.id || op.op_id))) d.kasse.push({ id: op.id || op.op_id, ts: op.ts, kind: "in", member: op.member, amount: parseMoney(op.amount), name: op.name || "Einzahlung", waiting: true, ...(op.abend ? { abend: op.abend, tag: op.tag === "base" ? "base" : "fines" } : {}) });
+    if (!d.kasse.some((k) => k.id === (op.id || op.op_id))) d.kasse.push({ id: op.id || op.op_id, ts: op.when || op.ts, kind: "in", member: op.member, amount: parseMoney(op.amount), name: op.name || "Einzahlung", waiting: true, ...(op.abend ? { abend: op.abend, tag: op.tag === "base" ? "base" : "fines" } : {}) });
   } else if (t === "kasse_add") {
     if (!d.kasse.some((k) => k.id === (op.id || op.op_id))) d.kasse.push({ id: op.id || op.op_id, ts: op.when || op.ts, kind: op.kind === "out" ? "out" : "in", member: op.kind === "out" ? null : op.member || null, amount: Math.abs(parseMoney(op.amount)), name: op.name || (op.kind === "out" ? "Ausgabe" : "Einnahme"), waiting: true });
   } else if (t === "kasse_edit") {
@@ -1544,6 +1683,16 @@ img.phhero { position:absolute; right:14px; top:50%; transform:translateY(-50%);
 .prqrc { width:min(280px, 80vw); background:#fff; padding:6px; border-radius:12px; }
 .prqrc svg { width:100%; height:auto; display:block; }
 .kcprev { overflow-x:auto; border:1px solid var(--divider-color); border-radius:12px; }
+/* 💸 Auszahlung berechnen */
+.item.po { cursor:pointer; margin:0 0 2px; }
+.item.po.off { cursor:default; }
+.item.po input { flex:none; width:20px; height:20px; margin:0 2px; padding:0; accent-color:var(--pc); box-shadow:none; }
+.item.po .meta { display:flex; flex-wrap:wrap; gap:4px; }
+.item.posum { border-top:1px solid var(--divider-color, rgba(127,127,127,.25)); border-radius:0; margin-bottom:8px; }
+.tiles.two { grid-template-columns:repeat(2,1fr); margin-top:8px; }
+.tile.po2 b { font-size:1.25em; }
+.pobox { border-left:3px solid #fb8c00; border-radius:8px; padding:8px 10px; margin:10px 2px; background:color-mix(in srgb, #fb8c00 10%, transparent); font-size:.85em; }
+.pobtns .btn { flex:1 1 200px; }
 `;
 
 const initials = (n) => { const p = String(n || "?").trim().split(/\s+/); return ((p[0]?.[0] || "?") + (p.length > 1 ? p[p.length - 1][0] : (p[0]?.[1] || ""))).toUpperCase(); };
@@ -1626,7 +1775,7 @@ class KegelclubCard extends HTMLElement {
       const sfx = book ? "_" + book.toLowerCase().replace(/[^a-z0-9äöüß]+/g, "_") : "";
       this._qk = QKEY + sfx; this._dk = DKEY + sfx;
       this._queue = store.get(this._qk, []);
-      if (changed) { this._unsub?.then((u) => u?.()).catch(() => {}); this._unsub = null; this._server = null; if (this._hass) { this._subscribe(); this._render(); } }
+      if (changed) { this._unsub?.then((u) => u?.()).catch(() => {}); this._unsub = null; this._server = null; this._po = null; if (this._view === "payout") this._view = "kasse"; if (this._hass) { this._subscribe(); this._render(); } }
     }
     this._hidden = false;
     if (this._hass) { const before = KC_LANG; this._useLang(); if (before !== KC_LANG) { this._force = true; this._render(); } }
@@ -1758,7 +1907,7 @@ class KegelclubCard extends HTMLElement {
     const top = `<div class="topbar">${pill}<span class="grow">${this._greet()}</span>${d ? `<button class="iconbtn ${this._view === "set" ? "on" : ""}" data-a="tab" data-v="set" title="Einstellungen">${ic("cog-outline")}<span class="lbl">Einstellungen</span></button>` : ""}<span class="ver" translate="no">v${KC_VERSION}</span></div>`;
     const lockAll = !!(d && d.pin && d.settings?.lock_all && !(this._app && window.__kcAppLock?.on?.()));
     const evLocked = this._view === "ev" && !!d?.abende.some((e) => e.id === this._evId && e.closed && e.booked !== false); // 🔒 fertige Abende nur mit PIN ändern
-    const locked = !!(d && d.pin && !pinOpen() && (lockAll || this._view === "edit" || this._view === "set" || this._view === "kasse" || evLocked));
+    const locked = !!(d && d.pin && !pinOpen() && (lockAll || this._view === "edit" || this._view === "set" || this._view === "kasse" || this._view === "payout" || evLocked));
     this._lockAll = lockAll && locked;
     if (lockAll && !locked) { clearTimeout(this._relockT); this._relockT = setTimeout(() => { this._force = true; this._render(); }, Math.max(1000, PIN_LOCK.until - Date.now() + 500)); }
     if (locked && this._pad?.step !== "unlock") this._pad = { purpose: "unlock", step: "unlock", buf: "", back: "abend" };
@@ -1766,11 +1915,11 @@ class KegelclubCard extends HTMLElement {
     if (this._view === "ev" && d && !d.abende.some((e) => e.id === this._evId)) this._view = "abend";
     if (this._view === "share" && d && !d.abende.some((e) => e.id === this._shareId)) this._view = "abend";
     const page = !d ? null : this._pad ? this._padPage(d) : this._view === "guide" ? { icon: "book-open-variant", color: "#3949ab", title: "Anleitung", html: this._guideView() }
-      : this._view === "ev" ? this._evPage(d) : this._view === "share" ? this._sharePage(d) : this._view === "set" && this._sheet ? this._sheetPage(d) : null;
+      : this._view === "ev" ? this._evPage(d) : this._view === "share" ? this._sharePage(d) : this._view === "payout" ? this._payoutPage(d) : this._view === "set" && this._sheet ? this._sheetPage(d) : null;
     this._padShown = !!(d && this._pad);
     if (this._view !== "set") this._setOpen = null;
     const deeper = !!(this._pad ? this._pad.back === "sheet" : this._view === "set" && this._sheet);
-    const showBack = !!(d && !this._lockAll && (this._view === "set" || this._view === "guide" || this._view === "ev" || this._view === "share" || this._pad));
+    const showBack = !!(d && !this._lockAll && (this._view === "set" || this._view === "guide" || this._view === "ev" || this._view === "share" || this._view === "payout" || this._pad));
     const appLock = this._app && !!window.__kcAppLock?.on?.();
     const isLocked = d?.pin && !pinOpen();
     const inSet = this._view === "set";
@@ -1815,13 +1964,14 @@ class KegelclubCard extends HTMLElement {
     KC_CARDS.add(this);
     try { window.dispatchEvent(new CustomEvent("kegelclub-nav")); } catch (_) { /* egal */ }
   }
-  kegelclubIsRoot() { return !this._pad && !this._open && !["set", "guide", "ev", "share"].includes(this._view); }
+  kegelclubIsRoot() { return !this._pad && !this._open && !["set", "guide", "ev", "share", "payout"].includes(this._view); }
   kegelclubBack() {
     if (this.kegelclubIsRoot()) return false;
     if (this._pad?.step === "unlock") { this._pad = null; this._view = "abend"; this._sheet = null; }
     else if (this._pad) { const back = this._pad.back; this._pad = null; if (back !== "sheet") { this._view = "abend"; this._sheet = null; } }
     else if (this._open) this._open = null;
-    else if (this._view === "set" && this._sheet) this._sheet = null;
+    else if (this._view === "set" && this._sheet) { this._sheet = null; this._poReturn(); }
+    else if (this._view === "payout") this._view = "kasse";
     else if (this._view === "share") { this._view = this._shareBack || "abend"; this._shareMode = null; }
     else { this._view = this._view === "ev" ? this._evBack || "abend" : "abend"; this._evBack = null; this._sheet = null; }
     this._force = true; this._render();
@@ -2182,11 +2332,12 @@ ${scope} .ksf{text-align:center;font-size:10px;color:#999;margin-top:12px}`;
     };
     document.body.append(fr);
   }
-  async _pdfShare(ev) { // 📄 iPhone/iPad = Teilen-Menü (dort Drucken per AirPrint), HA-App = kurz von Home Assistant bereitgestellt, sonst Herunterladen
+  _pdfShare(ev) {
     if (!ev) return;
     const m = this._billModel(this._data, ev);
-    const bytes = kcBillPdf(m);
-    const name = `Kegelabend-${ev.date}.pdf`;
+    return this._pdfSend(kcBillPdf(m), `Kegelabend-${ev.date}.pdf`, m.title);
+  }
+  async _pdfSend(bytes, name, title) { // 📄 iPhone/iPad = Teilen-Menü (dort Drucken per AirPrint), HA-App = kurz von Home Assistant bereitgestellt, sonst Herunterladen
     const file = typeof File === "function" ? new File([bytes], name, { type: "application/pdf" }) : null;
     const touch = (navigator.maxTouchPoints || 0) > 0 || /iPhone|iPad|Android/i.test(navigator.userAgent || "");
     if (this._inHaApp()) {
@@ -2200,7 +2351,7 @@ ${scope} .ksf{text-align:center;font-size:10px;color:#999;margin-top:12px}`;
       return;
     }
     if (touch && file && navigator.canShare?.({ files: [file] })) {
-      try { await navigator.share({ files: [file], title: m.title }); return; } catch (err) { if (err?.name === "AbortError") return; }
+      try { await navigator.share({ files: [file], title }); return; } catch (err) { if (err?.name === "AbortError") return; }
     }
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
@@ -2259,6 +2410,7 @@ ${scope} .ksf{text-align:center;font-size:10px;color:#999;margin-top:12px}`;
     h += this._gh("account-cash-outline", "var(--kc-red)", "Wer schuldet was", debtors.length ? this._m(s.open, "neg") : "");
     h += debtors.length ? debtors.map((p) => (`<div class="item click" style="--cc:${mcol(d, p.id)}" data-a="open" data-k="pay" data-id="${esc(p.id)}" title="Antippen = Teilbetrag"><div class="n"><b data-noicon>${esc(p.name)}</b>${p.guest ? `<div class="meta"><span class="tag">Gast</span></div>` : ""}</div><div class="amt">${this._m(p.debt, "neg")}</div>
         <button class="iconbtn okbtn" data-a="payall" data-id="${esc(p.id)}" title="✓ Hat alles bezahlt" aria-label="bezahlt">${ic("check-bold")}${this._lb("bezahlt")}</button></div>` + (this._open?.kind === "pay" && this._open.id === p.id ? this._payForm(p) : ""))).join("") : `<div class="empty">Alle haben bezahlt 🎉</div>`;
+    h += `<div class="btnrow"><button class="btn" data-a="payout">${ic("hand-coin-outline")}Auszahlung berechnen</button></div>`; // 💸 rechnet nur, bucht nichts
     // ＋ Einzahlung / − Ausgabe – zum Einklappen (Standard zu, jedes Gerät merkt es sich)
     const mem = d.members.filter((m) => m.active !== false);
     const kOpen = !!store.get("kegelclub_buchen_auf", false);
@@ -2297,6 +2449,75 @@ ${scope} .ksf{text-align:center;font-size:10px;color:#999;margin-top:12px}`;
   _payForm(p) {
     return `<form class="edit" data-a="paypart" data-id="${esc(p.id)}"><div class="f"><label class="wide"><span data-noicon>${esc(p.name)}</span> zahlt (${KC_MONEY.sym})<input name="amount" inputmode="decimal" autocomplete="off" value="${numDe(p.debt)}"></label></div>
       <div class="btnrow end"><button type="button" class="btn" data-a="cancel">${ic("close")}Abbrechen</button><button class="btn main" type="submit">${ic("check")}Einzahlen</button></div></form>`;
+  }
+
+  // ---------------------------------------------------------------- 💸 Auszahlung berechnen (rechnet nur, bucht nichts)
+  _poReturn() { if (this._poBack) { this._poBack = false; if (this._po) this._view = "payout"; } } // ✍️ vom Erklärungs-Text zurück zur Auszahlung
+  _poCalc(d) {
+    const c = payoutCalc(d, this._po.day, this._po.mode);
+    const picked = c.err ? [] : c.rows.filter((r) => r.net > 0 && this._po.sel.has(r.id));
+    const sum = picked.reduce((x, r) => x + r.net, 0);
+    return { ...c, picked, sum, left: c.kasse - sum };
+  }
+  _payoutPage(d) {
+    const po = (this._po ||= { day: todayIso(), mode: "evenings", sel: new Set() }), c = this._poCalc(d), eur = (v) => v / 100;
+    let h = `<div class="tip"><span>💡 Hier wird <b>nur gerechnet</b>: Es wird kein Geld gebucht und kein Mitglied geändert.</span></div>
+      <div class="edit"><div class="f"><label class="wide">Stichtag<input type="date" data-a="poday" value="${esc(c.day)}" max="${todayIso()}"></label></div>
+      <p class="small">Kassenstand, offene Beträge und Abende gelten bis zu diesem Tag.</p>
+      <div class="seg" role="group" aria-label="Verteilung">${[["evenings", "nach besuchten Abenden"], ["equal", "zu gleichen Teilen"]].map(([v, t]) => `<button class="${po.mode === v ? "on" : ""}" aria-pressed="${po.mode === v}" data-a="pomode" data-v="${v}">${t}</button>`).join("")}</div></div>
+      <div class="tiles"><div class="tile"><span>${ic("bank-outline")}Kassenstand</span><b>${this._mv(eur(c.kasse), "pokasse")}</b></div>
+      <div class="tile"><span>${ic("account-clock-outline")}Offen (Mitglieder)</span><b>${this._m(eur(c.open), c.open ? "neg" : "")}</b></div>
+      <div class="tile"><span>${ic("scale-balance")}Zu verteilen</span><b>${this._mv(eur(c.pot), "popot")}</b></div></div>`;
+    if (c.running) h += `<p class="small">⏳ Ein Kegelabend läuft noch und zählt schon mit. Die Zahlen können sich noch ändern.</p>`;
+    if (c.unbooked) h += `<p class="small">🏦 Ein Kegelabend ist noch nicht in die Kasse gebucht. Die Kegelbahn fehlt hier noch.</p>`;
+    if (c.otherOpen > 0) h += `<p class="small">👤 Offene Beträge von Gästen und Ehemaligen zählen nicht mit: ${money(eur(c.otherOpen))}</p>`;
+    if (c.err) {
+      h += `<div class="empty">${{ members: "Noch keine Mitglieder angelegt.", empty: "Die Kasse ist leer – es gibt nichts zu verteilen.", minus: "Die Kasse ist im Minus – es gibt nichts zu verteilen.", evenings: "Bis zu diesem Tag war niemand an einem Kegelabend. Wähle „zu gleichen Teilen“ oder einen anderen Stichtag." }[c.err]}</div>`;
+      return { icon: "hand-coin-outline", color: "#43a047", title: "Auszahlung berechnen", html: h };
+    }
+    h += this._gh("account-check-outline", "#1e88e5", "Wer bekommt eine Auszahlung?");
+    h += c.rows.map((r) => `<label class="item po ${r.net > 0 ? "" : "off"}" style="--cc:${mcol(d, r.id)}"><input type="checkbox" data-a="posel" data-id="${esc(r.id)}" ${r.net > 0 ? "" : "disabled"} ${r.net > 0 && po.sel.has(r.id) ? "checked" : ""}><div class="n"><b data-noicon>${esc(r.name)}</b><div class="meta"><span class="tag">${r.n === 1 ? "1 Abend" : `${r.n} Abende`}</span><span class="tag">Anteil ${money(eur(r.share))}</span>${r.open ? `<span class="tag">offen ${money(eur(r.open))}</span>` : ""}</div>${r.net < 0 ? `<div class="meta">Der offene Betrag ist höher als der Anteil.</div>` : ""}</div><div class="amt">${this._m(eur(r.net), r.net < 0 ? "neg" : "")}</div></label>`).join("");
+    h += `<div class="item posum"><div class="n"><b>Summe</b><div class="meta"><span class="tag">genau der Kassenstand</span></div></div><div class="amt">${this._mv(eur(c.rows.reduce((x, r) => x + r.net, 0)), "posum")}</div></div>
+      <div class="tiles two"><div class="tile po2"><span>${ic("cash-minus")}Summe der Auszahlung</span><b>${this._m(eur(c.sum))}</b></div>
+      <div class="tile po2"><span>${ic("bank-outline")}Bleibt in der Kasse</span><b>${this._mv(eur(c.left), "poleft", c.left < 0 ? "neg" : "")}</b></div></div>`;
+    if (c.left < 0) h += `<div class="tip">⚠️ So viel Geld ist nicht in der Kasse, weil andere noch etwas schulden.</div>`;
+    h += this._gh("file-pdf-box", "#e53935", "PDF mit Unterschrift");
+    h += `<div class="btnrow pobtns"><button class="btn main" data-a="popdf" ${c.left < 0 ? "disabled" : ""}>${ic("file-pdf-box")}${c.picked.length < 2 ? "PDF erstellen" : `PDF erstellen (${c.picked.length} Blätter)`}</button></div>
+      <p class="small">${c.picked.length ? "Ein Blatt pro angekreuzter Person, Name und Betrag sind schon eingetragen." : "Niemand angekreuzt: ein Blatt, Name und Betrag tragt ihr von Hand ein."}</p>
+      <p class="small">⚖️ Erklärung: Mustertext, nicht rechtlich geprüft.</p>
+      <div class="btnrow"><button class="btn small" data-a="potextgo">${ic("cog-outline")}Text der Erklärung ändern</button></div>
+      <div class="pobox">${KC_PAYOUT_NOTE}</div>`;
+    return { icon: "hand-coin-outline", color: "#43a047", title: "Auszahlung berechnen", html: h };
+  }
+  _payoutPdf(d) {
+    const c = this._poCalc(d), club = this._clubName(d);
+    if (c.err || c.left < 0) return;
+    const dt = fmtDate(c.day, { day: "2-digit", month: "2-digit", year: "numeric" }), m2 = (v) => money(v / 100), title = kcT(`Rechnerische Anteile an der Kegelkasse · Stand ${dt}`);
+    const tpl = String(d.settings.payout_text || "").trim() || kcT(KC_DECLARE);
+    const sheet = (name, amount) => ({ name, text: kcDeclareText(tpl, { club: club || kcT("unserem Kegelclub"), amount, name: name || "____________________" }) });
+    const sheets = c.picked.length ? c.picked.map((r) => sheet(r.name, m2(r.net))) : [sheet("", `____________\u00a0${KC_MONEY.sym}`)];
+    const way = [
+      `Zur Kasse (${m2(c.kasse)}) kommen die noch offenen Beträge (${m2(c.open)}) dazu, denn die gehören eigentlich schon in die Kasse.`,
+      c.mode === "equal" ? `Diese ${m2(c.pot)} werden zu gleichen Teilen auf die ${c.rows.length} aktuellen Mitglieder verteilt.` : `Diese ${m2(c.pot)} werden auf die aktuellen Mitglieder verteilt: Anteil = ${m2(c.pot)} × eigene Abende ÷ ${c.sumN} Anwesenheiten.`,
+      "Gezählt wird jeder Abend, an dem man dabei war (gekegelt, zugeschaut oder früher gegangen).",
+      "Wer noch etwas offen hat, bekommt das von seinem Anteil abgezogen.",
+      "Abgesagte Abende, ehemalige Mitglieder und Gäste zählen nicht.",
+      "Auf den Cent gerundet, übrige Cents gehen an die größten Rundungsreste.",
+      ...(c.rows.some((r) => r.net < 0) ? ["Ein Minus beim rechn. Anteil heißt: Der offene Betrag ist höher als der Anteil."] : []),
+      ...(c.lanePaid ? ["Die Kegelbahn ist bereits bezahlt."] : []),
+    ].map((t) => kcT(t)).join(" ");
+    const rows = [...c.rows].sort((a, b) => b.n - a.n); // 🥇 wer am öftesten da war, steht oben
+    return this._pdfSend(kcPayoutPdf({ ...c, rows, club: club || "Kegelclub", title, way, sheets }), `Kegelkasse-Abrechnung-${c.day}.pdf`, title);
+  }
+  // ✍️ ⚙️ → Regeln → „Text der Erklärung“
+  _declareHtml(d) {
+    const own = String(d.settings.payout_text || "").trim();
+    return `<p class="small">Dieser Text steht unten auf der PDF von Kasse → „Auszahlung berechnen“.</p>
+      <div class="edit"><div class="f"><label class="wide">Text der Erklärung<textarea data-a="potext" rows="9" maxlength="${KC_DECLARE_MAX}">${esc(own || kcT(KC_DECLARE))}</textarea></label></div>
+      <p class="small"><b>⚖️ Mustertext, nicht rechtlich geprüft.</b></p>
+      <p class="small"><code>[Clubname]</code>, <code>[Betrag]</code> und <code>[Name]</code> füllt die Karte selbst aus. Gespeichert wird, sobald du das Feld verlässt.</p>
+      ${this._clubName(d) ? "" : `<p class="small">🏠 Der Name eures Clubs fehlt noch. Trag ihn unter ⚙️ → Club → „Über den Club“ ein.</p>`}
+      ${own ? `<div class="btnrow"><button class="btn small" data-a="potextreset">${ic("restore")}Mustertext zurückholen</button></div>` : ""}</div>`;
   }
 
   // ---------------------------------------------------------------- 📊 Statistik
@@ -2494,7 +2715,7 @@ ${scope} .ksf{text-align:center;font-size:10px;color:#999;margin-top:12px}`;
       <p class="elg-sub">Tipp auf eine Überschrift klappt sie auf. Diese Anleitung findest du immer über den Knopf <b>📖 Anleitung</b> ganz unten unter der Karte.</p>
       <input type="search" class="elg-q" placeholder="🔎 In dieser Anleitung suchen, z. B. Gast" aria-label="In dieser Anleitung suchen" autocomplete="off" enterkeyhint="search"><p class="elg-none" hidden>Nichts gefunden 🤷 – versuch ein anderes Wort.</p>
       ${sec("🆕", "Was ist neu", "die letzten Neuerungen", this._newsHtml())}
-      ${KC_GUIDE.map((g, i) => sec(GUIDE_EMO[i] || "📌", g.title, GUIDE_SUB[i] || "", g.text)).join("")}
+      ${KC_GUIDE.filter((g) => !g.emo).map((g, i) => [g, GUIDE_EMO[i] || "📌", GUIDE_SUB[i] || ""]).concat(KC_GUIDE.filter((g) => g.emo).map((g) => [g, g.emo, g.sub])).sort((x, y) => KC_GUIDE.indexOf(x[0]) - KC_GUIDE.indexOf(y[0])).map(([g, emo, sub]) => sec(emo, g.title, sub, g.text)).join("")}
       ${sec("🙏", "Credits", "wer das gemacht hat", this._creditsHtml())}</div>`;
   }
   _newsHtml() {
@@ -2545,7 +2766,7 @@ ${scope} .ksf{text-align:center;font-size:10px;color:#999;margin-top:12px}`;
   // ---------------------------------------------------------------- 🔢 PIN
   _padPage(d) {
     const p = this._pad;
-    const what = this._view === "set" ? "⚙️ Einstellungen" : this._view === "kasse" ? "die Kasse" : this._view === "ev" ? "abgeschlossene Kegelabende" : "Mitglieder";
+    const what = this._view === "set" ? "⚙️ Einstellungen" : ["kasse", "payout"].includes(this._view) ? "die Kasse" : this._view === "ev" ? "abgeschlossene Kegelabende" : "Mitglieder";
     const t = {
       unlock: ["PIN eingeben", this._lockAll ? "Der Kegelclub ist gesperrt. Mit der PIN geht's weiter." : `Für <b>${what}</b> brauchst du die PIN. Strafen buchen geht auch ohne.`],
       old: ["Alte PIN", p.purpose === "off" ? "Zum Ausschalten erst die jetzige PIN eintippen." : "Erst die jetzige PIN eintippen."],
@@ -2632,6 +2853,7 @@ ${scope} .ksf{text-align:center;font-size:10px;color:#999;margin-top:12px}`;
         ${st.lane_mode === "off" ? "" : this._num("lane_rate", "timer-outline", "Kegelbahn pro Stunde", st.lane_rate, KC_MONEY.sym) + this._num("lane_hours", "timer-sand", "Stunden-Vorschlag für neue Abende", st.lane_hours, "Std.", "So viele Stunden stehen bei einem neuen Abend schon drin. Am Abend selbst kannst du sie noch ändern.")}
         ${this._num("start_balance", "piggy-bank-outline", "Kassenstand am Anfang", st.start_balance, KC_MONEY.sym, "Das Geld, das schon in der Kasse war, bevor ihr mit der Karte angefangen habt.")}
         <div class="switch"><span>${ic("cash-multiple")}Währung${this._fi("currency")}</span><select data-a="setcur" style="width:auto;max-width:60%">${Object.entries(KC_CUR).map(([c, n]) => `<option value="${c}" ${(st.currency || "EUR") === c ? "selected" : ""}>${n}</option>`).join("")}</select></div>${this._fh("currency", "Die Währung ändert nur Zeichen und Schreibweise – es wird <b>nichts umgerechnet</b>.")}` },
+      declare: { icon: "pencil-outline", color: "#43a047", title: "Text der Erklärung", info: st.payout_text ? "eigener Text" : "Mustertext", html: () => this._declareHtml(d) },
       imp: { icon: "database-import-outline", color: "#1e88e5", title: "Import & Sicherung", info: admin ? "Alle Neune, Sicherung, CSV" : "nur Admins", html: () => admin ? this._importHtml(d) : `<p class="small">Nur für Admins.</p>` },
       app: { icon: "cellphone-arrow-down", color: "#3949ab", title: "Offline-App", info: "auch ohne Netz auf der Bahn", html: () => `
         <p class="small">Eine eigene kleine App nur für den Kegelclub. Sie öffnet sich auch <b>ohne Netz</b>, zeigt den letzten Stand, lässt dich Strafen buchen und schickt alles nach, sobald wieder Netz da ist.</p>
@@ -2672,7 +2894,7 @@ ${scope} .ksf{text-align:center;font-size:10px;color:#999;margin-top:12px}`;
   }
   _setView(d) {
     const sh = this._sheets(d);
-    const cats = [["👥", "Club", ["club", "about"]], ["💶", "Regeln", ["rules"]], ["💾", "Daten", ["imp", "log", "factory"]], ["🩺", "Gesundheit", ["check", "errors", "stats"]], ["👁️", "Ansicht", ["view", "labels", "mascot", "calm", ...(this._app ? ["theme"] : [])]], ["📱", "App & Info", ["app", "pin", "privacy", "news", "credits"]]];
+    const cats = [["👥", "Club", ["club", "about"]], ["💶", "Regeln", ["rules", "declare"]], ["💾", "Daten", ["imp", "log", "factory"]], ["🩺", "Gesundheit", ["check", "errors", "stats"]], ["👁️", "Ansicht", ["view", "labels", "mascot", "calm", ...(this._app ? ["theme"] : [])]], ["📱", "App & Info", ["app", "pin", "privacy", "news", "credits"]]];
     return `<div class="sethead">${ic("cog-outline")}<span>Einstellungen</span></div>` + cats.map(([emo, title, keys]) => {
       const open = this._setOpen === title;
       const rows = open ? keys.map((k) => `<button class="lrow" data-a="sheet" data-v="${k}"><span class="ic" style="--ic:${sh[k].color}">${ic(sh[k].icon)}</span><span class="grow"><b>${sh[k].title}</b><small>${esc(sh[k].info)}</small></span>${ic("chevron-right")}</button>`).join("") : "";
@@ -2844,18 +3066,19 @@ ${scope} .ksf{text-align:center;font-size:10px;color:#999;margin-top:12px}`;
       this._toast(on ? "🎯 Spielmodus: nur noch Personen und Strafen" : "👀 Wieder alles da");
       redraw(); return;
     }
-    if (a === "tab") { this._view = el.dataset.v; this._open = null; this._sheet = null; this._guestPick = false; if (this._pad?.step !== "unlock") this._pad = null; redraw(); }
+    if (a === "tab") { this._poBack = false; this._view = el.dataset.v; this._open = null; this._sheet = null; this._guestPick = false; if (this._pad?.step !== "unlock") this._pad = null; redraw(); }
     else if (a === "lock") {
       const appLock = this._app && window.__kcAppLock?.on?.();
       if (appLock) { PIN_LOCK.until = 0; this._pad = null; this._sheet = null; this._view = "abend"; this._open = null; redraw(); window.__kcAppLock.now(); return; }
       if (!d?.pin) { this._toast("🔒 Erst eine PIN festlegen – dann sperrt das Schloss ⚙️ und Mitglieder"); this._view = "set"; this._sheet = "pin"; this._pad = null; }
-      else if (pinOpen()) { PIN_LOCK.until = 0; this._pad = null; this._toast("🔒 Gesperrt"); if (["edit", "set", "kasse", "ev"].includes(this._view)) { this._view = "abend"; this._sheet = null; } }
+      else if (pinOpen()) { PIN_LOCK.until = 0; this._pad = null; this._toast("🔒 Gesperrt"); if (["edit", "set", "kasse", "payout", "ev"].includes(this._view)) { this._view = "abend"; this._sheet = null; } }
       else this._view = "set";
       this._open = null; redraw();
     }
     else if (a === "back") {
       if (this._pad) { const back = this._pad.back; this._pad = null; if (back !== "sheet") { this._view = "abend"; this._sheet = null; } }
-      else if (this._view === "set" && this._sheet) { this._sheet = null; this._imp = null; }
+      else if (this._view === "set" && this._sheet) { this._sheet = null; this._imp = null; this._poReturn(); }
+      else if (this._view === "payout") this._view = "kasse";
       else if (this._view === "share") { this._view = this._shareBack || "abend"; this._shareMode = null; }
       else { this._view = this._view === "ev" ? this._evBack || "abend" : "abend"; this._evBack = null; this._sheet = null; }
       this._open = null; redraw();
@@ -2989,6 +3212,15 @@ ${scope} .ksf{text-align:center;font-size:10px;color:#999;margin-top:12px}`;
       const body = x ? this._shareText(d, x) : "";
       location.href = `mailto:?bcc=${to.map(encodeURIComponent).join(",")}&subject=${encodeURIComponent(subj)}${body ? `&body=${encodeURIComponent(body)}` : ""}`;
     }
+    // 💸 Auszahlung berechnen – alles hier bleibt nur in der Anzeige, nichts davon geht an Home Assistant
+    else if (a === "payout") { this._po = { day: todayIso(), mode: "evenings", sel: new Set() }; this._view = "payout"; this._open = null; redraw(); }
+    else if (a === "poday") { if (!el.value || el.value >= "2000") { this._po.day = el.value || todayIso(); redraw(); } } // Jahr wird gerade noch getippt → abwarten
+    else if (a === "pomode") { this._po.mode = el.dataset.v; redraw(); }
+    else if (a === "posel") { if (el.checked) this._po.sel.add(id); else this._po.sel.delete(id); redraw(); }
+    else if (a === "popdf") this._payoutPdf(d);
+    else if (a === "potextgo") { this._poBack = true; this._view = "set"; this._sheet = "declare"; redraw(); }
+    else if (a === "potext") { const t = el.value.trim(); this._send({ type: "settings", settings: { payout_text: [KC_DECLARE, kcT(KC_DECLARE)].includes(t) ? "" : t } }); }
+    else if (a === "potextreset") { this._send({ type: "settings", settings: { payout_text: "" } }); this._toast("↩️ Mustertext ist wieder da"); redraw(); }
     else if (a === "shmode") { this._shareMode = el.dataset.v || null; redraw(); }
     else if (a === "shprint") this._printBill(d.abende.find((y) => y.id === this._shareId));
     else if (a === "shpdf") this._pdfShare(d.abende.find((y) => y.id === this._shareId));
@@ -3148,7 +3380,7 @@ ${scope} .ksf{text-align:center;font-size:10px;color:#999;margin-top:12px}`;
       if (!v || Number.isNaN(v)) { this._toast("Bitte einen Betrag eintippen"); return; }
       const when = data.date ? new Date(data.date + "T12:00:00").getTime() : Date.now();
       done(); f.reset();
-      if (this._kform === "in" && data.member) this._send({ type: "pay", member: data.member, amount: v, name: (data.name || "").trim() || "Einzahlung", id: uid() });
+      if (this._kform === "in" && data.member) this._send({ type: "pay", member: data.member, amount: v, name: (data.name || "").trim() || "Einzahlung", ...(data.date && data.date !== todayIso() ? { when } : {}), id: uid() }); // 📅 anderes Datum gewählt = zählt ab diesem Tag
       else this._send({ type: "kasse_add", kind: this._kform, name: (data.name || "").trim(), amount: v, when, id: uid() });
       return;
     }
@@ -3199,7 +3431,7 @@ ${scope} .ksf{text-align:center;font-size:10px;color:#999;margin-top:12px}`;
 })();
 
 if (!customElements.get("kegelclub-card")) customElements.define("kegelclub-card", KegelclubCard);
-KegelclubCard.bill = billEvening; KegelclubCard.summary = summary; KegelclubCard.applyLocal = applyLocal; // 🧪 für Tests: Rechnen
+KegelclubCard.bill = billEvening; KegelclubCard.summary = summary; KegelclubCard.applyLocal = applyLocal; KegelclubCard.payout = payoutCalc; KegelclubCard.pdf = { kcBillPdf, kcPayoutPdf, kcPdfChars }; // 🧪 für Tests: Rechnen
 KegelclubCard.i18n = { kcBlockKey, kcNorm, kcT, skip: KC_SKIP, attrs: KC_ATTRS }; // 🧪 für Tests: Übersetzung
 
 // ✏️ Karten-Editor: Titel, welcher Club, Beträge erst nach Antippen zeigen
