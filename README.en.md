@@ -21,9 +21,9 @@ One click opens it right in your Home Assistant: [![Open in HACS](https://my.hom
 - 📅 **Plan the evening**: enter cancellations in advance – when you start, they already show as “excused” or “no-show”.
 - ⏰ **Base fee forgotten?** After 30 minutes a subtle hint appears if “Base fee collected” has not been pressed (can be switched off).
 - 🏆 **Live records** during the evening: “Today: 12× gutter ball · record 18” – break it and you get 🔥 (can be switched off).
-- 👥 **Five states**: bowling · watching · left early (pays no nines of the others afterwards) · excused · no-show – plus **guests** with the same rules.
+- 👥 **Five states**: bowling · watching · left early (pays no nines of the others afterwards) · excused · no-show – plus **guests** with the same rules (without the base fee if you like).
 - 💸 **Your own list of fines**: name, icon, amount and **who pays** – the thrower or **all others who are bowling** (e.g. “all nine”).
-- 🧮 **Rules are settings**: base fee, watchers pay yes/no, absent members pay yes/no, extra for no-shows, lane per hour (from the cash, split or off). Fits any club.
+- 🧮 **Rules are settings**: base fee, watchers pay yes/no, guests pay yes/no, absent members pay yes/no, extra for no-shows, lane per hour (from the cash, split or off). Fits any club.
 - 🙌 **Waive fines** for trips, Christmas parties & co.
 - 🏦 **Club cash** with “who owes what”, payments, expenses and CSV.
 - 💸 **Calculate payout** (“Cash” tab): works out which share of the cash falls to whom – by evenings attended, by base fees or in equal parts, for a cut-off date. Plus a PDF with the table, the calculation and a declaration to sign. It **only calculates**, nothing is booked.

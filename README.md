@@ -21,9 +21,9 @@ Ein Klick öffnet es direkt in deinem Home Assistant: [![In HACS öffnen](https:
 - 📅 **Abend vorplanen**: Absagen schon vorher eintragen – beim Start steht gleich richtig „abgemeldet“ oder „nicht abgemeldet“.
 - ⏰ **Grundbetrag vergessen?** Nach 30 Minuten kommt ein dezenter Hinweis, wenn „Grundbetrag kassiert“ noch nicht gedrückt wurde (abschaltbar).
 - 🏆 **Live-Rekorde** im laufenden Abend: „Heute: 12× Pumpe · Rekord 18“ – geknackt gibt es 🔥 (abschaltbar).
-- 👥 **Fünf Zustände**: kegelt · schaut zu · gegangen (zahlt danach keine Neuner der anderen) · abgemeldet · nicht abgemeldet – dazu **Gäste** mit den gleichen Regeln.
+- 👥 **Fünf Zustände**: kegelt · schaut zu · gegangen (zahlt danach keine Neuner der anderen) · abgemeldet · nicht abgemeldet – dazu **Gäste** mit den gleichen Regeln (auf Wunsch ohne Grundbetrag).
 - 💸 **Eigenes Sündenregister**: Name, Symbol, Betrag und **wer zahlt** – er selbst oder **alle anderen, die mitkegeln** (z. B. „Alle Neune“).
-- 🧮 **Regeln als Einstellung**: Grundbetrag, Zuschauer zahlen ja/nein, Fehlende zahlen ja/nein, Extra bei „nicht abgemeldet“, Kegelbahn pro Stunde (aus der Kasse, aufgeteilt oder aus). Passt so für jeden Club.
+- 🧮 **Regeln als Einstellung**: Grundbetrag, Zuschauer zahlen ja/nein, Gäste zahlen ja/nein, Fehlende zahlen ja/nein, Extra bei „nicht abgemeldet“, Kegelbahn pro Stunde (aus der Kasse, aufgeteilt oder aus). Passt so für jeden Club.
 - 🙌 **Strafen erlassen** für Ausflug, Weihnachtsfeier & Co.
 - 🏦 **Kegelkasse** mit „Wer schuldet was“, Einzahlungen, Ausgaben und CSV.
 - 💸 **Auszahlung berechnen** (Reiter „Kasse“): rechnet aus, welcher Anteil an der Kasse auf wen entfällt – nach besuchten Abenden, nach Grundbeträgen oder zu gleichen Teilen, zu einem Stichtag. Dazu eine PDF mit Tabelle, Rechenweg und Erklärung zum Unterschreiben. Es wird **nur gerechnet**, nichts gebucht.

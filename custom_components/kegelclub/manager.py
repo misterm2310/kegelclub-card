@@ -130,14 +130,19 @@ def _empty() -> dict[str, Any]:
     }
 
 
+RULE_KEYS = ("base_fee", "watch_pays", "guest_pays", "missing_pays", "unexcused_extra", "lane_mode", "lane_rate")
+
+
 def rules_of(settings: dict[str, Any]) -> dict[str, Any]:
     """📏 Die Regeln, die für einen Abend gelten (werden beim Start gemerkt – spätere Änderungen ändern alte Abende nicht)."""
-    return {k: settings.get(k, DEFAULT_SETTINGS[k]) for k in ("base_fee", "watch_pays", "missing_pays", "unexcused_extra", "lane_mode", "lane_rate")}
+    return {k: settings.get(k, DEFAULT_SETTINGS[k]) for k in RULE_KEYS}
 
 
 def bill_evening(ev: dict[str, Any], members: dict[str, dict[str, Any]], strafen: dict[str, dict[str, Any]], settings: dict[str, Any]) -> dict[str, Any]:
     """🧾 Wer zahlt an diesem Abend was? Gibt {people: {mid: {...}}, lane: Kosten, lane_kasse: aus der Kasse} zurück."""
     rules = {**rules_of(settings), **(ev.get("rules") or {})}
+    if ev.get("rules"):  # 👤 Abende von früher kennen den Gäste-Schalter nicht: dort haben Gäste immer gezahlt
+        rules["guest_pays"] = ev["rules"].get("guest_pays", True)
     prices = ev.get("prices") or {}
     status: dict[str, str] = ev.get("status") or {}
     counts: dict[str, dict[str, int]] = ev.get("counts") or {}
@@ -146,7 +151,9 @@ def bill_evening(ev: dict[str, Any], members: dict[str, dict[str, Any]], strafen
     for mid, st in status.items():
         guest = bool((members.get(mid) or {}).get("guest"))
         fee = 0.0
-        if st in ("play", "gone"):
+        if guest and not rules.get("guest_pays", True):
+            pass  # 👤 Gäste zahlen keinen Grundbetrag (Strafen schon)
+        elif st in ("play", "gone"):
             fee = base
         elif st == "watch":
             fee = base if rules.get("watch_pays", True) else 0.0
@@ -893,7 +900,7 @@ class KegelclubManager:
             st[k] = v
         # 📏 Regeln gelten auch für den laufenden Abend (abgeschlossene bleiben wie sie waren)
         ev = self.open_evening()
-        if ev is not None and any(k in new for k in ("base_fee", "watch_pays", "missing_pays", "unexcused_extra", "lane_mode", "lane_rate")):
+        if ev is not None and any(k in new for k in RULE_KEYS):
             ev["rules"] = rules_of(st)
 
     def _save_item(self, kind: str, item: dict[str, Any], ts: int) -> dict[str, Any]:

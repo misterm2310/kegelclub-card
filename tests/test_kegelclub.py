@@ -81,6 +81,11 @@ def test_bill_rules():
     assert p["e"] == 12.5         # nicht abgemeldet: + 5,00
     assert p.get("h", 0) == 0     # Gast nicht da: zahlt nichts
     assert b["lane_kasse"] == 30
+    # 👤 Gäste-Schalter aus: kein Grundbetrag, Strafen bleiben. Abende ohne den Schalter in den Regeln bleiben, wie sie waren
+    g = bill_evening({**ev, "rules": {**settings, "guest_pays": False}}, members, strafen, settings)["people"]
+    assert g["g"]["fee"] == 0 and g["g"]["total"] == 0.2 and g["a"]["total"] == 7.8 and g["h"]["total"] == 0
+    assert bill_evening(ev, members, strafen, {**settings, "guest_pays": False})["people"]["g"]["total"] == 7.7
+    assert bill_evening({**ev, "rules": {}}, members, strafen, {**settings, "guest_pays": False})["people"]["g"]["fee"] == 0
     ev["no_fines"] = True         # 🙏 Strafen erlassen
     b2 = bill_evening(ev, members, strafen, settings)
     assert b2["people"]["a"]["total"] == 7.5 and b2["people"]["b"]["total"] == 7.5

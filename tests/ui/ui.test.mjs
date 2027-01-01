@@ -368,6 +368,8 @@ const pdfText = (file) => [...fs.readFileSync(file).toString("latin1").matchAll(
   check("Englisch: Text-Seite ganz übersetzt", !de.test(enSet), enSet.match(de)?.[0] + " in " + enSet);
   const enGuide = await sr(`const g = document.createElement("div"); g.innerHTML = h.host._guideView(); return [...g.querySelectorAll("details")].filter((x) => /Auszahlung berechnen/.test(x.querySelector("summary").textContent)).map((x) => customElements.get("kegelclub-card").i18n.kcT(customElements.get("kegelclub-card").i18n.kcBlockKey(x.querySelector(":scope > div")))).join();`);
   check("Englisch: Anleitungs-Kapitel übersetzt", /only calculates/.test(enGuide) && !/Ankreuzen/.test(enGuide), enGuide.slice(0, 200));
+  const enGuests = await sr(`const g = document.createElement("div"); g.innerHTML = h.host._guideView(); const K = customElements.get("kegelclub-card").i18n; return [...g.querySelectorAll("details")].filter((x) => /Gäste|Was kostet was/.test(x.querySelector("summary").textContent)).map((x) => K.kcT(K.kcBlockKey(x.querySelector(":scope > div")))).join();`);
+  check("Englisch: Anleitung zu Gästen und Beträgen übersetzt", /Guests pay the base fee/.test(enGuests) && /Guests pay<\/b> the base fee/.test(enGuests) && !/Grundbetrag/.test(enGuests), enGuests.slice(0, 300));
   await p.evaluate(() => { const c = document.querySelector("#c1"); c.setConfig({ title: "Kegelclub", language: "de" }); c.hass = c._hass; });
   await p.waitForTimeout(100);
   await tap('[data-a="back"]'); await tap('[data-a="back"]');
@@ -469,6 +471,14 @@ await tap('.finfo[data-v="base_fee"]');
 check("Regeln: ⓘ antippen klappt die Erklärung auf", await sr(`const x = h.querySelector('[data-fh="base_fee"]'); return x.checkVisibility() && /ab sofort/.test(x.textContent) && h.querySelector('.finfo[data-v="base_fee"]').getAttribute('aria-expanded') === 'true';`));
 await shot("5-regeln.png");
 await tap('.finfo[data-v="base_fee"]');
+check("Regeln: vier Gruppen, Texte linksbündig", await sr(`const v = h.querySelector('input[data-v="guest_pays"]').closest(".switch").querySelector(".vt"), l = (x) => Math.round(x.getBoundingClientRect().left); return h.querySelectorAll('.rbox').length === 4 && l(v.querySelector("b")) === l(v.querySelector("small"));`));
+await shot("34-regeln.png");
+{ // 👤 Gäste-Schalter: wirkt auf den laufenden Abend, abgeschlossene Abende bleiben
+  const fees = () => p.evaluate(() => { const K = customElements.get("kegelclub-card"), d = fake.data, mm = Object.fromEntries(d.members.map((m) => [m.id, m])), ss = Object.fromEntries(d.strafen.map((s) => [s.id, s])); const ev = (e) => K.bill({ ...e, status: { ...e.status, g1: "play" } }, mm, ss, d.settings).people; const run = d.abende.find((e) => !e.closed), old = d.abende.find((e) => e.closed); return [ev(run).g1.fee, ev(run).m1.fee, ev(old).g1.fee].join("|"); });
+  const a = await fees(); await tap('input[data-v="guest_pays"]'); await p.waitForTimeout(200);
+  const b2 = await fees(); await tap('input[data-v="guest_pays"]'); await p.waitForTimeout(200);
+  check("Gäste-Schalter: nur Gäste zahlen keinen Grundbetrag, alte Abende bleiben", a === "7.5|7.5|7.5" && b2 === "0|7.5|7.5" && (await fees()) === a, a + " / " + b2);
+}
 check("Regeln: nochmal antippen klappt sie zu", await sr(`return !h.querySelector('[data-fh="base_fee"]').checkVisibility();`));
 await tap('[data-a="back"]');
 
@@ -630,7 +640,7 @@ check("Club: Editor zurück auf erstes Buch entfernt „buch“", rb.changed && 
     await p.locator("kegelclub-card >> #kcnews").first().screenshot({ path: path.join(shots, "9-was-ist-neu.png") });
     await sr(`h.host.shadowRoot.getElementById("kcnews")?.remove(); return 1;`);
   }
-  check("Was ist neu: Beta-Kasten für 1.0.8-beta.3 mit „Auszahlung berechnen“", /Du bist in der Beta 1\.0\.8-beta\.3/.test(r.box) && /Auszahlung berechnen/.test(r.box) && /nach Grundbeträgen/.test(r.box) && r.boxN === 3, JSON.stringify(r));
+  check("Was ist neu: Beta-Kasten für 1.0.8-beta.4 mit „Auszahlung berechnen“", /Du bist in der Beta 1\.0\.8-beta\.4/.test(r.box) && /Auszahlung berechnen/.test(r.box) && /nach Grundbeträgen/.test(r.box) && /Gäste zahlen den Grundbetrag/.test(r.box) && r.boxN === 4, JSON.stringify(r));
   check("Was ist neu: höchstens 15 Neuerungen bis Version 1.0.7, offizielle 1.0.7 ganz oben", r.n > 0 && r.n <= 15 && /bis Version 1\.0\.7/.test(r.head) && !r.ver, JSON.stringify(r));
 }
 // ⭐ Credits: Stern-Knopf ist nur ein Link zur GitHub-Seite (nichts wird übertragen)

@@ -255,6 +255,8 @@ async def test_einstellungen_pruefen(hass, setup):
     st = m.data["settings"]
     assert st["base_fee"] == 8.0 and st["currency"] == "CHF" and st["club_info"]["founded"] == "1987" and "unbekannt" not in st
     assert m.evening("ev1")["rules"]["base_fee"] == 8.0
+    ok(m, {"type": "settings", "settings": {"guest_pays": False}})  # 👤 gilt sofort auch für den laufenden Abend
+    assert m.evening("ev1")["rules"]["guest_pays"] is False
     for bad in ({"base_fee": "-1"}, {"currency": "XYZ"}, {"lane_mode": "gratis"}, {"club_info": {"founded": "letztes Jahr"}}):
         assert not m.apply([{"type": "settings", "settings": bad}])[0]["ok"]
     ok(m, {"type": "settings", "settings": {"club_info": {"name": ""}}})  # leer = Feld weg

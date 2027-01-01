@@ -39,6 +39,7 @@ LANE_MODES = ("kasse", "split", "off")
 DEFAULT_SETTINGS = {
     "base_fee": 7.5,          # 💶 Grundbetrag pro Person und Abend
     "watch_pays": True,       # 🪑 Zuschauer zahlen den Grundbetrag
+    "guest_pays": True,       # 👤 Gäste zahlen den Grundbetrag, wenn sie da sind
     "missing_pays": True,     # ❌ Fehlende Mitglieder zahlen den Grundbetrag (Gäste nie)
     "unexcused_extra": 5.0,   # 🚷 extra, wenn jemand nicht (passend) abgemeldet ist
     "lane_mode": "kasse",     # 🏦 Kegelbahn aus der Kasse

@@ -6,7 +6,7 @@
 // - Jede Änderung (Pumpe, Einzahlung, wer da ist …) wird als kleine „Änderung“ verschickt.
 // - Klappt das Verschicken nicht (kein Netz auf der Kegelbahn), landet die Änderung im Postausgang und wird
 //   später nachgeschickt. Bis dahin rechnet die Karte selbst so, als wäre sie schon angekommen.
-const KC_VERSION = "1.0.8-beta.3";
+const KC_VERSION = "1.0.8-beta.4";
 
 const MONTHS = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
 const QKEY = "kegelclub_queue";
@@ -33,8 +33,8 @@ const KC_GUIDE = [
   { icon: "bowling", title: "Ein Kegelabend", text: `Reiter <b>„Abend“</b> → <b>„Kegelabend starten“</b>. Alle Mitglieder stehen als Kacheln da – in der Reihenfolge wie unter ⚙️ → „Mitglieder & Strafen“.<br><b>1.</b> Wer ist da? <b>Kleiner Knopf unten an der Kachel</b> schaltet weiter: kegelt → schaut zu → 🚪 gegangen → abgemeldet → nicht abgemeldet. Bei <b>„gegangen“</b> steht in der Abrechnung <b>„Zahlt mit: … − / +“</b>: Schreibt ihr erst hinterher auf, stellst du dort ein, wie viele Neuner er vor dem Gehen noch mitbezahlt. Wer fehlt, bleibt als <b>blasse Kachel</b> stehen. Für Fehlende geht nur eine Strafe per Hand (<b>„Eigene“</b>).<br><b>2.</b> <b>„Grundbetrag kassiert“</b> antippen, sobald alle bezahlt haben (einzeln geht es in der Abrechnung). Vergessen? Nach 30 Minuten erinnert ein kleiner Hinweis oben.<br><b>3.</b> Strafe buchen: <b>Person antippen</b> (blau umrandet), dann die <b>Strafe antippen</b>. Jeder Tipp = +1. Vertippt? Das rote <b>−</b> oben links auf der Kachel nimmt eine zurück. Etwas Besonderes? <b>„Eigene“</b> = Betrag und Grund selbst eintippen.<br><b>4.</b> Zum Schluss in der <b>Abrechnung</b> (rechts stehen nur die Strafen) auf die <b>Münze</b> tippen, wenn bezahlt wurde – sie wird grün ✓.<br><b>5.</b> <b>„Abend abschließen“</b>. Hat noch jemand offen, sagt die Karte vorher Bescheid. Mit Knopf zum <b>Teilen</b> (z. B. in die WhatsApp-Gruppe).` },
   { icon: "bank-outline", title: "In Kasse buchen", text: `Nach <b>„Abend abschließen“</b> siehst du die Abrechnung, und unten rechts neben „Wieder öffnen“ steht der Knopf <b>„In Kasse buchen“</b>. Ein Tipp darauf – dann geht die Kegelbahn aus der Kasse und du bist wieder am Start. Ohne Buchen startet kein neuer Abend. Vertippt? „Abend wieder öffnen“.` },
   { icon: "pencil-outline", title: "Buchungen ändern & PIN", text: `Reiter <b>„Kasse“</b> → eine Buchung <b>antippen</b>: Name, Betrag, Datum und „Von wem?“ ändern oder löschen. Kegelbahn-Zeilen rechnen sich aus den Stunden und lassen sich darum nur im Abend ändern. Mit <b>PIN</b> (⚙️ → Schutz) öffnet sich die Kasse nur mit PIN – und abgeschlossene Abende lassen sich nur mit PIN ändern oder löschen. Löschst du einen Abend, gehen seine Kassenbuchungen mit (↩️ Rückgängig holt alles zurück).` },
-  { icon: "account-plus-outline", title: "Gäste", text: `Im laufenden Abend <b>„＋ Gast“</b> antippen: bekannten Gast wählen oder neuen Namen eintippen. Für Gäste gelten die gleichen Regeln wie für Mitglieder. Ein Gast, der nicht da ist, zahlt nichts – er gehört ja nicht zum Abend.` },
-  { icon: "cash-multiple", title: "Was kostet was?", text: `Unter ⚙️ → <b>„Regeln & Beträge“</b>:<br>• <b>Grundbetrag</b> pro Person und Abend (z. B. 7,50 €).<br>• <b>Zuschauer zahlen</b> den Grundbetrag (Schalter).<br>• <b>Fehlende Mitglieder zahlen</b> den Grundbetrag (Schalter) – egal ob abgemeldet oder nicht.<br>• <b>Nicht abgemeldet</b>: Extra-Betrag obendrauf (z. B. 5,00 €).<br>• <b>Kegelbahn</b>: pro Stunde, aus der <b>Kasse</b> (wird beim <b>Abschließen</b> als Zeile „Kegelbahn“ in die Buchungen geschrieben), auf die Anwesenden <b>aufgeteilt</b> oder <b>gar nicht</b>.<br>Ändern gilt ab sofort und für den laufenden Abend. Abgeschlossene Abende bleiben, wie sie waren.` },
+  { icon: "account-plus-outline", title: "Gäste", text: `Im laufenden Abend <b>„＋ Gast“</b> antippen: bekannten Gast wählen oder neuen Namen eintippen. Für Gäste gelten die gleichen Regeln wie für Mitglieder. Sollen sie keinen Grundbetrag zahlen: ⚙️ → Regeln & Beträge → <b>„Gäste zahlen den Grundbetrag“</b> ausschalten, dann zahlen sie nur ihre Strafen. Ein Gast, der nicht da ist, zahlt nichts – er gehört ja nicht zum Abend.` },
+  { icon: "cash-multiple", title: "Was kostet was?", text: `Unter ⚙️ → <b>„Regeln & Beträge“</b>:<br>• <b>Grundbetrag</b> pro Person und Abend (z. B. 7,50 €).<br>• <b>Zuschauer zahlen</b> den Grundbetrag (Schalter).<br>• <b>Gäste zahlen</b> den Grundbetrag (Schalter), wenn sie da sind.<br>• <b>Fehlende Mitglieder zahlen</b> den Grundbetrag (Schalter) – egal ob abgemeldet oder nicht.<br>• <b>Nicht abgemeldet</b>: Extra-Betrag obendrauf (z. B. 5,00 €).<br>• <b>Kegelbahn</b>: pro Stunde, aus der <b>Kasse</b> (wird beim <b>Abschließen</b> als Zeile „Kegelbahn“ in die Buchungen geschrieben), auf die Anwesenden <b>aufgeteilt</b> oder <b>gar nicht</b>.<br>Ändern gilt ab sofort und für den laufenden Abend. Abgeschlossene Abende bleiben, wie sie waren.` },
   { icon: "gavel", title: "Sündenregister (Strafen)", text: `⚙️ → <b>„Mitglieder & Strafen“</b> → Bereich <b>Strafen</b> → <b>＋ Neu</b>. Jede Strafe hat Name, Symbol, Betrag und <b>„Wer zahlt?“</b>:<br>• <b>Er selbst</b> – z. B. Pumpe, Klingeln.<br>• <b>Alle anderen, die mitkegeln</b> – z. B. <b>Alle Neune</b>: Wer die Neun wirft, zahlt nichts, alle anderen Mitkegler zahlen. Zuschauer und Fehlende bleiben verschont.<br>Am Griff ⠿ ziehen = Reihenfolge der Knöpfe am Abend.` },
   { icon: "hand-okay", title: "Heute keine Strafen berechnen", text: `Ausflug, Weihnachtsfeier, Geburtstag? Im Abend (oder später in der Liste der Abende) den Schalter <b>„Heute keine Strafen berechnen“</b> an: Gezählt wird trotzdem (für die Statistik), bezahlt wird nur der Grundbetrag.` },
   { icon: "calculator-variant-outline", title: "Taschenrechner", text: `Oben auf <b>🧮</b> tippen – den Knopf gibt es auf dem Reiter <b>„Kasse“</b> und nach <b>„Abend abschließen“</b> (bei „In Kasse buchen“). Rechnet mit + − × ÷ und %. <b>K</b> setzt den Kassenstand ein (Kasse). Unten: <b>„Als Einzahlung“</b> bzw. <b>„Als Ausgabe“</b> trägt das Ergebnis ins Buchen-Feld der Kasse ein, <b>„Kopieren“</b> z. B. für WhatsApp. Am PC geht auch die <b>Tastatur</b> (Ziffern, + − * /, Enter, Esc).` },
@@ -53,6 +53,7 @@ const KC_GUIDE = [
 ];
 // 🆕 Was ist neu – das Neueste oben (wie bei der Einkaufsliste)
 const KC_NEWS = [
+  ["1.0.8-beta.4", "👤 <b>Gäste zahlen den Grundbetrag:</b> neuer Schalter unter ⚙️ → Regeln & Beträge. An = wie bisher, aus = Gäste zahlen nur ihre Strafen. Gilt ab sofort und für den laufenden Abend, abgeschlossene Abende bleiben, wie sie waren · 🎨 <b>Regeln & Beträge aufgeräumt:</b> vier Gruppen (Grundbetrag, Wer zahlt, Kegelbahn, Kasse), Texte sauber links, „Früherer Grundbetrag“ in einem Kasten · 💸 <b>Auszahlung berechnen schicker:</b> drei gleich große Knöpfe für die Verteilung, vier Zahlen im 2×2-Feld, angekreuzte Personen sind farbig, weniger Hinweistext"],
   ["1.0.8-beta.3", "📊 <b>Auszahlung „nach Grundbeträgen“:</b> dritte Verteilung bei „Auszahlung berechnen“. Der Anteil richtet sich danach, wie viel Grundbetrag jemand bis zum Stichtag zahlen musste – auch für Abende, an denen er gefehlt hat. Strafen, Kegelbahn und Abende vor dem Beitritt zählen nicht. Ansicht und PDF zeigen die Grundbeträge und den passenden Rechenweg · 📥 <b>Früherer Grundbetrag:</b> neues Feld unter ⚙️ → Regeln & Beträge für Abende aus „Alle Neune“, mit Betrag und „galt bis“ · Die beiden anderen Verteilungen bleiben gleich"],
   ["1.0.8-beta.2", "⚖️ <b>Auszahlung „zu gleichen Teilen“:</b> Der Rechenweg auf der PDF passt jetzt dazu und redet nicht mehr von besuchten Abenden. Die Spalte „Abende“ fällt dort weg, oben steht die Zahl der Mitglieder statt der Anwesenheiten, und die Namen stehen in der Reihenfolge eurer Mitgliederliste. Die Beträge waren schon richtig und bleiben gleich"],
   ["1.0.8-beta.1", "💸 <b>Auszahlung berechnen:</b> neuer Knopf im Reiter <b>„Kasse“</b>. Stichtag und Verteilung wählen (nach besuchten Abenden oder zu gleichen Teilen), ankreuzen, wer etwas bekommt – die Karte zeigt die Summe und was in der Kasse bleibt · 📄 <b>PDF mit Unterschrift:</b> Tabelle, Rechenweg und Erklärung auf einem Blatt, je angekreuzter Person schon mit Name und Betrag (ohne Häkchen: leer zum Ausfüllen) · ✍️ <b>Text der Erklärung</b> änderbar unter ⚙️ → Regeln → „Text der Erklärung“ · 🔒 Die Funktion <b>rechnet nur</b>: Sie bucht kein Geld und ändert keine Mitglieder · 🔤 <b>Namen auf PDFs:</b> Buchstaben wie ł oder č fallen nicht mehr weg, sondern werden zu l und c · 📅 <b>Fix Einzahlung mit Person:</b> Das gewählte Datum wird jetzt übernommen (vorher stand immer heute da) · 📖 <b>Fix Anleitung:</b> Symbole und Untertitel passen wieder zum Kapitel"],
@@ -861,18 +862,20 @@ function kcPayoutPdf(m) {
 
 // ---------------------------------------------------------------- 🧮 Rechnen (genau wie in manager.py)
 const r2 = (v) => Math.round((Number(v) || 0) * 100) / 100;
-const RULE_KEYS = ["base_fee", "watch_pays", "missing_pays", "unexcused_extra", "lane_mode", "lane_rate"];
-const DEF_SETTINGS = { base_fee: 7.5, watch_pays: true, missing_pays: true, unexcused_extra: 5, lane_mode: "kasse", lane_rate: 10, lane_hours: 3, start_balance: 0, currency: "EUR" };
+const RULE_KEYS = ["base_fee", "watch_pays", "guest_pays", "missing_pays", "unexcused_extra", "lane_mode", "lane_rate"];
+const DEF_SETTINGS = { base_fee: 7.5, watch_pays: true, guest_pays: true, missing_pays: true, unexcused_extra: 5, lane_mode: "kasse", lane_rate: 10, lane_hours: 3, start_balance: 0, currency: "EUR" };
 const rulesOf = (st) => Object.fromEntries(RULE_KEYS.map((k) => [k, st?.[k] ?? DEF_SETTINGS[k]]));
 // 🧾 Wer zahlt an diesem Abend was?
 function billEvening(ev, members, strafen, settings) {
   const rules = { ...rulesOf(settings), ...(ev.rules || {}) };
+  if (Object.keys(ev.rules || {}).length) rules.guest_pays = ev.rules.guest_pays !== false; // 👤 Abende von früher kennen den Gäste-Schalter nicht: dort haben Gäste immer gezahlt
   const prices = ev.prices || {}, status = ev.status || {}, counts = ev.counts || {};
   const base = Number(rules.base_fee) || 0, people = {};
   for (const [mid, st] of Object.entries(status)) {
     const guest = !!members[mid]?.guest;
     let fee = 0;
-    if (st === "play" || st === "gone") fee = base;
+    if (guest && rules.guest_pays === false) fee = 0; // 👤 Gäste zahlen keinen Grundbetrag (Strafen schon)
+    else if (st === "play" || st === "gone") fee = base;
     else if (st === "watch") fee = rules.watch_pays !== false ? base : 0;
     else if ((st === "excused" || st === "absent") && !guest) fee = rules.missing_pays !== false ? base : 0;
     const extra = st === "absent" && !guest ? Number(rules.unexcused_extra) || 0 : 0;
@@ -1510,7 +1513,7 @@ ol.steps li { margin:3px 0; }
 .logrow { display:flex; align-items:baseline; gap:8px; padding:4px 2px; border-bottom:1px solid var(--divider-color, rgba(127,127,127,.15)); font-size:.9em; }
 .logrow .lt { flex:none; width:42px; color:var(--secondary-text-color); font-variant-numeric:tabular-nums; }
 .logrow .lx { flex:1; min-width:0; }
-.switch .vt { display:flex; flex-direction:column; } .switch .vt small { color:var(--secondary-text-color); font-size:.82em; }
+.switch .vt { display:flex; flex-direction:column; align-items:flex-start; gap:1px; text-align:left; min-width:0; } .switch .vt small { color:var(--secondary-text-color); font-size:.82em; }
 /* 🙈 verschleierte Beträge: PC = Maus drüber, Handy = antippen (4 Sekunden) */
 .veil { filter:blur(6px); cursor:pointer; user-select:none; -webkit-user-select:none; transition:filter .2s; }
 .veil.peek { filter:none; }
@@ -1717,6 +1720,39 @@ img.phhero { position:absolute; right:14px; top:50%; transform:translateY(-50%);
 .item.posum { border-top:1px solid var(--divider-color, rgba(127,127,127,.25)); border-radius:0; margin-bottom:8px; }
 .tiles.two { grid-template-columns:repeat(2,1fr); margin-top:8px; }
 .tile.po2 b { font-size:1.25em; }
+/* 🎨 Gruppen-Kästen (Regeln & Beträge, Auszahlung) */
+.rbox { border:1px solid var(--divider-color, rgba(127,127,127,.2)); border-radius:16px; padding:2px 12px; margin:4px 2px 10px; background:color-mix(in srgb, var(--primary-text-color) 3%, transparent); }
+.rbox > .switch:last-child, .rbox > .switch:has(+ .fhint[hidden]:last-child) { border-bottom:0; }
+.rbox .switch > span:first-child, .rbox .switch > span:first-child .vt { min-width:min-content; } .rbox .switch > span:first-child { flex:1 1 0; }
+.rbox .switch > select { min-width:0; flex:0 1 auto; }
+.rbox .switch input[data-a="setnum"] { width:72px !important; }
+.rbox .switch > span:last-child { flex:none; }
+.rbox .switch > span.seg { flex:0 1 auto; justify-content:flex-end; }
+.rbox .switch b { font-weight:500; }
+.rbox .switch > span:first-child > ha-icon { flex:none; --mdc-icon-size:20px; color:var(--rc, var(--pc)); }
+.oldfee { border-radius:12px; padding:10px 12px; margin:10px 0; background:color-mix(in srgb, var(--rc, var(--pc)) 10%, transparent); }
+.oldfee .oh { display:flex; align-items:center; gap:8px; }
+.oldfee .oh > ha-icon { flex:none; --mdc-icon-size:20px; color:var(--rc, var(--pc)); }
+.oldfee .oh b { font-weight:500; display:block; } .oldfee .oh small { color:var(--secondary-text-color); font-size:.82em; }
+.oldfee .og { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px; }
+.oldfee .og label { display:flex; flex-direction:column; gap:3px; font-size:.8em; color:var(--secondary-text-color); min-width:0; }
+.oldfee .og input { width:100%; box-sizing:border-box; min-width:0; }
+.posplit { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin:4px 0 10px; }
+.posplit button { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; min-height:70px; padding:8px 2px; border-radius:14px; border:1.5px solid var(--divider-color, rgba(127,127,127,.3)); background:none; color:var(--primary-text-color); font:inherit; font-size:.82em; line-height:1.2; cursor:pointer; text-align:center; }
+.posplit button ha-icon { --mdc-icon-size:22px; color:var(--pc); }
+.posplit button.on { border-color:var(--pc); background:color-mix(in srgb, var(--pc) 16%, transparent); box-shadow:inset 0 0 0 1px var(--pc); }
+.polbl { font-size:.8em; color:var(--secondary-text-color); margin:10px 2px 3px; display:flex; align-items:center; }
+.podate { width:100%; box-sizing:border-box; }
+.tiles.po4 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.tiles.po4 .tile b { font-size:1.2em; }
+.po4 .tile span ha-icon, .po2 span ha-icon { flex:none; }
+.tiles.po4 .tile.hi, .tile.po2.hi { background:color-mix(in srgb, var(--kc-green) 14%, transparent); border-color:color-mix(in srgb, var(--kc-green) 40%, transparent); }
+.ponotes { margin:0 2px 8px; padding:6px 10px; border-radius:12px; background:color-mix(in srgb, var(--primary-text-color) 5%, transparent); }
+.ponotes p { margin:3px 0; }
+.item.po:has(input:checked) { background:color-mix(in srgb, var(--cc, var(--pc)) 14%, transparent); }
+.item.po .amt, .item.posum .amt { font-weight:600; }
+.potxt { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; margin:6px 2px; }
+.potxt p { margin:0 2px; flex:1 1 200px; }
 .pobox { border-left:3px solid #fb8c00; border-radius:8px; padding:8px 10px; margin:10px 2px; background:color-mix(in srgb, #fb8c00 10%, transparent); font-size:.85em; }
 .pobtns .btn { flex:1 1 200px; }
 `;
@@ -2492,20 +2528,21 @@ ${scope} .ksf{text-align:center;font-size:10px;color:#999;margin-top:12px}`;
   }
   _payoutPage(d) {
     const po = (this._po ||= { day: todayIso(), mode: "evenings", sel: new Set() }), c = this._poCalc(d), eur = (v) => v / 100;
-    let h = `<div class="tip"><span>💡 Hier wird <b>nur gerechnet</b>: Es wird kein Geld gebucht und kein Mitglied geändert.</span></div>
-      <div class="edit"><div class="f"><label class="wide">Stichtag<input type="date" data-a="poday" value="${esc(c.day)}" max="${todayIso()}"></label></div>
-      <p class="small">${po.mode === "equal" ? "Kassenstand und offene Beträge gelten bis zu diesem Tag." : po.mode === "fees" ? "Kassenstand, offene Beträge und Grundbeträge gelten bis zu diesem Tag." : "Kassenstand, offene Beträge und Abende gelten bis zu diesem Tag."}</p>
-      <div class="seg" role="group" aria-label="Verteilung">${[["evenings", "nach besuchten Abenden"], ["fees", "nach Grundbeträgen"], ["equal", "zu gleichen Teilen"]].map(([v, t]) => `<button class="${po.mode === v ? "on" : ""}" aria-pressed="${po.mode === v}" data-a="pomode" data-v="${v}">${t}</button>`).join("")}</div></div>
-      <div class="tiles"><div class="tile"><span>${ic("bank-outline")}Kassenstand</span><b>${this._mv(eur(c.kasse), "pokasse")}</b></div>
-      <div class="tile"><span>${ic("account-clock-outline")}Offen (Mitglieder)</span><b>${this._m(eur(c.open), c.open ? "neg" : "")}</b></div>
-      <div class="tile"><span>${ic("scale-balance")}Zu verteilen</span><b>${this._mv(eur(c.pot), "popot")}</b></div></div>`;
-    if (c.fees && !c.err) h += `<div class="tiles two"><div class="tile"><span>${ic("cash-multiple")}Grundbeträge der ${c.rows.length} Mitglieder</span><b>${this._m(eur(c.sumFee))}</b></div></div>`;
+    const tile = (icon, label, val, cls = "") => `<div class="tile ${cls}"><span>${ic(icon)}${label}</span><b>${val}</b></div>`;
+    let h = `<p class="small">💡 Hier wird <b>nur gerechnet</b>: Es wird kein Geld gebucht und kein Mitglied geändert.</p>
+      <div class="rbox"><div class="polbl">Stichtag${this._fi("poday")}</div><input class="podate" type="date" data-a="poday" aria-label="Stichtag" value="${esc(c.day)}" max="${todayIso()}">
+      ${this._fh("poday", po.mode === "equal" ? "Kassenstand und offene Beträge gelten bis zu diesem Tag." : po.mode === "fees" ? "Kassenstand, offene Beträge und Grundbeträge gelten bis zu diesem Tag." : "Kassenstand, offene Beträge und Abende gelten bis zu diesem Tag.")}
+      <div class="polbl">Verteilung</div><div class="posplit" role="group" aria-label="Verteilung">${[["evenings", "calendar-check-outline", "nach besuchten Abenden"], ["fees", "cash-multiple", "nach Grundbeträgen"], ["equal", "account-group-outline", "zu gleichen Teilen"]].map(([v, i, t]) => `<button class="${po.mode === v ? "on" : ""}" aria-pressed="${po.mode === v}" data-a="pomode" data-v="${v}">${ic(i)}<span>${t}</span></button>`).join("")}</div></div>
+      <div class="tiles po4">${tile("bank-outline", "Kassenstand", this._mv(eur(c.kasse), "pokasse"))}${tile("account-clock-outline", "Offen (Mitglieder)", this._m(eur(c.open), c.open ? "neg" : ""))}
+      ${tile("scale-balance", "Zu verteilen", this._mv(eur(c.pot), "popot"), "hi")}${c.mode === "equal" ? tile("account-group-outline", "aktuelle Mitglieder", c.rows.length) : c.fees ? tile("cash-multiple", `Grundbeträge der ${c.rows.length} Mitglieder`, this._m(eur(c.sumFee))) : tile("calendar-check-outline", `Anwesenheiten der ${c.rows.length} Mitglieder`, c.sumN)}</div>`;
     if (c.fees?.missing) h += `<div class="tip"><span>📥 Es gibt Abende aus „Alle Neune“. War der Grundbetrag früher anders? Dann trag den früheren Betrag und „galt bis“ ein. Sonst wird mit dem Betrag vom Import gerechnet.</span></div>
       <div class="btnrow"><button class="btn small" data-a="pofeego">${ic("cash")}Früheren Grundbetrag eintragen</button></div>`;
-    if (c.fees?.old && !c.err) h += `<p class="small">📥 ${this._oldFeeTxt(c.fees.old)}</p>`;
-    if (c.running) h += `<p class="small">⏳ Ein Kegelabend läuft noch und zählt schon mit. Die Zahlen können sich noch ändern.</p>`;
-    if (c.unbooked) h += `<p class="small">🏦 Ein Kegelabend ist noch nicht in die Kasse gebucht. Die Kegelbahn fehlt hier noch.</p>`;
-    if (c.otherOpen > 0) h += `<p class="small">👤 Offene Beträge von Gästen und Ehemaligen zählen nicht mit: ${money(eur(c.otherOpen))}</p>`;
+    const notes = [];
+    if (c.fees?.old && !c.err) notes.push(`<p class="small">📥 ${this._oldFeeTxt(c.fees.old)}</p>`);
+    if (c.running) notes.push(`<p class="small">⏳ Ein Kegelabend läuft noch und zählt schon mit. Die Zahlen können sich noch ändern.</p>`);
+    if (c.unbooked) notes.push(`<p class="small">🏦 Ein Kegelabend ist noch nicht in die Kasse gebucht. Die Kegelbahn fehlt hier noch.</p>`);
+    if (c.otherOpen > 0) notes.push(`<p class="small">👤 Offene Beträge von Gästen und Ehemaligen zählen nicht mit: ${money(eur(c.otherOpen))}</p>`);
+    if (notes.length) h += `<div class="ponotes">${notes.join("")}</div>`;
     if (c.err) {
       h += `<div class="empty">${{ members: "Noch keine Mitglieder angelegt.", empty: "Die Kasse ist leer – es gibt nichts zu verteilen.", minus: "Die Kasse ist im Minus – es gibt nichts zu verteilen.", evenings: "Bis zu diesem Tag war niemand an einem Kegelabend. Wähle „zu gleichen Teilen“ oder einen anderen Stichtag.", fees: "Bis zu diesem Tag war kein Grundbetrag fällig. Wähle eine andere Verteilung oder einen anderen Stichtag." }[c.err]}</div>`;
       return { icon: "hand-coin-outline", color: "#43a047", title: "Auszahlung berechnen", html: h };
@@ -2513,14 +2550,14 @@ ${scope} .ksf{text-align:center;font-size:10px;color:#999;margin-top:12px}`;
     h += this._gh("account-check-outline", "#1e88e5", "Wer bekommt eine Auszahlung?");
     h += c.rows.map((r) => `<label class="item po ${r.net > 0 ? "" : "off"}" style="--cc:${mcol(d, r.id)}"><input type="checkbox" data-a="posel" data-id="${esc(r.id)}" ${r.net > 0 ? "" : "disabled"} ${r.net > 0 && po.sel.has(r.id) ? "checked" : ""}><div class="n"><b data-noicon>${esc(r.name)}</b><div class="meta">${c.mode === "equal" ? "" : c.mode === "fees" ? `<span class="tag">Grundbeträge ${money(eur(r.fee))}</span>` : `<span class="tag">${r.n === 1 ? "1 Abend" : `${r.n} Abende`}</span>`}<span class="tag">Anteil ${money(eur(r.share))}</span>${r.open ? `<span class="tag">offen ${money(eur(r.open))}</span>` : ""}</div>${r.net < 0 ? `<div class="meta">Der offene Betrag ist höher als der Anteil.</div>` : ""}</div><div class="amt">${this._m(eur(r.net), r.net < 0 ? "neg" : "")}</div></label>`).join("");
     h += `<div class="item posum"><div class="n"><b>Summe</b><div class="meta"><span class="tag">genau der Kassenstand</span></div></div><div class="amt">${this._mv(eur(c.rows.reduce((x, r) => x + r.net, 0)), "posum")}</div></div>
-      <div class="tiles two"><div class="tile po2"><span>${ic("cash-minus")}Summe der Auszahlung</span><b>${this._m(eur(c.sum))}</b></div>
+      <div class="tiles two"><div class="tile po2 hi"><span>${ic("cash-minus")}Summe der Auszahlung</span><b>${this._m(eur(c.sum))}</b></div>
       <div class="tile po2"><span>${ic("bank-outline")}Bleibt in der Kasse</span><b>${this._mv(eur(c.left), "poleft", c.left < 0 ? "neg" : "")}</b></div></div>`;
     if (c.left < 0) h += `<div class="tip">⚠️ So viel Geld ist nicht in der Kasse, weil andere noch etwas schulden.</div>`;
     h += this._gh("file-pdf-box", "#e53935", "PDF mit Unterschrift");
     h += `<div class="btnrow pobtns"><button class="btn main" data-a="popdf" ${c.left < 0 ? "disabled" : ""}>${ic("file-pdf-box")}${c.picked.length < 2 ? "PDF erstellen" : `PDF erstellen (${c.picked.length} Blätter)`}</button></div>
       <p class="small">${c.picked.length ? "Ein Blatt pro angekreuzter Person, Name und Betrag sind schon eingetragen." : "Niemand angekreuzt: ein Blatt, Name und Betrag tragt ihr von Hand ein."}</p>
-      <p class="small">⚖️ Erklärung: Mustertext, nicht rechtlich geprüft.</p>
-      <div class="btnrow"><button class="btn small" data-a="potextgo">${ic("cog-outline")}Text der Erklärung ändern</button></div>
+      <div class="potxt"><p class="small">⚖️ Erklärung: Mustertext, nicht rechtlich geprüft.</p>
+      <button class="btn small" data-a="potextgo">${ic("pencil-outline")}Text der Erklärung ändern</button></div>
       <div class="pobox">${KC_PAYOUT_NOTE}</div>`;
     return { icon: "hand-coin-outline", color: "#43a047", title: "Auszahlung berechnen", html: h };
   }
@@ -2872,14 +2909,15 @@ ${scope} .ksf{text-align:center;font-size:10px;color:#999;margin-top:12px}`;
   _fi(k) { const o = !!this._fiOpen?.has(k); return `<button type="button" class="finfo" data-a="finfo" data-v="${k}" aria-expanded="${o}" title="Was ist das?" aria-label="Erklärung">i</button>`; } // ⓘ wie bei der Einkaufsliste: Erklärung zum Antippen statt Textwand
   _fh(k, help) { return `<p class="small fhint" data-fh="${k}" ${this._fiOpen?.has(k) ? "" : "hidden"}>${help}</p>`; }
   _sw(key, icon, title, sub, on, help) { return `<label class="switch"><span>${ic(icon)}<span class="vt"><b>${title}</b>${sub ? `<small>${sub}</small>` : ""}</span>${help ? this._fi(key) : ""}</span><input type="checkbox" class="swchk" data-a="set" data-v="${key}" ${on ? "checked" : ""}></label>${help ? this._fh(key, help) : ""}`; }
-  _num(key, icon, title, val, unit, help) { return `<div class="switch"><span>${ic(icon)}${title}${help ? this._fi(key) : ""}</span><span><input data-a="setnum" data-v="${key}" inputmode="decimal" value="${numDe(val ?? 0)}" style="width:90px;text-align:right"> ${unit}</span></div>${help ? this._fh(key, help) : ""}`; }
+  _num(key, icon, title, val, unit, help) { return `<div class="switch"><span>${ic(icon)}<span class="vt"><b>${title}</b></span>${help ? this._fi(key) : ""}</span><span><input data-a="setnum" data-v="${key}" inputmode="decimal" value="${numDe(val ?? 0)}" style="width:90px;text-align:right"> ${unit}</span></div>${help ? this._fh(key, help) : ""}`; }
   // 📥 Früherer Grundbetrag: nur für Abende aus „Alle Neune“, gebraucht bei Auszahlung „nach Grundbeträgen“
   _oldFeeHtml(st) {
     const o = oldFeeOf(st);
-    return `<div class="switch"><span>${ic("history")}Früherer Grundbetrag${this._fi("old_fee")}</span><span><input data-a="oldfee" data-v="old_fee" aria-label="Früherer Grundbetrag" inputmode="decimal" value="${o.has ? numDe(o.fee) : ""}" style="width:90px;text-align:right"> ${KC_MONEY.sym}</span></div>
-        <div class="switch"><span>${ic("calendar-outline")}galt bis</span><input type="date" data-a="oldfee" data-v="old_fee_until" aria-label="Früherer Grundbetrag galt bis" value="${esc(o.until)}" style="width:auto"></div>
+    return `<div class="oldfee"><div class="oh">${ic("history")}<span><b>Früherer Grundbetrag</b><small>nur für Abende aus „Alle Neune“</small></span>${this._fi("old_fee")}</div>
+        <div class="og"><label>${`Betrag (${KC_MONEY.sym})`}<input data-a="oldfee" data-v="old_fee" aria-label="Früherer Grundbetrag" inputmode="decimal" value="${o.has ? numDe(o.fee) : ""}"></label>
+        <label>galt bis<input type="date" data-a="oldfee" data-v="old_fee_until" aria-label="Früherer Grundbetrag galt bis" value="${esc(o.until)}"></label></div>
         ${o.has !== !!o.until ? `<p class="small">⚠️ ${o.has ? "Es fehlt noch das Datum bei „galt bis“." : "Es fehlt noch der frühere Betrag."}</p>` : ""}
-        ${this._fh("old_fee", "Nur für Abende aus „Alle Neune“: Dort steht immer der Grundbetrag vom Import, auch wenn ihr früher weniger gezahlt habt. Trag hier den alten Betrag ein und den letzten Tag, an dem er galt. Gebraucht wird das nur bei Kasse → „Auszahlung berechnen“ → „nach Grundbeträgen“. Kasse und Abende ändern sich nicht. War der Betrag immer gleich, lass die Felder leer.")}`;
+        ${this._fh("old_fee", "Nur für Abende aus „Alle Neune“: Dort steht immer der Grundbetrag vom Import, auch wenn ihr früher weniger gezahlt habt. Trag hier den alten Betrag ein und den letzten Tag, an dem er galt. Gebraucht wird das nur bei Kasse → „Auszahlung berechnen“ → „nach Grundbeträgen“. Kasse und Abende ändern sich nicht. War der Betrag immer gleich, lass die Felder leer.")}</div>`;
   }
   _sheets(d) {
     const st = d.settings, admin = this._hass?.user?.is_admin !== false;
@@ -2888,16 +2926,21 @@ ${scope} .ksf{text-align:center;font-size:10px;color:#999;margin-top:12px}`;
       about: { icon: "home-heart", color: "#fb8c00", title: "Über den Club", info: this._clubAge(d) || "Name, Gründung, Bahn, Termin", html: () => this._aboutHtml(d) },
       club: { icon: "account-group-outline", color: "#1e88e5", title: "Mitglieder & Strafen", info: `${d.members.filter((m) => m.active !== false && !m.guest).length} Mitglieder · ${d.strafen.filter((s) => s.active !== false).length} Strafen`, html: () => this._editView(d) },
       rules: { icon: "cash-multiple", color: "#43a047", title: "Regeln & Beträge", info: `${money(st.base_fee)} pro Person · Bahn ${lane}`, html: () => `
+        ${this._gh("cash", "#43a047", "Grundbetrag")}<div class="rbox" style="--rc:#43a047">
         ${this._num("base_fee", "cash", "Grundbetrag pro Person und Abend", st.base_fee, KC_MONEY.sym, "Das zahlt jede Person pro Kegelabend. Änderungen hier gelten ab sofort, auch für den laufenden Abend. Abgeschlossene Abende bleiben, wie sie waren.")}
         ${d.abende.some((e) => e.imported) || oldFeeOf(st).has || oldFeeOf(st).until ? this._oldFeeHtml(st) : ""}
+        ${this._sw("fee_hint", "timer-outline", "Hinweis: Grundbetrag vergessen?", "nach 30 Minuten im laufenden Abend · Standard an", st.fee_hint !== false, "Läuft der Kegelabend seit 30 Minuten und „Grundbetrag kassiert“ wurde noch nicht gedrückt, steht oben ein kleiner Hinweis mit „Jetzt kassieren“. Mit ✕ ist er für diesen Abend weg.")}</div>
+        ${this._gh("account-group-outline", "#1e88e5", "Wer zahlt was?")}<div class="rbox" style="--rc:#1e88e5">
         ${this._sw("watch_pays", "glass-mug-variant", "Zuschauer zahlen den Grundbetrag", "da, kegelt aber nicht", st.watch_pays !== false)}
+        ${this._sw("guest_pays", "account-plus-outline", "Gäste zahlen den Grundbetrag", "nur wenn sie da sind, Strafen zahlen sie immer", st.guest_pays !== false)}
         ${this._sw("missing_pays", "account-cancel-outline", "Fehlende Mitglieder zahlen den Grundbetrag", "abgemeldet oder nicht – Gäste nie", st.missing_pays !== false)}
-        ${this._sw("fee_hint", "timer-outline", "Hinweis: Grundbetrag vergessen?", "nach 30 Minuten im laufenden Abend · Standard an", st.fee_hint !== false, "Läuft der Kegelabend seit 30 Minuten und „Grundbetrag kassiert“ wurde noch nicht gedrückt, steht oben ein kleiner Hinweis mit „Jetzt kassieren“. Mit ✕ ist er für diesen Abend weg.")}
-        ${this._num("unexcused_extra", "account-alert-outline", "Extra, wenn nicht abgemeldet", st.unexcused_extra, KC_MONEY.sym, "Wer fehlt und sich <b>nicht</b> abgemeldet hat, zahlt das zusätzlich zum Grundbetrag. 0 = gibt es nicht.")}
-        <div class="switch"><span>${ic("bowling")}Kegelbahn${this._fi("lane_mode")}</span><span class="seg">${[["kasse", "aus der Kasse"], ["split", "aufteilen"], ["off", "aus"]].map(([v, t]) => `<button class="${st.lane_mode === v ? "on" : ""}" data-a="lane" data-v="${v}">${t}</button>`).join("")}</span></div>${this._fh("lane_mode", "<b>Aus der Kasse:</b> Die Bahnmiete wird beim „In Kasse buchen“ aus der Clubkasse bezahlt.<br><b>Aufteilen:</b> Alle, die da sind, teilen sich die Miete.<br><b>Aus:</b> Die Bahn wird nicht erfasst.")}
-        ${st.lane_mode === "off" ? "" : this._num("lane_rate", "timer-outline", "Kegelbahn pro Stunde", st.lane_rate, KC_MONEY.sym) + this._num("lane_hours", "timer-sand", "Stunden-Vorschlag für neue Abende", st.lane_hours, "Std.", "So viele Stunden stehen bei einem neuen Abend schon drin. Am Abend selbst kannst du sie noch ändern.")}
+        ${this._num("unexcused_extra", "account-alert-outline", "Extra, wenn nicht abgemeldet", st.unexcused_extra, KC_MONEY.sym, "Wer fehlt und sich <b>nicht</b> abgemeldet hat, zahlt das zusätzlich zum Grundbetrag. 0 = gibt es nicht.")}</div>
+        ${this._gh("bowling", "#fb8c00", "Kegelbahn")}<div class="rbox" style="--rc:#fb8c00">
+        <div class="switch"><span>${ic("bowling")}<span class="vt"><b>Bezahlen</b></span>${this._fi("lane_mode")}</span><span class="seg">${[["kasse", "aus der Kasse"], ["split", "aufteilen"], ["off", "aus"]].map(([v, t]) => `<button class="${st.lane_mode === v ? "on" : ""}" data-a="lane" data-v="${v}">${t}</button>`).join("")}</span></div>${this._fh("lane_mode", "<b>Aus der Kasse:</b> Die Bahnmiete wird beim „In Kasse buchen“ aus der Clubkasse bezahlt.<br><b>Aufteilen:</b> Alle, die da sind, teilen sich die Miete.<br><b>Aus:</b> Die Bahn wird nicht erfasst.")}
+        ${st.lane_mode === "off" ? "" : this._num("lane_rate", "timer-outline", "Kegelbahn pro Stunde", st.lane_rate, KC_MONEY.sym) + this._num("lane_hours", "timer-sand", "Stunden-Vorschlag für neue Abende", st.lane_hours, "Std.", "So viele Stunden stehen bei einem neuen Abend schon drin. Am Abend selbst kannst du sie noch ändern.")}</div>
+        ${this._gh("piggy-bank-outline", "#8e24aa", "Kegelkasse")}<div class="rbox" style="--rc:#8e24aa">
         ${this._num("start_balance", "piggy-bank-outline", "Kassenstand am Anfang", st.start_balance, KC_MONEY.sym, "Das Geld, das schon in der Kasse war, bevor ihr mit der Karte angefangen habt.")}
-        <div class="switch"><span>${ic("cash-multiple")}Währung${this._fi("currency")}</span><select data-a="setcur" style="width:auto;max-width:60%">${Object.entries(KC_CUR).map(([c, n]) => `<option value="${c}" ${(st.currency || "EUR") === c ? "selected" : ""}>${n}</option>`).join("")}</select></div>${this._fh("currency", "Die Währung ändert nur Zeichen und Schreibweise – es wird <b>nichts umgerechnet</b>.")}` },
+        <div class="switch"><span>${ic("cash-multiple")}<span class="vt"><b>Währung</b></span>${this._fi("currency")}</span><select data-a="setcur" style="width:auto;max-width:60%">${Object.entries(KC_CUR).map(([c, n]) => `<option value="${c}" ${(st.currency || "EUR") === c ? "selected" : ""}>${n}</option>`).join("")}</select></div>${this._fh("currency", "Die Währung ändert nur Zeichen und Schreibweise – es wird <b>nichts umgerechnet</b>.")}</div>` },
       declare: { icon: "pencil-outline", color: "#43a047", title: "Text der Erklärung", info: st.payout_text ? "eigener Text" : "Mustertext", html: () => this._declareHtml(d) },
       imp: { icon: "database-import-outline", color: "#1e88e5", title: "Import & Sicherung", info: admin ? "Alle Neune, Sicherung, CSV" : "nur Admins", html: () => admin ? this._importHtml(d) : `<p class="small">Nur für Admins.</p>` },
       app: { icon: "cellphone-arrow-down", color: "#3949ab", title: "Offline-App", info: "auch ohne Netz auf der Bahn", html: () => `
