@@ -26,7 +26,7 @@ Ein Klick öffnet es direkt in deinem Home Assistant: [![In HACS öffnen](https:
 - 🧮 **Regeln als Einstellung**: Grundbetrag, Zuschauer zahlen ja/nein, Fehlende zahlen ja/nein, Extra bei „nicht abgemeldet“, Kegelbahn pro Stunde (aus der Kasse, aufgeteilt oder aus). Passt so für jeden Club.
 - 🙌 **Strafen erlassen** für Ausflug, Weihnachtsfeier & Co.
 - 🏦 **Kegelkasse** mit „Wer schuldet was“, Einzahlungen, Ausgaben und CSV.
-- 💸 **Auszahlung berechnen** (Reiter „Kasse“): rechnet aus, welcher Anteil an der Kasse auf wen entfällt – nach besuchten Abenden oder zu gleichen Teilen, zu einem Stichtag. Dazu eine PDF mit Tabelle, Rechenweg und Erklärung zum Unterschreiben. Es wird **nur gerechnet**, nichts gebucht.
+- 💸 **Auszahlung berechnen** (Reiter „Kasse“): rechnet aus, welcher Anteil an der Kasse auf wen entfällt – nach besuchten Abenden, nach Grundbeträgen oder zu gleichen Teilen, zu einem Stichtag. Dazu eine PDF mit Tabelle, Rechenweg und Erklärung zum Unterschreiben. Es wird **nur gerechnet**, nichts gebucht.
 - 🧮 **Taschenrechner** wie bei Fixkosten auf Kasse und nach „Abend abschließen“ – auf der Kasse geht das Ergebnis direkt als Einzahlung oder Ausgabe.
 - 🚫 **Kein Guthaben, nur Schulden**: Wer mehr zahlt, als er schuldet, steht auf 0 € – das Geld liegt einfach in der Kasse.
 - 🎯 **Spielmodus** am Kegelabend: nur wer kegelt, nur Strafen, seitlich wischen = nächster Spieler.
@@ -91,18 +91,23 @@ Grundbetrag 7,50 €, Pumpe 0,10 €, „Alle Neune“ 0,10 € (alle anderen za
 Zum Beispiel, wenn jemand aus der Runde aussteigt und ihr wissen wollt, wie viel von der Kasse rechnerisch auf ihn entfällt. Reiter **Kasse** → **„Auszahlung berechnen“**:
 
 1. **Stichtag** wählen (Standard: heute). Kassenstand, offene Beträge und Abende gelten bis zu diesem Tag.
-2. **Verteilung** wählen: **nach besuchten Abenden** (Standard) oder **zu gleichen Teilen**.
+2. **Verteilung** wählen: **nach besuchten Abenden** (Standard), **nach Grundbeträgen** oder **zu gleichen Teilen**.
 3. **Ankreuzen**, wer eine Auszahlung bekommt. Darunter stehen die Summe und was danach in der Kasse bleibt.
 
 So wird gerechnet:
 
 - Zu verteilen = Kassenstand + offene Beträge der aktuellen Mitglieder
 - Nach besuchten Abenden: Anteil = zu verteilen × eigene Abende ÷ alle Anwesenheiten. Es zählt jeder Abend, an dem man da war (kegelt, schaut zu oder gegangen).
+- Nach Grundbeträgen: Anteil = zu verteilen × eigene Grundbeträge ÷ Grundbeträge aller aktuellen Mitglieder. Es zählt jeder fällige Grundbetrag bis zum Stichtag, auch bei Abwesenheit, wenn an dem Abend „Fehlende Mitglieder zahlen den Grundbetrag“ galt (bei Zuschauern „Zuschauer zahlen den Grundbetrag“). Strafen, Kegelbahn und Abende vor dem Beitritt zählen nicht.
 - Zu gleichen Teilen: Jeder bekommt gleich viel, egal wie oft er da war.
 - Rechn. Anteil = Anteil – offener Betrag. Die Summe ist auf den Cent genau der Kassenstand.
 - Gäste und Ehemalige zählen nicht mit. Ist die Kasse leer oder im Minus, gibt es nichts zu verteilen.
 
 Beispiel nach besuchten Abenden: In der Kasse sind 100 €, Anna schuldet noch 20 €. Zu verteilen sind 120 €. Anna war 2-mal da, Bernd 4-mal: Annas Anteil ist 40 €, minus 20 € = **20 €**. Bernd bekommt **80 €**. Zusammen genau 100 €.
+
+Beispiel nach Grundbeträgen: In der Kasse sind 100 €, niemand schuldet etwas. Der Grundbetrag ist 6 €. Anna ist seit 6 Abenden dabei (36 €) und hat 2-mal gefehlt, Bernd erst seit 4 Abenden (24 €). Anna bekommt 100 € × 36 ÷ 60 = **60 €**, Bernd **40 €**.
+
+**Abende aus „Alle Neune“:** Dort steht immer der Grundbetrag vom Import, auch wenn ihr früher einen anderen gezahlt habt. Trag ihn unter ⚙️ → **Regeln & Beträge** → **Früherer Grundbetrag** mit Betrag und **galt bis** ein (der Tag zählt noch mit). Das Feld gibt es nur, wenn importierte Abende da sind. Es ändert nur die Verteilung nach Grundbeträgen, nicht die Kasse, und ist in der Sicherung enthalten. Fehlt der Eintrag, zeigt die Karte einen Hinweis.
 
 **PDF mit Unterschrift:** Tabelle, Rechenweg, Erklärung und Felder für Name, Datum und Unterschrift stehen zusammen auf einem Blatt. Mit Häkchen gibt es ein Blatt pro Person, Name und Betrag sind schon eingetragen. Ohne Häkchen bleiben sie leer zum Ausfüllen von Hand. Bei sehr vielen Mitgliedern geht es auf einem zweiten Blatt weiter. Den Text der Erklärung änderst du unter ⚙️ → **Regeln** → **Text der Erklärung**. Er ist ein **Mustertext, nicht rechtlich geprüft**.
 

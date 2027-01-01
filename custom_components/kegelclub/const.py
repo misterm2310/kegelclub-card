@@ -53,6 +53,8 @@ DEFAULT_SETTINGS = {
     "view": {},               # 👁️ Ansicht für alle: Abschnitt → False = ausgeblendet
     "club_info": {},          # 🏠 Über den Club: Name, Gründung, Bahn/Ort, Termin, Notiz
     "payout_text": "",        # 💸 Auszahlung berechnen: eigener Text der Erklärung (leer = Mustertext der Karte)
+    "old_fee": None,          # 📥 früherer Grundbetrag – gilt nur für Abende aus „Alle Neune“ (None = nicht eingetragen)
+    "old_fee_until": "",      # 📥 … bis einschließlich zu diesem Tag (JJJJ-MM-TT)
     "mascot": False,          # 🎳 Maskottchen Kegelfigur oben links (wie Sparschwein/Einkaufswagen)
     "fee_hint": True,         # ⏰ Hinweis, wenn der Grundbetrag nach 30 Minuten noch nicht kassiert ist
     "live_records": True,     # 🏆 im laufenden Abend: „Heute 12× Pumpe · Rekord 18“

@@ -249,13 +249,28 @@ const pdfText = (file) => [...fs.readFileSync(file).toString("latin1").matchAll(
     out.leer = P(club({}), "", "evenings").err; out.minus = P(club({ settings: { start_balance: -5 } }), "", "equal").err;
     out.null0 = P(club({ settings: { start_balance: 5 } }), "", "evenings").err; out.niemand = P(club({ members: [], settings: { start_balance: 5 } }), "", "equal").err;
     c = P(club({ members: mem("a", "b"), settings: { start_balance: 10 }, abende: [fee("d", 5, { a: "excused", b: "play" }, 0), fee("d2", 4, { a: "play" }, 50)] }), "", "evenings"); out.schuld = [net(c), sum(c)].join("|");
+    // 💶 Nach Grundbeträgen: A hat 2-mal gefehlt, B kam später dazu
+    const evs = [0, 1, 2, 3, 4, 5].map((i) => fee("g" + i, 20 - i, { a: i < 2 ? "excused" : "play", ...(i < 2 ? {} : { b: "play" }) }, 5));
+    c = P(club({ members: mem("a", "b"), settings: { start_balance: 40 }, abende: evs, kasse: evs.flatMap((e) => Object.keys(e.status).map((m) => ({ id: e.id + m, ts: e.started + 1e3, kind: "in", member: m, amount: 5, abend: e.id }))) }), "", "fees");
+    out.grund = [c.kasse, c.pot, c.sumFee, c.rows.map((x) => x.fee).join(), net(c), c.fees.away].join("|");
+    // Regeln je Abend: Zuschauer/Abwesende zahlen nicht · Strafe, Extra und Bahn zählen nicht
+    const rl = (o) => ({ rules: { base_fee: 5, lane_mode: "split", lane_rate: 10, unexcused_extra: 5, watch_pays: true, missing_pays: true, ...o } });
+    const reg = [ev("h1", 5, { a: "play", b: "watch", c: "absent" }, { ...rl({}), hours: 3, extra: [{ id: "x", member: "a", amount: 9 }] }), ev("h2", 4, { a: "gone", b: "watch", c: "excused" }, rl({ watch_pays: false, missing_pays: false }))];
+    c = P(club({ settings: { start_balance: 10 }, abende: reg }), "", "fees"); out.regeln = [c.rows.map((x) => x.fee).join(), c.fees.away, sum(c) === c.kasse].join("|");
+    // 📥 Früherer Grundbetrag: nur importierte Abende, „galt bis“ zählt noch mit, app_paid (mit Strafen) ist egal
+    const imp = (id, n, status) => ev(id, n, status, { ...rl({ lane_mode: "off" }), imported: true, app_paid: { a: 99 } });
+    const mix = (s) => club({ members: mem("a", "b"), settings: { start_balance: 10, ...s }, abende: [imp("i1", 30, { a: "play" }), imp("i2", 20, { a: "excused", b: "play" }), imp("i3", 19, { a: "play" }), fee("i4", 25, { b: "play" }, 5)] });
+    const show = (x) => [x.rows.map((y) => y.fee).join(), x.fees.missing, x.fees.old ? `${x.fees.old.fee}>${x.fees.old.later.join("/")}` : "-"].join("|");
+    out.alt = show(P(mix({ old_fee: 3, old_fee_until: iso(20) }), "", "fees")); out.altNull = show(P(mix({ old_fee: 0, old_fee_until: iso(20) }), "", "fees"));
+    out.altOhne = show(P(mix({}), "", "fees")); out.altHalb = show(P(mix({ old_fee: 3 }), "", "fees")); out.altTag = show(P(mix({ old_fee: 3, old_fee_until: iso(20) }), iso(30), "fees"));
+    out.grund0 = P(club({ settings: { start_balance: 5 }, abende: [fee("z", 3, { a: "play" }, 0)] }), "", "fees").err;
     // 🎲 200 ausgedachte Clubs: Summe immer genau der Kassenstand
     let bad = 0, z = 7; const rnd = (n) => (z = (z * 1103515245 + 12345) % 2147483648) % n;
-    for (let i = 0; i < 200; i++) { const ids = [..."abcdefghijk"].slice(0, 1 + rnd(11)); const x = P(club({ members: mem(...ids), settings: { start_balance: (1 + rnd(99999)) / 100 }, abende: Array.from({ length: 1 + rnd(9) }, (_, k) => fee("r" + k, k + 1, Object.fromEntries(ids.map((m) => [m, ["play", "watch", "gone", "excused", "absent"][rnd(5)]])), rnd(900) / 100)) }), "", i % 2 ? "equal" : "evenings"); if (!x.err && (sum(x) !== x.kasse || x.rows.some((y) => y.share < 0 || !Number.isInteger(y.net)))) bad++; }
+    for (let i = 0; i < 200; i++) { const ids = [..."abcdefghijk"].slice(0, 1 + rnd(11)); const x = P(club({ members: mem(...ids), settings: { start_balance: (1 + rnd(99999)) / 100 }, abende: Array.from({ length: 1 + rnd(9) }, (_, k) => fee("r" + k, k + 1, Object.fromEntries(ids.map((m) => [m, ["play", "watch", "gone", "excused", "absent"][rnd(5)]])), rnd(900) / 100)) }), "", ["equal", "evenings", "fees"][i % 3]); if (!x.err && (sum(x) !== x.kasse || x.rows.some((y) => y.share < 0 || !Number.isInteger(y.net)))) bad++; }
     out.bad = bad;
     return out;
   });
-  const want = { bsp: "12000|6|2,4|2000,8000|true", cent: "3334,3333,3333", rest: "1,3,6", weg: "2|2|1000|6000|1000|2500,2500", tag: "1200|500|2|850,350,0", tag2: "1700|0|2", heute: true, leer: "empty", minus: "minus", null0: "evenings", niemand: "members", schuld: "-2000,3000|1000", bad: 0 };
+  const want = { bsp: "12000|6|2,4|2000,8000|true", cent: "3334,3333,3333", rest: "1,3,6", weg: "2|2|1000|6000|1000|2500,2500", tag: "1200|500|2|850,350,0", tag2: "1700|0|2", heute: true, leer: "empty", minus: "minus", null0: "evenings", niemand: "members", schuld: "-2000,3000|1000", grund: "9000|9000|5000|3000,2000|5400,3600|yes", regeln: "1000,500,500|some|true", alt: "1100,800|false|3>5", altNull: "500,500|false|0>5", altOhne: "1500,1000|true|-", altHalb: "1500,1000|true|-", altTag: "300,0|false|3>", grund0: "fees", bad: 0 };
   for (const [k, v] of Object.entries(want)) check(`Auszahlung rechnen: ${k}`, r[k] === v, `${r[k]} statt ${v}`);
 }
 {
@@ -301,6 +316,30 @@ const pdfText = (file) => [...fs.readFileSync(file).toString("latin1").matchAll(
   await p.evaluate(() => { document.querySelector("#c1")._po.sel = new Set(["m1"]); });
   const q1 = await save("27-gleiche-teile.pdf");
   check("PDF zu gleichen Teilen: Rechenweg, Kästchen und Tabelle ohne Abende", /# Name Anteil offen Rechn\. Anteil/.test(q1) && /6 aktuelle Mitglieder/.test(q1) && /zu gleichen Teilen auf die 6 aktuellen/.test(q1) && /spielt keine Rolle/.test(q1) && !/Abend|Anwesenheit|Gezählt/.test(q1), q1);
+  // 💶 Nach Grundbeträgen, mit drei ausgedachten Abenden aus „Alle Neune“ (November 2023 bis Januar 2024)
+  const imported = (on) => p.evaluate((on) => { const c = document.querySelector("#c1"), play = (...m) => Object.fromEntries(m.map((x) => [x, "play"]));
+    const evs = [["im1", "2023-11-10", play("m1", "m2", "m3")], ["im2", "2023-12-08", { ...play("m1", "m2", "m5"), m3: "excused" }], ["im3", "2024-01-12", { ...play("m1", "m2", "m3", "m5"), m6: "excused" }]];
+    for (const d of [fake.data, c._server]) { d.abende = d.abende.filter((e) => !e.imported); if (on) d.abende.unshift(...evs.map(([id, date, status]) => ({ id, date, started: Date.parse(date), closed: true, booked: true, hours: 0, status, counts: {}, prices: {}, rules: { base_fee: 7.5, lane_mode: "off", watch_pays: true, missing_pays: true, unexcused_extra: 0 }, imported: true, app_paid: {} }))); }
+    c._force = true; c._render(); }, on);
+  await tap('[data-a="pomode"][data-v="fees"]');
+  check("Nach Grundbeträgen ohne importierte Abende: kein Hinweis", await sr(`return !h.querySelector('[data-a="pofeego"]');`));
+  await imported(true);
+  check("Nach Grundbeträgen: Kästchen, Beträge statt Abende, Hinweis auf früheren Grundbetrag", await sr(`const t = h.textContent.replace(/\\u00a0/g, " "); return /Grundbeträge der 6 Mitglieder\\s*270,00 €/.test(t) && /Grundbeträge 52,50 €/.test(t) && !/\\d Abende/.test([...h.querySelectorAll('.item.po')].map((x) => x.textContent).join()) && !!h.querySelector('[data-a="pofeego"]');`), await sr(`return h.querySelector('.pagehost').textContent;`));
+  await shot("29-grundbetraege-hinweis.png");
+  await tap('[data-a="pofeego"]');
+  const setOld = async (k, v) => { const x = p.locator("#c1").locator(`[data-a="oldfee"][data-v="${k}"]`); await x.fill(v); await x.blur(); await p.waitForTimeout(250); };
+  check("Regeln: Feld „Früherer Grundbetrag“ ist leer da", await sr(`return [...h.querySelectorAll('[data-a="oldfee"]')].map((x) => x.value).join("|") === "|";`));
+  await setOld("old_fee", "4,00");
+  check("Regeln: nur Betrag → Datum fehlt noch", await sr(`return /Es fehlt noch das Datum/.test(h.textContent);`));
+  await setOld("old_fee_until", "2023-12-08");
+  check("Früherer Grundbetrag wird gespeichert", await p.evaluate(() => fake.data.settings.old_fee === 4 && fake.data.settings.old_fee_until === "2023-12-08") && await sr(`return !/Es fehlt noch/.test(h.textContent);`));
+  await shot("30-frueherer-grundbetrag.png");
+  await tap('[data-a="back"]');
+  check("Zurück zur Auszahlung: Hinweis weg, beide Beträge und Datum stehen da", await sr(`const t = h.textContent.replace(/\\u00a0/g, " "); return !h.querySelector('[data-a="pofeego"]') && /4,00 € bis 08\\.12\\.2023, danach 7,50 €/.test(t) && /Grundbeträge 45,50 €/.test(t);`));
+  await p.evaluate(() => { const c = document.querySelector("#c1"); c._po.sel = new Set(["m1"]); c._force = true; c._render(); });
+  await shot("31-grundbetraege.png");
+  const f1 = await save("32-grundbetraege.pdf");
+  check("PDF nach Grundbeträgen: Spalte, Kästchen und Rechenweg", pages("32-grundbetraege.pdf") === 1 && /# Name Grundbeträge Anteil offen Rechn\. Anteil/.test(f1) && /245,50 € Grundbeträge der 6 Mitglieder/.test(f1) && /× eigene Grundbeträge ÷ 245,50 €\./.test(f1) && /zählt auch bei Abwesenheit\./.test(f1) && /4,00 € bis 08\.12\.2023, danach 7,50 €/.test(f1) && /ohne Gewähr/.test(f1) && /Name Datum Unterschrift/.test(f1) && !/Anwesenheiten|eigene Abende/.test(f1), f1);
   await p.locator("#c1").locator('[data-a="poday"]').fill("2001-01-01"); await p.locator("#c1").locator('[data-a="poday"]').blur(); await p.waitForTimeout(200);
   await tap('[data-a="pomode"][data-v="evenings"]');
   check("Stichtag vor dem ersten Abend: Hinweis statt Tabelle, keine PDFs", await sr(`return /war niemand an einem Kegelabend/.test(h.textContent) && !h.querySelector('[data-a="popdf"]');`));
@@ -316,6 +355,14 @@ const pdfText = (file) => [...fs.readFileSync(file).toString("latin1").matchAll(
   await tap('[data-a="pomode"][data-v="equal"]');
   const e2 = await save("28-en-equal.pdf"), enPage2 = await sr(`return h.querySelector('.pagehost').textContent;`);
   check("Englisch: auch zu gleichen Teilen ganz übersetzt", /current members/.test(e2) && /does not matter/.test(e2) && !/evening/i.test(e2) && !de.test(e2) && !de.test(enPage2), (e2.match(de)?.[0] || enPage2.match(de)?.[0]) + " in " + e2);
+  await imported(true); await tap('[data-a="pomode"][data-v="fees"]');
+  const e3 = await save("33-en-grundbetraege.pdf"), enPage3 = await sr(`return h.querySelector('.pagehost').textContent;`);
+  check("Englisch: auch nach Grundbeträgen ganz übersetzt", /by base fees/.test(enPage3) && /own base fees ÷/.test(e3) && /until .* then/.test(e3) && !/Grundbe/.test(e3 + enPage3) && !de.test(e3) && !de.test(enPage3), (e3.match(de)?.[0] || enPage3.match(de)?.[0]) + " in " + e3 + enPage3);
+  await p.evaluate(() => { for (const s of [fake.data.settings, document.querySelector("#c1")._server.settings]) { s.old_fee = null; s.old_fee_until = ""; } }); await imported(true);
+  await tap('[data-a="pofeego"]');
+  const enRules = await sr(`return h.querySelector('.pagebody').textContent;`);
+  check("Englisch: Feld und Hinweis übersetzt", /Former base fee/.test(enRules) && /valid until/.test(enRules) && !/Früher|galt/.test(enRules), enRules);
+  await tap('[data-a="back"]'); await imported(false);
   await tap('[data-a="potextgo"]');
   const enSet = await sr(`return h.querySelector('.pagebody').textContent + h.querySelector('[data-a="potext"]').value;`);
   check("Englisch: Text-Seite ganz übersetzt", !de.test(enSet), enSet.match(de)?.[0] + " in " + enSet);
@@ -326,7 +373,7 @@ const pdfText = (file) => [...fs.readFileSync(file).toString("latin1").matchAll(
   await tap('[data-a="back"]'); await tap('[data-a="back"]');
   check("Zurück führt zur Kasse", await sr(`return !!h.querySelector('[data-a="payout"]');`));
   const sent = await p.evaluate((n) => fake.applied.slice(n).map((o) => o.type).join(), n0);
-  check("Auszahlung bucht nichts und ändert nichts (nur der Text wurde gespeichert)", sent === "settings,settings" && before0 === await p.evaluate(() => JSON.stringify([fake.data.members, fake.data.kasse, fake.data.abende])), sent);
+  check("Auszahlung bucht nichts und ändert nichts (nur Text und früherer Grundbetrag wurden gespeichert)", sent === "settings,settings,settings,settings" && before0 === await p.evaluate(() => JSON.stringify([fake.data.members, fake.data.kasse, fake.data.abende])), sent);
 }
 
 // 📴 Offline: Strafe landet im Postausgang und wird später nachgeschickt
@@ -583,7 +630,7 @@ check("Club: Editor zurück auf erstes Buch entfernt „buch“", rb.changed && 
     await p.locator("kegelclub-card >> #kcnews").first().screenshot({ path: path.join(shots, "9-was-ist-neu.png") });
     await sr(`h.host.shadowRoot.getElementById("kcnews")?.remove(); return 1;`);
   }
-  check("Was ist neu: Beta-Kasten für 1.0.8-beta.2 mit „Auszahlung berechnen“", /Du bist in der Beta 1\.0\.8-beta\.2/.test(r.box) && /Auszahlung berechnen/.test(r.box) && r.boxN === 2, JSON.stringify(r));
+  check("Was ist neu: Beta-Kasten für 1.0.8-beta.3 mit „Auszahlung berechnen“", /Du bist in der Beta 1\.0\.8-beta\.3/.test(r.box) && /Auszahlung berechnen/.test(r.box) && /nach Grundbeträgen/.test(r.box) && r.boxN === 3, JSON.stringify(r));
   check("Was ist neu: höchstens 15 Neuerungen bis Version 1.0.7, offizielle 1.0.7 ganz oben", r.n > 0 && r.n <= 15 && /bis Version 1\.0\.7/.test(r.head) && !r.ver, JSON.stringify(r));
 }
 // ⭐ Credits: Stern-Knopf ist nur ein Link zur GitHub-Seite (nichts wird übertragen)

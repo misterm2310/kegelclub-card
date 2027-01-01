@@ -878,6 +878,14 @@ class KegelclubManager:
                 v = cur
             elif k == "payout_text":  # 💸 Text der Erklärung (leer = Mustertext)
                 v = str(v or "").replace("\r\n", "\n").strip()[:2000]
+            elif k == "old_fee":  # 📥 früherer Grundbetrag für Abende aus „Alle Neune“ (leer = nicht eingetragen)
+                v = None if v is None or not str(v).strip() else parse_money(v)
+                if v is not None and v < 0:
+                    raise HomeAssistantError("Beträge dürfen nicht negativ sein")
+            elif k == "old_fee_until":
+                v = str(v or "").strip()
+                if v and (not re.fullmatch(r"\d{4}-\d{2}-\d{2}", v) or dt_util.parse_date(v) is None):
+                    raise HomeAssistantError("„Galt bis“ bitte als Datum")
             elif k == "view":
                 v = {**(st.get("view") or {}), **{x: bool(y) for x, y in (v or {}).items() if x in VIEW_KEYS}}
             else:

@@ -273,6 +273,30 @@ async def test_auszahlung_text(hass, setup):
     assert m.data["settings"]["payout_text"] == ""
 
 
+async def test_frueherer_grundbetrag(hass, setup):
+    """📥 Früherer Grundbetrag: wird geprüft, gemerkt und steckt in der Sicherung. Abende und Kasse ändern sich nicht."""
+    import base64
+    import json
+    m = mgr(hass)
+    club(m)
+    ok(m, {"type": "abend_start", "id": "ev1"})
+    before = m.summary()
+    assert m.data["settings"]["old_fee"] is None and m.data["settings"]["old_fee_until"] == ""
+    ok(m, {"type": "settings", "settings": {"old_fee": "4,50 €", "old_fee_until": "2023-12-08"}})
+    assert m.data["settings"]["old_fee"] == 4.5 and m.snapshot()["settings"]["old_fee_until"] == "2023-12-08"
+    assert m.summary() == before and "old_fee" not in m.evening("ev1")["rules"]
+    for bad in ({"old_fee": "-1"}, {"old_fee": "viel"}, {"old_fee_until": "08.12.2023"}, {"old_fee_until": "2023-02-31"}):
+        assert not m.apply([{"type": "settings", "settings": bad}])[0]["ok"]
+    backup = base64.b64encode(json.dumps(m.export_json()).encode()).decode()
+    ok(m, {"type": "settings", "settings": {"old_fee": None, "old_fee_until": ""}})
+    assert m.data["settings"]["old_fee"] is None and m.data["settings"]["old_fee_until"] == ""
+    ok(m, {"type": "settings", "settings": {"old_fee": 0}})  # 0 € ist ein echter Betrag, leer nicht
+    assert m.data["settings"]["old_fee"] == 0
+    await hass.async_add_executor_job(m.import_file, "x.json", backup, True, True)
+    await hass.async_block_till_done()
+    assert m.data["settings"]["old_fee"] == 4.5 and m.data["settings"]["old_fee_until"] == "2023-12-08"
+
+
 async def test_einzahlung_mit_datum(hass, setup):
     """📅 Einzahlung mit Person: das gewählte Datum zählt, ohne Datum der Zeitpunkt der Buchung."""
     m = mgr(hass)

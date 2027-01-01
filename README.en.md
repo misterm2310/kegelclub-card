@@ -26,7 +26,7 @@ One click opens it right in your Home Assistant: [![Open in HACS](https://my.hom
 - 🧮 **Rules are settings**: base fee, watchers pay yes/no, absent members pay yes/no, extra for no-shows, lane per hour (from the cash, split or off). Fits any club.
 - 🙌 **Waive fines** for trips, Christmas parties & co.
 - 🏦 **Club cash** with “who owes what”, payments, expenses and CSV.
-- 💸 **Calculate payout** (“Cash” tab): works out which share of the cash falls to whom – by evenings attended or in equal parts, for a cut-off date. Plus a PDF with the table, the calculation and a declaration to sign. It **only calculates**, nothing is booked.
+- 💸 **Calculate payout** (“Cash” tab): works out which share of the cash falls to whom – by evenings attended, by base fees or in equal parts, for a cut-off date. Plus a PDF with the table, the calculation and a declaration to sign. It **only calculates**, nothing is booked.
 - 🧮 **Calculator** like in Fixkosten on the cash tab and after “Close evening” – on the cash tab the result goes straight into a payment or expense.
 - 🚫 **No credit, only debts**: whoever pays more than they owe stays at 0 € – the money simply stays in the cash box.
 - 🎯 **Game mode** during the evening: only players, only fines, swipe sideways = next player.
@@ -91,18 +91,23 @@ Base fee 7.50 €, gutter ball 0.10 €, “all nine” 0.10 € (all others pay
 For example when somebody leaves the group and you want to know which share of the cash would be theirs. **Cash** tab → **“Calculate payout”**:
 
 1. Pick the **cut-off date** (default: today). Cash balance, open amounts and evenings count up to that day.
-2. Pick the **split**: **by evenings attended** (default) or **in equal parts**.
+2. Pick the **split**: **by evenings attended** (default), **by base fees** or **in equal parts**.
 3. **Tick** who gets a payout. Below you see the total and what stays in the cash.
 
 How it is calculated:
 
 - To split = cash balance + open amounts of the current members
 - By evenings attended: share = amount to split × own evenings ÷ all attendances. Every evening counts where the person was there (bowling, watching or left early).
+- By base fees: share = amount to split × own base fees ÷ base fees of all current members. Every base fee due up to the cut-off date counts, also for evenings missed if “Absent members pay the base fee” applied that evening (for watchers “Watchers pay the base fee”). Fines, the lane and evenings before joining do not count.
 - In equal parts: everybody gets the same, no matter how often they were there.
 - Calc. share = share – open amount. The total is exactly the cash balance, to the cent.
 - Guests and former members do not count. If the cash is empty or in the red, there is nothing to split.
 
 Example by evenings attended: there are €100 in the cash and Anna still owes €20, so €120 are to be split. Anna was there 2 times, Bernd 4 times: Anna's share is €40, minus €20 = **€20**. Bernd gets **€80**. Together exactly €100.
+
+Example by base fees: there are €100 in the cash and nobody owes anything. The base fee is €6. Anna has been a member for 6 evenings (€36) and missed 2 of them, Bernd only for 4 evenings (€24). Anna gets €100 × 36 ÷ 60 = **€60**, Bernd **€40**.
+
+**Evenings from “Alle Neune”:** they always carry the base fee from the import, even if you used to pay a different one. Enter it under ⚙️ → **Rules & amounts** → **Former base fee** with the amount and **valid until** (that day still counts). The field only appears if there are imported evenings. It only changes the split by base fees, not the cash, and is part of the backup. If it is missing, the card shows a hint.
 
 **PDF to sign:** table, calculation, declaration and fields for name, date and signature are together on one sheet. With ticks there is one sheet per person, name and amount are already filled in. Without ticks they stay empty to fill in by hand. With very many members it continues on a second sheet. You change the declaration text under ⚙️ → **Rules** → **Declaration text**. It is a **sample text, not legally checked**.
 
