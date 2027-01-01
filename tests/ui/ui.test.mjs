@@ -297,6 +297,10 @@ const pdfText = (file) => [...fs.readFileSync(file).toString("latin1").matchAll(
   await tap('[data-a="back"]');
   await tap('[data-a="pomode"][data-v="equal"]');
   check("Zu gleichen Teilen: alle Anteile höchstens 1 Cent auseinander", await p.evaluate(() => { const c = document.querySelector("#c1"), s = c._poCalc(c._data).rows.map((x) => x.share); return Math.max(...s) - Math.min(...s) <= 1; }));
+  check("Zu gleichen Teilen: Seite zeigt keine Abende", await sr(`return ![...h.querySelectorAll('.item.po .tag')].some((x) => /Abend/.test(x.textContent)) && /Kassenstand und offene Beträge gelten/.test(h.textContent);`));
+  await p.evaluate(() => { document.querySelector("#c1")._po.sel = new Set(["m1"]); });
+  const q1 = await save("27-gleiche-teile.pdf");
+  check("PDF zu gleichen Teilen: Rechenweg, Kästchen und Tabelle ohne Abende", /# Name Anteil offen Rechn\. Anteil/.test(q1) && /6 aktuelle Mitglieder/.test(q1) && /zu gleichen Teilen auf die 6 aktuellen/.test(q1) && /spielt keine Rolle/.test(q1) && !/Abend|Anwesenheit|Gezählt/.test(q1), q1);
   await p.locator("#c1").locator('[data-a="poday"]').fill("2001-01-01"); await p.locator("#c1").locator('[data-a="poday"]').blur(); await p.waitForTimeout(200);
   await tap('[data-a="pomode"][data-v="evenings"]');
   check("Stichtag vor dem ersten Abend: Hinweis statt Tabelle, keine PDFs", await sr(`return /war niemand an einem Kegelabend/.test(h.textContent) && !h.querySelector('[data-a="popdf"]');`));
@@ -309,6 +313,9 @@ const pdfText = (file) => [...fs.readFileSync(file).toString("latin1").matchAll(
   await shot("25-english.png");
   const e1 = await save("26-en.pdf");
   check("Englisch: PDF ganz übersetzt", /Calculated shares of the club cash · as of/.test(e1) && /I receive a one-time, voluntary goodwill payment of €/.test(e1) && /our bowling club/.test(e1) && /Signature/.test(e1) && !de.test(e1), e1.match(de)?.[0] + " in " + e1);
+  await tap('[data-a="pomode"][data-v="equal"]');
+  const e2 = await save("28-en-equal.pdf"), enPage2 = await sr(`return h.querySelector('.pagehost').textContent;`);
+  check("Englisch: auch zu gleichen Teilen ganz übersetzt", /current members/.test(e2) && /does not matter/.test(e2) && !/evening/i.test(e2) && !de.test(e2) && !de.test(enPage2), (e2.match(de)?.[0] || enPage2.match(de)?.[0]) + " in " + e2);
   await tap('[data-a="potextgo"]');
   const enSet = await sr(`return h.querySelector('.pagebody').textContent + h.querySelector('[data-a="potext"]').value;`);
   check("Englisch: Text-Seite ganz übersetzt", !de.test(enSet), enSet.match(de)?.[0] + " in " + enSet);
@@ -576,7 +583,7 @@ check("Club: Editor zurück auf erstes Buch entfernt „buch“", rb.changed && 
     await p.locator("kegelclub-card >> #kcnews").first().screenshot({ path: path.join(shots, "9-was-ist-neu.png") });
     await sr(`h.host.shadowRoot.getElementById("kcnews")?.remove(); return 1;`);
   }
-  check("Was ist neu: Beta-Kasten für 1.0.8-beta.1 mit „Auszahlung berechnen“", /Du bist in der Beta 1\.0\.8-beta\.1/.test(r.box) && /Auszahlung berechnen/.test(r.box) && r.boxN === 1, JSON.stringify(r));
+  check("Was ist neu: Beta-Kasten für 1.0.8-beta.2 mit „Auszahlung berechnen“", /Du bist in der Beta 1\.0\.8-beta\.2/.test(r.box) && /Auszahlung berechnen/.test(r.box) && r.boxN === 2, JSON.stringify(r));
   check("Was ist neu: höchstens 15 Neuerungen bis Version 1.0.7, offizielle 1.0.7 ganz oben", r.n > 0 && r.n <= 15 && /bis Version 1\.0\.7/.test(r.head) && !r.ver, JSON.stringify(r));
 }
 // ⭐ Credits: Stern-Knopf ist nur ein Link zur GitHub-Seite (nichts wird übertragen)

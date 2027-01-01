@@ -6,7 +6,7 @@
 // - Jede Änderung (Pumpe, Einzahlung, wer da ist …) wird als kleine „Änderung“ verschickt.
 // - Klappt das Verschicken nicht (kein Netz auf der Kegelbahn), landet die Änderung im Postausgang und wird
 //   später nachgeschickt. Bis dahin rechnet die Karte selbst so, als wäre sie schon angekommen.
-const KC_VERSION = "1.0.8-beta.1";
+const KC_VERSION = "1.0.8-beta.2";
 
 const MONTHS = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
 const QKEY = "kegelclub_queue";
@@ -39,7 +39,7 @@ const KC_GUIDE = [
   { icon: "hand-okay", title: "Heute keine Strafen berechnen", text: `Ausflug, Weihnachtsfeier, Geburtstag? Im Abend (oder später in der Liste der Abende) den Schalter <b>„Heute keine Strafen berechnen“</b> an: Gezählt wird trotzdem (für die Statistik), bezahlt wird nur der Grundbetrag.` },
   { icon: "calculator-variant-outline", title: "Taschenrechner", text: `Oben auf <b>🧮</b> tippen – den Knopf gibt es auf dem Reiter <b>„Kasse“</b> und nach <b>„Abend abschließen“</b> (bei „In Kasse buchen“). Rechnet mit + − × ÷ und %. <b>K</b> setzt den Kassenstand ein (Kasse). Unten: <b>„Als Einzahlung“</b> bzw. <b>„Als Ausgabe“</b> trägt das Ergebnis ins Buchen-Feld der Kasse ein, <b>„Kopieren“</b> z. B. für WhatsApp. Am PC geht auch die <b>Tastatur</b> (Ziffern, + − * /, Enter, Esc).` },
   { icon: "bank-outline", title: "Kegelkasse", text: `Reiter <b>„Kasse“</b>: oben der <b>Kassenstand</b>, darunter <b>„Wer schuldet was“</b>. Hat jemand bezahlt: <b>grünen Haken ✓</b> antippen – dann ist alles beglichen (Rückgängig geht 8 Sekunden lang). Teilbetrag? Auf die Person tippen.<br><b>＋ Einzahlung</b> und <b>− Ausgabe</b> (z. B. Kegelfahrt, Essen) für alles andere. Die Kegelbahn bucht sich je nach Einstellung selbst.<br><b>„Soll“</b> = Kasse + was noch offen ist.` },
-  { icon: "hand-coin-outline", emo: "💸", sub: "Anteile und PDF mit Unterschrift", title: "Auszahlung berechnen", text: `Reiter <b>„Kasse“</b> → <b>„Auszahlung berechnen“</b>. Die Karte <b>rechnet nur</b>: Sie bucht kein Geld aus und ändert keine Mitglieder.<br><b>1.</b> <b>Stichtag</b> wählen: Kassenstand, offene Beträge und Abende zählen bis zu diesem Tag.<br><b>2.</b> <b>Verteilung</b> wählen: nach besuchten Abenden oder zu gleichen Teilen.<br><b>3.</b> <b>Ankreuzen</b>, wer eine Auszahlung bekommt. Darunter stehen die Summe und was in der Kasse bleibt.<br><b>So wird gerechnet:</b> Kassenstand + offene Beträge der Mitglieder = zu verteilen. Davon bekommt jeder seinen Anteil, sein offener Betrag geht wieder ab. Jeder Abend zählt, an dem man da war (kegelt, schaut zu oder gegangen). Gäste und Ehemalige zählen nicht mit.<br><b>PDF mit Unterschrift:</b> Tabelle, Rechenweg, Erklärung und Unterschrift stehen zusammen auf einem Blatt. Mit Häkchen gibt es ein Blatt pro Person, Name und Betrag sind schon eingetragen. Ohne Häkchen bleiben sie leer zum Ausfüllen von Hand. Den Text änderst du unter ⚙️ → Regeln → <b>„Text der Erklärung“</b>. Er ist ein Mustertext, nicht rechtlich geprüft.` },
+  { icon: "hand-coin-outline", emo: "💸", sub: "Anteile und PDF mit Unterschrift", title: "Auszahlung berechnen", text: `Reiter <b>„Kasse“</b> → <b>„Auszahlung berechnen“</b>. Die Karte <b>rechnet nur</b>: Sie bucht kein Geld aus und ändert keine Mitglieder.<br><b>1.</b> <b>Stichtag</b> wählen: Kassenstand, offene Beträge und Abende zählen bis zu diesem Tag.<br><b>2.</b> <b>Verteilung</b> wählen: nach besuchten Abenden oder zu gleichen Teilen.<br><b>3.</b> <b>Ankreuzen</b>, wer eine Auszahlung bekommt. Darunter stehen die Summe und was in der Kasse bleibt.<br><b>So wird gerechnet:</b> Kassenstand + offene Beträge der Mitglieder = zu verteilen. Davon bekommt jeder seinen Anteil, sein offener Betrag geht wieder ab. Nach besuchten Abenden zählt jeder Abend, an dem man da war (kegelt, schaut zu oder gegangen). Zu gleichen Teilen bekommt jeder gleich viel, egal wie oft er da war. Gäste und Ehemalige zählen nicht mit.<br><b>PDF mit Unterschrift:</b> Tabelle, Rechenweg, Erklärung und Unterschrift stehen zusammen auf einem Blatt. Mit Häkchen gibt es ein Blatt pro Person, Name und Betrag sind schon eingetragen. Ohne Häkchen bleiben sie leer zum Ausfüllen von Hand. Den Text änderst du unter ⚙️ → Regeln → <b>„Text der Erklärung“</b>. Er ist ein Mustertext, nicht rechtlich geprüft.` },
   { icon: "chart-bar", title: "Statistik & Ehrungen", text: `Reiter <b>„Statistik“</b>: oben das Jahr in der Liste wählen (oder „Alle Jahre“). Oben die <b>Könige</b> (wer hat die meisten Pumpen, Neunen …), dann <b>Strafen pro Person</b> (Balken), <b>Strafen nach Art</b> (Kuchen), <b>Kasse übers Jahr</b> (Säulen) und <b>Anwesenheit</b>.` },
   { icon: "history", title: "Alte Abende", text: `Unten im Reiter „Abend“ stehen die letzten Abende. Antippen = Abrechnung ansehen, <b>wieder öffnen</b> (z. B. vergessene Pumpe nachtragen), Datum ändern oder löschen.` },
   { icon: "database-import-outline", title: "Aus „Alle Neune“ umziehen", text: `In der App „Alle Neune“ die Daten <b>exportieren</b> (Datenbank-Datei). Dann hier ⚙️ → <b>„Import & Sicherung“</b> → Datei wählen. Erst kommt eine <b>Vorschau</b> (wie viele Abende, Personen, Buchungen, Kassenstand), erst nach „Übernehmen“ wird etwas geändert.<br>Übernommen werden Mitglieder, Ehemalige, Gäste, Strafen mit Preisen, alle Abende mit Strafen (für die Statistik) und die <b>komplette Kasse</b>. Alte Abende zählen nicht als „offen“ – die waren in der App ja schon abgerechnet. Spiele werden nicht übernommen.` },
@@ -53,6 +53,7 @@ const KC_GUIDE = [
 ];
 // 🆕 Was ist neu – das Neueste oben (wie bei der Einkaufsliste)
 const KC_NEWS = [
+  ["1.0.8-beta.2", "⚖️ <b>Auszahlung „zu gleichen Teilen“:</b> Der Rechenweg auf der PDF passt jetzt dazu und redet nicht mehr von besuchten Abenden. Die Spalte „Abende“ fällt dort weg, oben steht die Zahl der Mitglieder statt der Anwesenheiten, und die Namen stehen in der Reihenfolge eurer Mitgliederliste. Die Beträge waren schon richtig und bleiben gleich"],
   ["1.0.8-beta.1", "💸 <b>Auszahlung berechnen:</b> neuer Knopf im Reiter <b>„Kasse“</b>. Stichtag und Verteilung wählen (nach besuchten Abenden oder zu gleichen Teilen), ankreuzen, wer etwas bekommt – die Karte zeigt die Summe und was in der Kasse bleibt · 📄 <b>PDF mit Unterschrift:</b> Tabelle, Rechenweg und Erklärung auf einem Blatt, je angekreuzter Person schon mit Name und Betrag (ohne Häkchen: leer zum Ausfüllen) · ✍️ <b>Text der Erklärung</b> änderbar unter ⚙️ → Regeln → „Text der Erklärung“ · 🔒 Die Funktion <b>rechnet nur</b>: Sie bucht kein Geld und ändert keine Mitglieder · 🔤 <b>Namen auf PDFs:</b> Buchstaben wie ł oder č fallen nicht mehr weg, sondern werden zu l und c · 📅 <b>Fix Einzahlung mit Person:</b> Das gewählte Datum wird jetzt übernommen (vorher stand immer heute da) · 📖 <b>Fix Anleitung:</b> Symbole und Untertitel passen wieder zum Kapitel"],
   ["1.0.7", "🎉 <b>Offizielle Version 1.0.7:</b> Alles aus 2 Betas ist jetzt fest drin – Gut Holz! · 📊 <b>Statistik im Look der Einkaufsliste:</b> lila Reiter, Überschriften mit Emoji, Zahlen-Kacheln mit großer Zahl, Balken mit grauer Spur und <b>Kasse übers Jahr</b> als Monats-Säulen · 📅 <b>Jahr per Ausklappliste</b> oben („Alle Jahre“ ganz oben) · Inhalte und Zahlen bleiben genau gleich"],
   ["1.0.7-beta.2", "📅 <b>Jahr per Ausklappliste:</b> In der Statistik stehen die Jahre nicht mehr alle einzeln als Knöpfe nebeneinander. Oben ist jetzt eine Liste „2026 ▾“ – antippen, Jahr wählen, „Alle Jahre“ steht ganz oben"],
@@ -788,6 +789,7 @@ function kcPayoutPdf(m) {
   const mid = (x, w, y, t, size, bold, rgb) => { const z = fit(t, bold, size, w - 10); text(x + (w - kcPdfWidth(t, bold, z)) / 2, y, t, z, bold, rgb); };
   const lead = T("So gerechnet:"), way = kcPdfWrap(keep(`${kcT("So gerechnet:")} ${m.way}`), false, 9, W - 4);
   const note = kcPdfWrap(T(KC_PAYOUT_NOTE), true, 10, W - 24), noteH = note.length * 13.5 + 15;
+  const even = m.mode === "equal"; // ⚖️ zu gleichen Teilen: Abende spielen keine Rolle und stehen darum auch nicht drin
   const X = [M + 255, M + 335, M + 420, PW - M - 8];
   m.sheets.forEach((p, i) => {
     if (i) newPage();
@@ -807,7 +809,7 @@ function kcPayoutPdf(m) {
     y -= 68;
     // 🔢 Vier Kästchen
     const tw = (W - 24) / 4;
-    [[eur(m.kasse), T("Kegelkasse")], [eur(m.open), T("noch offen")], [eur(m.pot), T("zu verteilen")], [String(m.sumN), T(`Anwesenheiten der ${m.rows.length} Mitglieder`)]].forEach(([v, l], k) => {
+    [[eur(m.kasse), T("Kegelkasse")], [eur(m.open), T("noch offen")], [eur(m.pot), T("zu verteilen")], even ? [String(m.rows.length), T("aktuelle Mitglieder")] : [String(m.sumN), T(`Anwesenheiten der ${m.rows.length} Mitglieder`)]].forEach(([v, l], k) => {
       const x = M + k * (tw + 8);
       round(x, y - 56, tw, 56, 7, tile); mid(x, tw, y - 22, v, 15, true, blue);
       const ls = kcPdfWrap(l, false, 8.5, tw - 12); ls.slice(0, 2).forEach((t, j) => mid(x, tw, y - 36 - j * 10.5, t, 8.5, false, gray));
@@ -817,7 +819,7 @@ function kcPayoutPdf(m) {
     const head = () => {
       round(M, y - 19, W, 19, 3, pale);
       text(M + 7, y - 13, "#", 9, true); text(M + 30, y - 13, T("Name"), 9, true);
-      ["Abende", "Anteil", "offen", "Rechn. Anteil"].forEach((t, k) => right(X[k], y - 13, T(t), 9, true));
+      ["Abende", "Anteil", "offen", "Rechn. Anteil"].forEach((t, k) => { if (k || !even) right(X[k], y - 13, T(t), 9, true); });
       y -= 20;
     };
     head();
@@ -826,13 +828,13 @@ function kcPayoutPdf(m) {
       if (y - rh < BOTTOM) { newPage(); y = PH - M; head(); }
       const b = base(), nm = c(r.name);
       text(M + 7, b, String(k + 1), fs); text(M + 30, b, nm, fit(nm, false, fs, 175));
-      right(X[0], b, String(r.n), fs); right(X[1], b, eur(r.share), fs); right(X[2], b, r.open ? `${c("–")} ${eur(r.open)}` : c("–"), fs); right(X[3], b, eur(r.net), fs, true, r.net < 0 ? red : blue);
+      if (!even) right(X[0], b, String(r.n), fs); right(X[1], b, eur(r.share), fs); right(X[2], b, r.open ? `${c("–")} ${eur(r.open)}` : c("–"), fs); right(X[3], b, eur(r.net), fs, true, r.net < 0 ? red : blue);
       y -= rh; line(M, y, PW - M, y, [0.87, 0.88, 0.91], 0.5);
     });
     if (y - rh < BOTTOM) { newPage(); y = PH - M; head(); }
     line(M, y, PW - M, y, blue, 1.3);
     const b = base(); text(M + 30, b, T("Summe"), fs, true);
-    [String(m.sumN), eur(m.pot), m.open ? `${c("–")} ${eur(m.open)}` : c("–"), eur(m.kasse)].forEach((t, k) => right(X[k], b, t, fs, true));
+    [String(m.sumN), eur(m.pot), m.open ? `${c("–")} ${eur(m.open)}` : c("–"), eur(m.kasse)].forEach((t, k) => { if (k || !even) right(X[k], b, t, fs, true); });
     y -= rh + 16;
     // 🧮 Rechenweg
     need(way.length * 12);
@@ -2463,7 +2465,7 @@ ${scope} .ksf{text-align:center;font-size:10px;color:#999;margin-top:12px}`;
     const po = (this._po ||= { day: todayIso(), mode: "evenings", sel: new Set() }), c = this._poCalc(d), eur = (v) => v / 100;
     let h = `<div class="tip"><span>💡 Hier wird <b>nur gerechnet</b>: Es wird kein Geld gebucht und kein Mitglied geändert.</span></div>
       <div class="edit"><div class="f"><label class="wide">Stichtag<input type="date" data-a="poday" value="${esc(c.day)}" max="${todayIso()}"></label></div>
-      <p class="small">Kassenstand, offene Beträge und Abende gelten bis zu diesem Tag.</p>
+      <p class="small">${po.mode === "equal" ? "Kassenstand und offene Beträge gelten bis zu diesem Tag." : "Kassenstand, offene Beträge und Abende gelten bis zu diesem Tag."}</p>
       <div class="seg" role="group" aria-label="Verteilung">${[["evenings", "nach besuchten Abenden"], ["equal", "zu gleichen Teilen"]].map(([v, t]) => `<button class="${po.mode === v ? "on" : ""}" aria-pressed="${po.mode === v}" data-a="pomode" data-v="${v}">${t}</button>`).join("")}</div></div>
       <div class="tiles"><div class="tile"><span>${ic("bank-outline")}Kassenstand</span><b>${this._mv(eur(c.kasse), "pokasse")}</b></div>
       <div class="tile"><span>${ic("account-clock-outline")}Offen (Mitglieder)</span><b>${this._m(eur(c.open), c.open ? "neg" : "")}</b></div>
@@ -2476,7 +2478,7 @@ ${scope} .ksf{text-align:center;font-size:10px;color:#999;margin-top:12px}`;
       return { icon: "hand-coin-outline", color: "#43a047", title: "Auszahlung berechnen", html: h };
     }
     h += this._gh("account-check-outline", "#1e88e5", "Wer bekommt eine Auszahlung?");
-    h += c.rows.map((r) => `<label class="item po ${r.net > 0 ? "" : "off"}" style="--cc:${mcol(d, r.id)}"><input type="checkbox" data-a="posel" data-id="${esc(r.id)}" ${r.net > 0 ? "" : "disabled"} ${r.net > 0 && po.sel.has(r.id) ? "checked" : ""}><div class="n"><b data-noicon>${esc(r.name)}</b><div class="meta"><span class="tag">${r.n === 1 ? "1 Abend" : `${r.n} Abende`}</span><span class="tag">Anteil ${money(eur(r.share))}</span>${r.open ? `<span class="tag">offen ${money(eur(r.open))}</span>` : ""}</div>${r.net < 0 ? `<div class="meta">Der offene Betrag ist höher als der Anteil.</div>` : ""}</div><div class="amt">${this._m(eur(r.net), r.net < 0 ? "neg" : "")}</div></label>`).join("");
+    h += c.rows.map((r) => `<label class="item po ${r.net > 0 ? "" : "off"}" style="--cc:${mcol(d, r.id)}"><input type="checkbox" data-a="posel" data-id="${esc(r.id)}" ${r.net > 0 ? "" : "disabled"} ${r.net > 0 && po.sel.has(r.id) ? "checked" : ""}><div class="n"><b data-noicon>${esc(r.name)}</b><div class="meta">${c.mode === "equal" ? "" : `<span class="tag">${r.n === 1 ? "1 Abend" : `${r.n} Abende`}</span>`}<span class="tag">Anteil ${money(eur(r.share))}</span>${r.open ? `<span class="tag">offen ${money(eur(r.open))}</span>` : ""}</div>${r.net < 0 ? `<div class="meta">Der offene Betrag ist höher als der Anteil.</div>` : ""}</div><div class="amt">${this._m(eur(r.net), r.net < 0 ? "neg" : "")}</div></label>`).join("");
     h += `<div class="item posum"><div class="n"><b>Summe</b><div class="meta"><span class="tag">genau der Kassenstand</span></div></div><div class="amt">${this._mv(eur(c.rows.reduce((x, r) => x + r.net, 0)), "posum")}</div></div>
       <div class="tiles two"><div class="tile po2"><span>${ic("cash-minus")}Summe der Auszahlung</span><b>${this._m(eur(c.sum))}</b></div>
       <div class="tile po2"><span>${ic("bank-outline")}Bleibt in der Kasse</span><b>${this._mv(eur(c.left), "poleft", c.left < 0 ? "neg" : "")}</b></div></div>`;
@@ -2492,21 +2494,21 @@ ${scope} .ksf{text-align:center;font-size:10px;color:#999;margin-top:12px}`;
   _payoutPdf(d) {
     const c = this._poCalc(d), club = this._clubName(d);
     if (c.err || c.left < 0) return;
-    const dt = fmtDate(c.day, { day: "2-digit", month: "2-digit", year: "numeric" }), m2 = (v) => money(v / 100), title = kcT(`Rechnerische Anteile an der Kegelkasse · Stand ${dt}`);
+    const dt = fmtDate(c.day, { day: "2-digit", month: "2-digit", year: "numeric" }), m2 = (v) => money(v / 100), even = c.mode === "equal", title = kcT(`Rechnerische Anteile an der Kegelkasse · Stand ${dt}`);
     const tpl = String(d.settings.payout_text || "").trim() || kcT(KC_DECLARE);
     const sheet = (name, amount) => ({ name, text: kcDeclareText(tpl, { club: club || kcT("unserem Kegelclub"), amount, name: name || "____________________" }) });
     const sheets = c.picked.length ? c.picked.map((r) => sheet(r.name, m2(r.net))) : [sheet("", `____________\u00a0${KC_MONEY.sym}`)];
     const way = [
       `Zur Kasse (${m2(c.kasse)}) kommen die noch offenen Beträge (${m2(c.open)}) dazu, denn die gehören eigentlich schon in die Kasse.`,
-      c.mode === "equal" ? `Diese ${m2(c.pot)} werden zu gleichen Teilen auf die ${c.rows.length} aktuellen Mitglieder verteilt.` : `Diese ${m2(c.pot)} werden auf die aktuellen Mitglieder verteilt: Anteil = ${m2(c.pot)} × eigene Abende ÷ ${c.sumN} Anwesenheiten.`,
-      "Gezählt wird jeder Abend, an dem man dabei war (gekegelt, zugeschaut oder früher gegangen).",
+      even ? `Diese ${m2(c.pot)} werden zu gleichen Teilen auf die ${c.rows.length} aktuellen Mitglieder verteilt.` : `Diese ${m2(c.pot)} werden auf die aktuellen Mitglieder verteilt: Anteil = ${m2(c.pot)} × eigene Abende ÷ ${c.sumN} Anwesenheiten.`,
+      even ? "Wie oft jemand da war, spielt keine Rolle." : "Gezählt wird jeder Abend, an dem man dabei war (gekegelt, zugeschaut oder früher gegangen).",
       "Wer noch etwas offen hat, bekommt das von seinem Anteil abgezogen.",
-      "Abgesagte Abende, ehemalige Mitglieder und Gäste zählen nicht.",
+      even ? "Ehemalige Mitglieder und Gäste zählen nicht." : "Abgesagte Abende, ehemalige Mitglieder und Gäste zählen nicht.",
       "Auf den Cent gerundet, übrige Cents gehen an die größten Rundungsreste.",
       ...(c.rows.some((r) => r.net < 0) ? ["Ein Minus beim rechn. Anteil heißt: Der offene Betrag ist höher als der Anteil."] : []),
       ...(c.lanePaid ? ["Die Kegelbahn ist bereits bezahlt."] : []),
     ].map((t) => kcT(t)).join(" ");
-    const rows = [...c.rows].sort((a, b) => b.n - a.n); // 🥇 wer am öftesten da war, steht oben
+    const rows = even ? c.rows : [...c.rows].sort((a, b) => b.n - a.n); // 🥇 nach Abenden: wer am öftesten da war, steht oben
     return this._pdfSend(kcPayoutPdf({ ...c, rows, club: club || "Kegelclub", title, way, sheets }), `Kegelkasse-Abrechnung-${c.day}.pdf`, title);
   }
   // ✍️ ⚙️ → Regeln → „Text der Erklärung“

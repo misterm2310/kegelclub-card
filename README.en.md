@@ -97,11 +97,12 @@ For example when somebody leaves the group and you want to know which share of t
 How it is calculated:
 
 - To split = cash balance + open amounts of the current members
-- Share = amount to split × own evenings ÷ all attendances. Every evening counts where the person was there (bowling, watching or left early).
+- By evenings attended: share = amount to split × own evenings ÷ all attendances. Every evening counts where the person was there (bowling, watching or left early).
+- In equal parts: everybody gets the same, no matter how often they were there.
 - Calc. share = share – open amount. The total is exactly the cash balance, to the cent.
 - Guests and former members do not count. If the cash is empty or in the red, there is nothing to split.
 
-Example: there are €100 in the cash and Anna still owes €20, so €120 are to be split. Anna was there 2 times, Bernd 4 times: Anna's share is €40, minus €20 = **€20**. Bernd gets **€80**. Together exactly €100.
+Example by evenings attended: there are €100 in the cash and Anna still owes €20, so €120 are to be split. Anna was there 2 times, Bernd 4 times: Anna's share is €40, minus €20 = **€20**. Bernd gets **€80**. Together exactly €100.
 
 **PDF to sign:** table, calculation, declaration and fields for name, date and signature are together on one sheet. With ticks there is one sheet per person, name and amount are already filled in. Without ticks they stay empty to fill in by hand. With very many members it continues on a second sheet. You change the declaration text under ⚙️ → **Rules** → **Declaration text**. It is a **sample text, not legally checked**.
 

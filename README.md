@@ -97,11 +97,12 @@ Zum Beispiel, wenn jemand aus der Runde aussteigt und ihr wissen wollt, wie viel
 So wird gerechnet:
 
 - Zu verteilen = Kassenstand + offene Beträge der aktuellen Mitglieder
-- Anteil = zu verteilen × eigene Abende ÷ alle Anwesenheiten. Es zählt jeder Abend, an dem man da war (kegelt, schaut zu oder gegangen).
+- Nach besuchten Abenden: Anteil = zu verteilen × eigene Abende ÷ alle Anwesenheiten. Es zählt jeder Abend, an dem man da war (kegelt, schaut zu oder gegangen).
+- Zu gleichen Teilen: Jeder bekommt gleich viel, egal wie oft er da war.
 - Rechn. Anteil = Anteil – offener Betrag. Die Summe ist auf den Cent genau der Kassenstand.
 - Gäste und Ehemalige zählen nicht mit. Ist die Kasse leer oder im Minus, gibt es nichts zu verteilen.
 
-Beispiel: In der Kasse sind 100 €, Anna schuldet noch 20 €. Zu verteilen sind 120 €. Anna war 2-mal da, Bernd 4-mal: Annas Anteil ist 40 €, minus 20 € = **20 €**. Bernd bekommt **80 €**. Zusammen genau 100 €.
+Beispiel nach besuchten Abenden: In der Kasse sind 100 €, Anna schuldet noch 20 €. Zu verteilen sind 120 €. Anna war 2-mal da, Bernd 4-mal: Annas Anteil ist 40 €, minus 20 € = **20 €**. Bernd bekommt **80 €**. Zusammen genau 100 €.
 
 **PDF mit Unterschrift:** Tabelle, Rechenweg, Erklärung und Felder für Name, Datum und Unterschrift stehen zusammen auf einem Blatt. Mit Häkchen gibt es ein Blatt pro Person, Name und Betrag sind schon eingetragen. Ohne Häkchen bleiben sie leer zum Ausfüllen von Hand. Bei sehr vielen Mitgliedern geht es auf einem zweiten Blatt weiter. Den Text der Erklärung änderst du unter ⚙️ → **Regeln** → **Text der Erklärung**. Er ist ein **Mustertext, nicht rechtlich geprüft**.
 
